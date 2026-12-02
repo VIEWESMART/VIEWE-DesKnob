@@ -1,0 +1,100 @@
+{
+    "type": "constant",
+    "data": {
+        "ui": {
+            "metric": {
+                "titleFont": "16sp",
+                "sectionTitleFont": "10sp",
+                "bodyFont": "10sp",
+                "captionFont": "10sp",
+                "fontTiny": "8sp",
+                "fontSmall": "9sp"
+            },
+            "content": {
+                "metric": {
+                    "x": "36dp",
+                    "y": "72dp",
+                    "width": "${expr(${env.widthDp} - 72dp)}",
+                    "height": "${expr(${env.heightDp} - 72dp - 56dp)}",
+                    "gap": "4dp",
+                    "cardPadding": "6dp",
+                    "launcherGridTop": "4dp",
+                    "launcherColumns": 2,
+                    "launcherGridWidth": "220dp",
+                    "launcherItemWidth": "100dp",
+                    "launcherItemHeight": "100dp",
+                    "launcherItemGap": "12dp",
+                    "launcherIconTileSize": "72dp",
+                    "launcherIconSize": "72dp",
+                    "launcherLabelGap": "2dp",
+                    "launcherTitleBoxHeight": "14dp"
+                }
+            },
+            "overlay": {
+                "metric": {
+                    "topBarHeight": "28dp",
+                    "statusBarExpandedY": "40dp",
+                    "statusBarCollapsedY": -32,
+                    "statusPaddingX": "52dp",
+                    "statusPaddingY": "2dp",
+                    "statusGap": "4dp",
+                    "statusItemGap": "3dp",
+                    "statusLeftWidth": "120dp",
+                    "statusBrandWidth": "48dp",
+                    "statusTitleWidth": "72dp",
+                    "statusRightWidth": "120dp",
+                    "statusPillWidth": "36dp",
+                    "statusPillHeight": "16dp",
+                    "statusPillFont": "9sp",
+                    "statusTemperatureWidth": "28dp",
+                    "statusClockWidth": "40dp",
+                    "statusClockFont": "9sp",
+                    "gestureIndicatorWidth": "72dp",
+                    "gestureIndicatorHeight": "4dp",
+                    "gestureIndicatorBottom": "40dp",
+                    "gestureExitDistance": 64,
+                    "statusPeekDistance": 28,
+                    "navExpandedY": "68dp",
+                    "navCollapsedY": "68dp",
+                    "navWidth": "36dp",
+                    "navHeight": "${expr(${env.heightDp} - 68dp - 52dp)}",
+                    "railPaddingTop": "8dp",
+                    "railPaddingBottom": "8dp",
+                    "navBottomHeight": "56dp",
+                    "navButton": "28dp",
+                    "navIcon": "16dp",
+                    "handleHeight": "40dp",
+                    "handleY": "${expr((${env.heightDp} - 40dp) / 2)}",
+                    "loadingIconBox": "64dp",
+                    "loadingIcon": "40dp"
+                }
+            },
+            "keyboard": {
+                "iconSize": "14dp",
+                "marginX": "28dp",
+                "inputY": "52dp",
+                "marginBottom": "44dp",
+                "panelHeight": "156dp",
+                "panelPadding": "2dp",
+                "panelGap": "2dp",
+                "inputHeight": "24dp",
+                "inputFontSize": "13sp",
+                "keyFontSize": "12sp",
+                "eyeButtonSize": "24dp",
+                "eyeIconSize": "16dp",
+                "eyeInset": "2dp",
+                "popoverHeight": "36dp",
+                "keyboardHeight": "118dp"
+            },
+            "messageDialog": {
+                "padding": "12dp",
+                "contentWidth": "220dp",
+                "buttonWidth": "88dp",
+                "buttonHeight": "32dp",
+                "textFontSize": "13sp",
+                "informativeTextFontSize": "11sp",
+                "buttonFontSize": "11sp"
+            }
+        }
+    }
+}

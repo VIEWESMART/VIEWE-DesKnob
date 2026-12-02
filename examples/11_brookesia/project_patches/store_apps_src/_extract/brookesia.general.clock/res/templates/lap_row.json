@@ -1,0 +1,80 @@
+{
+    "type": "viewTemplate",
+    "id": "lap_row",
+    "node": {
+        "type": "container",
+        "commonProps": {
+            "scrollable": false,
+            "hidden": true
+        },
+        "bindings": {
+            "commonProps.hidden": "hidden",
+            "style.bgColor": "bgColor",
+            "style.borderColor": "borderColor"
+        },
+        "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "spaceBetween",
+            "crossAlign": "center",
+            "gap": "${constant.clock.layout.lapRowGap}"
+        },
+        "placement": {
+            "width": "${constant.clock.layout.lapRowW}",
+            "height": "${constant.clock.layout.lapRowH}"
+        },
+        "style": {
+            "bgColor": "${constant.clock.palette.surface}",
+            "borderColor": "${constant.clock.palette.border}",
+            "borderWidth": 1,
+            "radius": "${constant.clock.layout.cardRadius}",
+            "paddingRight": "${constant.clock.layout.lapRowPadR}",
+            "paddingLeft": "${constant.clock.layout.lapRowPadL}"
+        },
+        "children": [
+            {
+                "type": "label",
+                "id": "index",
+                "placement": {
+                    "width": "${constant.clock.layout.indexW}",
+                    "height": "${constant.clock.layout.indexH}",
+                    "mode": "flow"
+                },
+                "style": {
+                    "textColor": "${constant.clock.palette.textMuted}",
+                    "fontSize": "${constant.clock.font.caption}",
+                    "textAlign": "left"
+                },
+                "labelProps": {
+                    "text": "${constant.clock.i18n.lap_default}"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text",
+                    "style.textColor": "textColor"
+                }
+            },
+            {
+                "type": "label",
+                "id": "value",
+                "placement": {
+                    "width": "${constant.clock.layout.valueW}",
+                    "height": "${constant.clock.layout.valueH}",
+                    "mode": "flow"
+                },
+                "style": {
+                    "textColor": "${constant.clock.palette.text}",
+                    "font": "${font.default}",
+                    "fontSize": "${constant.clock.font.md}",
+                    "textAlign": "right"
+                },
+                "labelProps": {
+                    "text": "00:00:00"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text",
+                    "style.textColor": "textColor"
+                }
+            }
+        ]
+    }
+}

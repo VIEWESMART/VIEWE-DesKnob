@@ -1,0 +1,218 @@
+{
+    "type": "viewTemplate",
+    "id": "world_city_row",
+    "node": {
+        "type": "container",
+        "commonProps": {
+            "scrollable": false,
+            "hidden": true
+        },
+        "bindings": {
+            "commonProps.hidden": "hidden",
+            "style.bgColor": "bgColor",
+            "style.borderColor": "borderColor"
+        },
+        "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "spaceBetween",
+            "crossAlign": "center",
+            "gap": "${constant.clock.layout.cityRowGap}"
+        },
+        "placement": {
+            "width": "${constant.clock.layout.cityRowW}",
+            "height": "${constant.clock.layout.cityRowH}"
+        },
+        "style": {
+            "bgColor": "${constant.clock.palette.bg}",
+            "borderColor": "${constant.clock.palette.border}",
+            "borderWidth": 1,
+            "radius": "${constant.clock.layout.cardRadius}",
+            "paddingRight": "${constant.clock.layout.worldCityRowPadR}",
+            "paddingLeft": "${constant.clock.layout.worldCityRowPadL}"
+        },
+        "children": [
+            {
+                "type": "container",
+                "id": "world_city_template_info",
+                "commonProps": {
+                    "scrollable": false
+                },
+                "layout": {
+                    "type": "flex",
+                    "flexFlow": "column",
+                    "mainAlign": "start",
+                    "crossAlign": "start",
+                    "gap": "${constant.clock.layout.worldCityTemplateInfoGap}"
+                },
+                "placement": {
+                    "width": "${constant.clock.layout.worldCityTemplateInfoW}",
+                    "height": "${constant.clock.layout.worldCityTemplateInfoH}",
+                    "mode": "flow"
+                },
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "name",
+                        "placement": {
+                            "width": "${constant.clock.layout.nameW}",
+                            "height": "${constant.clock.layout.nameH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.text}",
+                            "fontSize": "${constant.clock.font.body}",
+                            "textAlign": "left"
+                        },
+                        "labelProps": {
+                            "text": "${constant.clock.i18n.city_placeholder}"
+                        },
+                        "bindings": {
+                            "labelProps.text": "labelProps.text",
+                            "style.textColor": "textColor"
+                        }
+                    },
+                    {
+                        "type": "label",
+                        "id": "region",
+                        "placement": {
+                            "width": "${constant.clock.layout.regionW}",
+                            "height": "${constant.clock.layout.regionH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.textSubtle}",
+                            "fontSize": "${constant.clock.font.caption}",
+                            "textAlign": "left"
+                        },
+                        "labelProps": {
+                            "text": "${constant.clock.i18n.region_placeholder}"
+                        },
+                        "bindings": {
+                            "labelProps.text": "labelProps.text",
+                            "style.textColor": "textColor"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "container",
+                "id": "world_city_template_time_stack",
+                "commonProps": {
+                    "scrollable": false
+                },
+                "layout": {
+                    "type": "flex",
+                    "flexFlow": "column",
+                    "mainAlign": "start",
+                    "crossAlign": "start",
+                    "gap": "${constant.clock.layout.worldCityTemplateTimeStackGap}"
+                },
+                "placement": {
+                    "width": "${constant.clock.layout.worldCityTemplateTimeStackW}",
+                    "height": "${constant.clock.layout.worldCityTemplateTimeStackH}",
+                    "mode": "flow"
+                },
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "time",
+                        "placement": {
+                            "width": "${constant.clock.layout.timeW}",
+                            "height": "${constant.clock.layout.timeH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.accent}",
+                            "font": "${font.default}",
+                            "fontSize": "${constant.clock.font.md}",
+                            "textAlign": "right"
+                        },
+                        "labelProps": {
+                            "text": "00:00:00"
+                        },
+                        "bindings": {
+                            "labelProps.text": "labelProps.text",
+                            "style.textColor": "textColor"
+                        }
+                    },
+                    {
+                        "type": "label",
+                        "id": "offset",
+                        "placement": {
+                            "width": "${constant.clock.layout.offsetW}",
+                            "height": "${constant.clock.layout.offsetH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.textMuted}",
+                            "font": "${font.default}",
+                            "fontSize": "${constant.clock.font.caption}",
+                            "textAlign": "right"
+                        },
+                        "labelProps": {
+                            "text": "UTC +00:00"
+                        },
+                        "bindings": {
+                            "labelProps.text": "labelProps.text",
+                            "style.textColor": "textColor"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "id": "delete",
+                "layout": {
+                    "type": "flex",
+                    "flexFlow": "row",
+                    "mainAlign": "center",
+                    "crossAlign": "center"
+                },
+                "placement": {
+                    "width": "${constant.clock.layout.deleteW}",
+                    "height": "${constant.clock.layout.deleteH}",
+                    "mode": "flow"
+                },
+                "style": {
+                    "bgColor": "${constant.clock.palette.surfaceRaised}",
+                    "borderColor": "${constant.clock.palette.border}",
+                    "borderWidth": 1,
+                    "radius": "${constant.clock.layout.cardRadius}"
+                },
+                "events": [
+                    {
+                        "type": "clicked",
+                        "action": "city.delete"
+                    }
+                ],
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "delete_label",
+                        "placement": {
+                            "width": "${constant.clock.layout.deleteLabelW}",
+                            "height": "${constant.clock.layout.deleteLabelH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.text}",
+                            "fontSize": "${constant.clock.font.sm}",
+                            "textAlign": "center"
+                        },
+                        "labelProps": {
+                            "text": "X"
+                        },
+                        "bindings": {
+                            "style.textColor": "textColor"
+                        }
+                    }
+                ],
+                "bindings": {
+                    "style.bgColor": "bgColor",
+                    "style.borderColor": "borderColor"
+                }
+            }
+        ]
+    }
+}

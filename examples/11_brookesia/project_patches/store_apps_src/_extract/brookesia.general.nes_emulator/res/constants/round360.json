@@ -1,0 +1,14 @@
+{
+    "type": "constant",
+    "data": {
+        "nes": {
+            "viewport": {
+                "width": "240dp",
+                "height": "220dp"
+            },
+            "layout": {
+                "pagePadding": "40dp"
+            }
+        }
+    }
+}

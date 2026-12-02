@@ -1,0 +1,12 @@
+{
+    "type": "constant",
+    "data": {
+        "nes": {
+            "viewport": {
+                "width": "${expr(${env.heightDp} * 6 / 7)}",
+                "height": "${expr(${env.heightDp} * 3 / 4)}"
+            },
+            "safeBottomGap": "22dp"
+        }
+    }
+}

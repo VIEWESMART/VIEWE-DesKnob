@@ -1,0 +1,22 @@
+{
+    "version": "0.1.0",
+    "assets": [
+        "constants/default.json",
+        "images/index.json",
+        "nodes/pipe_template.json",
+        "nodes/flappybird.json",
+        "flows/flappybird.json"
+    ],
+    "variants": [
+        {
+            "when": "${expr(${env.widthDp} == 360dp && ${env.heightDp} == 360dp)}",
+            "assets": ["constants/round360.json"]
+        },
+        {
+            "when": "${expr(${env.widthDp} == 480dp && ${env.heightDp} == 480dp)}",
+            "assets": [
+                "constants/480x480.json"
+            ]
+        }
+    ]
+}

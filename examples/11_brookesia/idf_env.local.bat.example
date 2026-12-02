@@ -1,0 +1,12 @@
+@echo off
+REM Copy to idf_env.local.bat and edit for this machine.
+REM idf_env.local.bat is optional; idf_run.bat will call it if present.
+
+REM Required:
+set IDF_PATH=C:\path\to\esp-idf
+set IDF_TOOLS_PATH=C:\Espressif
+
+REM Optional mirrors / Windows workarounds:
+set IDF_GITHUB_ASSETS=dl.espressif.cn/github_assets
+set IDF_CONFIGDEP_ENABLE=0
+set IDF_CCACHE_ENABLE=0

@@ -1,0 +1,13 @@
+{
+    "type": "viewScreen",
+    "id": "camera_header",
+    "commonProps": {
+        "clickable": false,
+        "scrollable": false
+    },
+    "style": {
+        "padding": 0,
+        "bgColor": "${color.bg.overlay}"
+    },
+    "children": []
+}

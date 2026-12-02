@@ -1,0 +1,1551 @@
+{
+  "type": "viewScreen",
+  "id": "weather_home",
+  "commonProps": {
+    "scrollable": false,
+    "clickable": false
+  },
+  "layout": {
+    "type": "none"
+  },
+  "placement": {
+    "width": "match",
+    "height": "match"
+  },
+  "style": {
+    "bgColor": "#071827"
+  },
+  "children": [
+    {
+      "type": "container",
+      "id": "home_scroll",
+      "commonProps": {
+        "scrollable": true
+      },
+      "layout": {
+        "type": "flex",
+        "flexFlow": "column",
+        "mainAlign": "start",
+        "crossAlign": "start",
+        "gap": "${constant.weather.layout.pageGap}"
+      },
+      "placement": {
+        "width": "match",
+        "height": "match",
+        "mode": "absolute",
+        "x": 0,
+        "y": 0
+      },
+      "style": {
+        "padding": "${constant.weather.layout.pagePadding}"
+      },
+      "children": [
+        {
+          "type": "container",
+          "id": "home_hero",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "none"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.heroHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "radius": 0,
+            "clipCorner": false
+          },
+          "children": [
+            {
+              "type": "image",
+              "id": "home_scene_image",
+              "layout": {
+                "type": "none"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.heroHeight}",
+                "mode": "absolute",
+                "x": 0,
+                "y": 0
+              },
+              "imageProps": {
+                "src": "${image.hero_clear_day}",
+                "innerAlign": "cover"
+              },
+              "bindings": {
+                "imageProps.src": "sceneImage"
+              },
+              "commonProps": {
+                "clickable": false
+              }
+            },
+            {
+              "type": "image",
+              "id": "home_sun_orb",
+              "layout": {
+                "type": "none"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.heroSunSize}",
+                "height": "${constant.weather.layout.heroSunSize}",
+                "mode": "absolute",
+                "x": "${constant.weather.layout.heroSunDefaultX}",
+                "y": "${constant.weather.layout.heroSunDefaultY}"
+              },
+              "imageProps": {
+                "src": "${image.sun_orb}",
+                "innerAlign": "contain"
+              },
+              "bindings": {
+                "placement.x": "sunX",
+                "placement.y": "sunY",
+                "commonProps.hidden": "sunHidden",
+                "style.imageOpacity": "sunOpacity"
+              },
+              "commonProps": {
+                "clickable": false
+              }
+            },
+            {
+              "type": "button",
+              "id": "home_city_button",
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "start",
+                "crossAlign": "center",
+                "gap": "${constant.weather.layout.heroCityButtonGap}"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.heroCityButtonWidth}",
+                "height": "${constant.weather.layout.heroCityButtonHeight}",
+                "mode": "absolute",
+                "x": "${constant.weather.layout.heroCityButtonX}",
+                "y": "${constant.weather.layout.heroCityButtonY}"
+              },
+              "style": {
+                "bgColor": "#102d47",
+                "borderColor": "#33536d",
+                "borderWidth": 1,
+                "radius": "${constant.weather.layout.cardRadius}",
+                "paddingRight": "${constant.weather.layout.heroCityButtonPaddingRight}",
+                "paddingLeft": "${constant.weather.layout.heroCityButtonPaddingLeft}"
+              },
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.open_picker"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "id": "home_location_icon",
+                  "layout": {
+                    "type": "none"
+                  },
+                  "placement": {
+                    "width": "${constant.weather.layout.heroLocationIconSize}",
+                    "height": "${constant.weather.layout.heroLocationIconSize}",
+                    "mode": "flow"
+                  },
+                  "imageProps": {
+                    "src": "${image.icon_location}",
+                    "innerAlign": "contain"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "container",
+                  "id": "home_city_text_stack",
+                  "commonProps": {
+                    "scrollable": false,
+                    "clickable": false
+                  },
+                  "layout": {
+                    "type": "flex",
+                    "flexFlow": "column",
+                    "mainAlign": "start",
+                    "crossAlign": "start"
+                  },
+                  "placement": {
+                    "width": "${constant.weather.layout.heroCityStackWidth}",
+                    "height": "${constant.weather.layout.heroCityStackHeight}",
+                    "mode": "flow"
+                  },
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "home_city_name",
+                      "placement": {
+                        "width": "${constant.weather.layout.heroCityStackWidth}",
+                        "height": "${constant.weather.layout.heroCityNameHeight}",
+                        "mode": "flow"
+                      },
+                      "style": {
+                        "textColor": "#f7fbff",
+                        "fontSize": "${constant.weather.font.lg}",
+                        "textAlign": "left",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "北京"
+                      },
+                      "bindings": {
+                        "labelProps.text": "cityName"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "home_updated_at",
+                      "placement": {
+                        "width": "${constant.weather.layout.heroCityStackWidth}",
+                        "height": "${constant.weather.layout.heroUpdatedHeight}",
+                        "mode": "flow"
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.caption}",
+                        "textAlign": "left",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "7月22日 周三 · 14:35 模型更新"
+                      },
+                      "bindings": {
+                        "labelProps.text": "updatedAt"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    }
+                  ]
+                }
+              ],
+              "stateStyles": {
+                "pressed": {
+                  "bgColor": "#1A4164"
+                }
+              }
+            },
+            {
+              "type": "container",
+              "id": "home_current_summary",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": 2
+              },
+              "placement": {
+                "width": "${constant.weather.layout.heroSummaryWidth}",
+                "height": "${constant.weather.layout.heroSummaryHeight}",
+                "mode": "absolute",
+                "x": "${constant.weather.layout.heroSummaryX}",
+                "y": "${constant.weather.layout.heroSummaryY}"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "home_current_temp",
+                  "placement": {
+                    "width": "${constant.weather.layout.heroSummaryTextWidth}",
+                    "height": "${constant.weather.layout.heroTempHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#f7fbff",
+                    "fontSize": "${constant.weather.font.temp}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "31°"
+                  },
+                  "bindings": {
+                    "labelProps.text": "currentTemp"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_condition_text",
+                  "placement": {
+                    "width": "${constant.weather.layout.heroSummaryTextWidth}",
+                    "height": "${constant.weather.layout.heroConditionHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#f7fbff",
+                    "fontSize": "${constant.weather.font.lg}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "晴朗"
+                  },
+                  "bindings": {
+                    "labelProps.text": "conditionText"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_high_low_text",
+                  "placement": {
+                    "width": "${constant.weather.layout.heroSummaryTextWidth}",
+                    "height": "${constant.weather.layout.heroHighLowHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#b9cad8",
+                    "fontSize": "${constant.weather.font.sm}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "最高 34° · 最低 24°"
+                  },
+                  "bindings": {
+                    "labelProps.text": "highLowText"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_feels_like_text",
+                  "placement": {
+                    "width": "${constant.weather.layout.heroSummaryTextWidth}",
+                    "height": "${constant.weather.layout.heroFeelsLikeHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#b9cad8",
+                    "fontSize": "${constant.weather.font.caption}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "体感温度 33°"
+                  },
+                  "bindings": {
+                    "labelProps.text": "feelsLikeText"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "id": "home_aqi_pill",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "start"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.heroAqiPillWidth}",
+                "height": "${constant.weather.layout.heroAqiPillHeight}",
+                "mode": "absolute",
+                "x": "${constant.weather.layout.heroAqiPillX}",
+                "y": "${constant.weather.layout.heroAqiPillY}"
+              },
+              "style": {
+                "bgColor": "#102d47",
+                "borderColor": "#33536d",
+                "borderWidth": 1,
+                "radius": "${constant.weather.layout.cardRadius}",
+                "paddingTop": "${constant.weather.layout.heroAqiPillPaddingY}",
+                "paddingRight": "${constant.weather.layout.heroAqiPillPaddingX}",
+                "paddingBottom": "${constant.weather.layout.heroAqiPillPaddingY}",
+                "paddingLeft": "${constant.weather.layout.heroAqiPillPaddingX}"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "home_aqi_pill_title",
+                  "placement": {
+                    "width": "${constant.weather.layout.heroAqiPillTextWidth}",
+                    "height": "${constant.weather.layout.heroAqiPillTitleHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#b9cad8",
+                    "fontSize": "${constant.weather.font.caption}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "空气质量"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_aqi_pill_value",
+                  "placement": {
+                    "width": "${constant.weather.layout.heroAqiPillTextWidth}",
+                    "height": "${constant.weather.layout.heroAqiPillValueHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#7ce3b5",
+                    "fontSize": "${constant.weather.font.lg}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "42 · 优"
+                  },
+                  "bindings": {
+                    "labelProps.text": "aqiValue",
+                    "style.textColor": "aqiColor"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "home_alert_bar",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "start",
+            "crossAlign": "center"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.alertHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "bgColor": "#102d47",
+            "borderColor": "#ff8266",
+            "borderWidth": 1,
+            "radius": "${constant.weather.layout.cardRadius}",
+            "paddingRight": "${constant.weather.layout.cardPadding}",
+            "paddingLeft": "${constant.weather.layout.cardPadding}"
+          },
+          "children": [
+            {
+              "type": "label",
+              "id": "home_alert_text",
+              "placement": {
+                "width": "${constant.weather.layout.cardInnerWidth}",
+                "height": "${constant.weather.layout.alertTextHeight}",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#f7fbff",
+                "fontSize": "${constant.weather.font.sm}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "高温黄色预警 · 今日 14:00–18:00"
+              },
+              "bindings": {
+                "labelProps.text": "alertText"
+              },
+              "commonProps": {
+                "clickable": false
+              }
+            }
+          ],
+          "bindings": {
+            "commonProps.hidden": "alertHidden"
+          }
+        },
+        {
+          "type": "container",
+          "id": "home_hourly_card",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "column",
+            "mainAlign": "start",
+            "crossAlign": "start",
+            "gap": "${constant.weather.layout.cardGap}"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.hourlyCardHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "bgColor": "#102d47",
+            "borderColor": "#33536d",
+            "borderWidth": 1,
+            "radius": "${constant.weather.layout.cardRadius}",
+            "paddingTop": "${constant.weather.layout.hourlyCardPaddingY}",
+            "paddingRight": "${constant.weather.layout.cardPadding}",
+            "paddingBottom": "${constant.weather.layout.hourlyCardPaddingY}",
+            "paddingLeft": "${constant.weather.layout.cardPadding}"
+          },
+          "children": [
+            {
+              "type": "container",
+              "id": "home_hourly_header",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "spaceBetween",
+                "crossAlign": "center"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.cardInnerWidth}",
+                "height": "${constant.weather.layout.hourlyHeaderHeight}",
+                "mode": "flow"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "home_hourly_title",
+                  "placement": {
+                    "width": "${constant.weather.layout.hourlyTitleWidth}",
+                    "height": "${constant.weather.layout.hourlyTitleHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#b9cad8",
+                    "fontSize": "${constant.weather.font.section}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "逐小时预报"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_hourly_range_label",
+                  "placement": {
+                    "width": "${constant.weather.layout.hourlyRangeWidth}",
+                    "height": "${constant.weather.layout.hourlyRangeHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#65c7ff",
+                    "fontSize": "${constant.weather.font.caption}",
+                    "textAlign": "right",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "未来 24 小时"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "id": "home_hourly_list",
+              "commonProps": {
+                "scrollable": true,
+                "clickable": true
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.weather.layout.hourlyGap}"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.cardInnerWidth}",
+                "height": "${constant.weather.layout.hourlyListHeight}",
+                "mode": "flow"
+              },
+              "children": [
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_00",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "现在"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_clear}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "0%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "31°"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_01",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "15时"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_clear}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "0%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "32°"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_02",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "16时"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_clear}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "0%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "33°"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_03",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "17时"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_clear}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "0%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "33°"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_04",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "18时"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_clear}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "0%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "32°"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_05",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "19时"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_clear}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "0%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "30°"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_06",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "20时"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_clear}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "5%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "29°"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "templateRef",
+                  "id": "home_hour_07",
+                  "templateId": "hourly_item",
+                  "overrides": {
+                    ".": {
+                      "placement": {
+                        "mode": "flow",
+                        "width": "${constant.weather.layout.hourlyItemWidth}",
+                        "height": "${constant.weather.layout.hourlyItemHeight}"
+                      },
+                      "commonProps": {
+                        "scrollable": false
+                      }
+                    },
+                    "hourly_item_time": {
+                      "labelProps": {
+                        "text": "21时"
+                      }
+                    },
+                    "hourly_item_icon": {
+                      "imageProps": {
+                        "src": "${image.icon_partly_cloudy}",
+                        "innerAlign": "contain"
+                      }
+                    },
+                    "hourly_item_precip": {
+                      "labelProps": {
+                        "text": "5%"
+                      }
+                    },
+                    "hourly_item_temp": {
+                      "labelProps": {
+                        "text": "28°"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "home_daily_card",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "column",
+            "mainAlign": "start",
+            "crossAlign": "start",
+            "gap": "${constant.weather.layout.cardGap}"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.dailyCardHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "bgColor": "#102d47",
+            "borderColor": "#33536d",
+            "borderWidth": 1,
+            "radius": "${constant.weather.layout.cardRadius}",
+            "padding": "${constant.weather.layout.cardPadding}"
+          },
+          "children": [
+            {
+              "type": "container",
+              "id": "home_daily_header",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "spaceBetween",
+                "crossAlign": "center"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.cardInnerWidth}",
+                "height": "${constant.weather.layout.dailyHeaderHeight}",
+                "mode": "flow"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "home_daily_title",
+                  "placement": {
+                    "width": "${constant.weather.layout.dailyTitleWidth}",
+                    "height": "${constant.weather.layout.dailyTitleHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#b9cad8",
+                    "fontSize": "${constant.weather.font.section}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "未来7天"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_daily_trend_label",
+                  "placement": {
+                    "width": "${constant.weather.layout.dailyTrendWidth}",
+                    "height": "${constant.weather.layout.dailyTrendHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#65c7ff",
+                    "fontSize": "${constant.weather.font.caption}",
+                    "textAlign": "right",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "温度趋势"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "id": "home_daily_list",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.weather.layout.dailyRowGap}"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.cardInnerWidth}",
+                "height": "${constant.weather.layout.dailyListHeight}",
+                "mode": "flow"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "home_insights_row",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "start",
+            "crossAlign": "start",
+            "gap": "${constant.weather.layout.pageGap}"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.aqiCardHeight}",
+            "mode": "flow"
+          },
+          "children": [
+            {
+              "type": "container",
+              "id": "home_air_quality_card",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.weather.layout.cardGap}"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.aqiCardHeight}",
+                "mode": "flow"
+              },
+              "style": {
+                "bgColor": "#102d47",
+                "borderColor": "#33536d",
+                "borderWidth": 1,
+                "radius": "${constant.weather.layout.cardRadius}",
+                "padding": "${constant.weather.layout.cardPadding}"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "home_aqi_title",
+                  "placement": {
+                    "width": "${constant.weather.layout.cardInnerWidth}",
+                    "height": "${constant.weather.layout.aqiTitleHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#b9cad8",
+                    "fontSize": "${constant.weather.font.section}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "美国 AQI"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_aqi_value",
+                  "placement": {
+                    "width": "${constant.weather.layout.cardInnerWidth}",
+                    "height": "${constant.weather.layout.aqiValueHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#7ce3b5",
+                    "fontSize": "${constant.weather.font.xl}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "42 · 优"
+                  },
+                  "bindings": {
+                    "labelProps.text": "aqiValue",
+                    "style.textColor": "aqiColor"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "home_aqi_detail",
+                  "placement": {
+                    "width": "${constant.weather.layout.cardInnerWidth}",
+                    "height": "${constant.weather.layout.aqiDetailHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#f7fbff",
+                    "fontSize": "${constant.weather.font.sm}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "空气清新，适合户外活动"
+                  },
+                  "bindings": {
+                    "labelProps.text": "aqiDetail"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "progressBar",
+                  "id": "home_aqi_progress",
+                  "layout": {
+                    "type": "none"
+                  },
+                  "placement": {
+                    "width": "${constant.weather.layout.cardInnerWidth}",
+                    "height": "${constant.weather.layout.aqiProgressHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "bgColor": "#1a4164",
+                    "radius": "${constant.weather.layout.aqiProgressRadius}"
+                  },
+                  "rangeProps": {
+                    "value": 42,
+                    "min": 0,
+                    "max": 500,
+                    "step": 1
+                  },
+                  "children": [
+                    {
+                      "type": "container",
+                      "id": "home_aqi_progress_fill",
+                      "commonProps": {
+                        "scrollable": false,
+                        "hidden": true,
+                        "clickable": false
+                      },
+                      "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "start"
+                      },
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiProgressFillWidth}",
+                        "height": "${constant.weather.layout.aqiProgressHeight}",
+                        "mode": "absolute",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "style": {
+                        "bgColor": "#7ce3b5",
+                        "radius": "${constant.weather.layout.aqiProgressRadius}"
+                      }
+                    }
+                  ],
+                  "partStyles": {
+                    "indicator": {
+                      "bgColor": "#65C7FF",
+                      "radius": 8
+                    }
+                  },
+                  "bindings": {
+                    "rangeProps.value": "aqiProgress",
+                    "partStyles.indicator.bgColor": "aqiColor"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                },
+                {
+                  "type": "container",
+                  "id": "home_aqi_scale",
+                  "placement": {
+                    "width": "${constant.weather.layout.cardInnerWidth}",
+                    "height": "${constant.weather.layout.aqiScaleHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {},
+                  "commonProps": {
+                    "scrollable": false,
+                    "clickable": false
+                  },
+                  "layout": {
+                    "type": "none"
+                  },
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "home_aqi_scale_0",
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiScaleLabelWidth}",
+                        "height": "${constant.weather.layout.aqiScaleHeight}",
+                        "mode": "absolute",
+                        "x": "${constant.weather.layout.aqiScaleX0}",
+                        "y": 0
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.micro}",
+                        "textAlign": "left",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "0"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "home_aqi_scale_1",
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiScaleLabelWidth}",
+                        "height": "${constant.weather.layout.aqiScaleHeight}",
+                        "mode": "absolute",
+                        "x": "${constant.weather.layout.aqiScaleX1}",
+                        "y": 0
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.micro}",
+                        "textAlign": "center",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "50"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "home_aqi_scale_2",
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiScaleLabelWidth}",
+                        "height": "${constant.weather.layout.aqiScaleHeight}",
+                        "mode": "absolute",
+                        "x": "${constant.weather.layout.aqiScaleX2}",
+                        "y": 0
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.micro}",
+                        "textAlign": "center",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "100"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "home_aqi_scale_3",
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiScaleLabelWidth}",
+                        "height": "${constant.weather.layout.aqiScaleHeight}",
+                        "mode": "absolute",
+                        "x": "${constant.weather.layout.aqiScaleX3}",
+                        "y": 0
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.micro}",
+                        "textAlign": "center",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "150"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "home_aqi_scale_4",
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiScaleLabelWidth}",
+                        "height": "${constant.weather.layout.aqiScaleHeight}",
+                        "mode": "absolute",
+                        "x": "${constant.weather.layout.aqiScaleX4}",
+                        "y": 0
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.micro}",
+                        "textAlign": "center",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "200"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "home_aqi_scale_5",
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiScaleLabelWidth}",
+                        "height": "${constant.weather.layout.aqiScaleHeight}",
+                        "mode": "absolute",
+                        "x": "${constant.weather.layout.aqiScaleX5}",
+                        "y": 0
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.micro}",
+                        "textAlign": "center",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "300"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "home_aqi_scale_6",
+                      "placement": {
+                        "width": "${constant.weather.layout.aqiScaleLabelWidth}",
+                        "height": "${constant.weather.layout.aqiScaleHeight}",
+                        "mode": "absolute",
+                        "x": "${constant.weather.layout.aqiScaleX6}",
+                        "y": 0
+                      },
+                      "style": {
+                        "textColor": "#b9cad8",
+                        "fontSize": "${constant.weather.font.micro}",
+                        "textAlign": "right",
+                        "font": "${font.zh_CN}"
+                      },
+                      "labelProps": {
+                        "text": "500"
+                      },
+                      "commonProps": {
+                        "clickable": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "label",
+                  "id": "home_data_source",
+                  "placement": {
+                    "width": "${constant.weather.layout.cardInnerWidth}",
+                    "height": "${constant.weather.layout.aqiDataSourceHeight}",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#65c7ff",
+                    "fontSize": "${constant.weather.font.xs}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "天气与空气质量数据：Open-Meteo.com 模型预报（非站点实况）· CC BY 4.0"
+                  },
+                  "commonProps": {
+                    "clickable": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "home_metrics_section",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "column",
+            "mainAlign": "start",
+            "crossAlign": "start",
+            "gap": "${constant.weather.layout.pageGap}"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.metricsSectionHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "paddingTop": "${constant.weather.layout.metricsSectionPaddingTop}"
+          },
+          "children": [
+            {
+              "type": "label",
+              "id": "home_metrics_title",
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.metricsTitleHeight}",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#b9cad8",
+                "fontSize": "${constant.weather.font.section}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "天气详情"
+              },
+              "commonProps": {
+                "clickable": false
+              }
+            },
+            {
+              "type": "container",
+              "id": "home_metrics_row_01",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.weather.layout.metricsColGap}"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.metricsRowHeight}",
+                "mode": "flow"
+              },
+              "children": []
+            },
+            {
+              "type": "container",
+              "id": "home_metrics_row_02",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.weather.layout.metricsColGap}"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.metricsRowHeight}",
+                "mode": "flow"
+              },
+              "children": []
+            },
+            {
+              "type": "container",
+              "id": "home_metrics_row_03",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.weather.layout.metricsColGap}"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.metricsRowHeight}",
+                "mode": "flow"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "id": "home_demo_footer",
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.footerHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "textColor": "#b9cad8",
+            "fontSize": "${constant.weather.font.caption}",
+            "textAlign": "center",
+            "font": "${font.zh_CN}"
+          },
+          "labelProps": {
+            "text": "演示天气数据 · 7月22日 14:35"
+          },
+          "commonProps": {
+            "clickable": false
+          }
+        }
+      ]
+    }
+  ],
+  "mount_mode": "eager"
+}

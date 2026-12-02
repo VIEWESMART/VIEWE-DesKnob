@@ -1,0 +1,13 @@
+# Machine-local IDF paths (copy from idf_env.local.bat.example)
+idf_env.local.bat
+
+# ESP-IDF local build outputs
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+*.log
+*.bin
+*.elf
+*.map

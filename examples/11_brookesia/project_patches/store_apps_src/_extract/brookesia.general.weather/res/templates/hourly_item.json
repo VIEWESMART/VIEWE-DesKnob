@@ -1,0 +1,122 @@
+{
+  "type": "viewTemplate",
+  "id": "hourly_item",
+  "node": {
+    "type": "container",
+    "commonProps": {
+      "scrollable": false,
+      "clickable": false
+    },
+    "layout": {
+      "type": "flex",
+      "flexFlow": "column",
+      "mainAlign": "spaceBetween",
+      "crossAlign": "center"
+    },
+    "placement": {
+      "width": "${constant.weather.layout.hourlyItemWidth}",
+      "height": "${constant.weather.layout.hourlyItemHeight}"
+    },
+    "style": {
+      "padding": "${constant.weather.layout.hourlyItemPadding}"
+    },
+    "children": [
+      {
+        "type": "label",
+        "id": "hourly_item_time",
+        "placement": {
+          "width": "wrap",
+          "height": "wrap",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#b9cad8",
+          "fontSize": "${constant.weather.font.caption}",
+          "textAlign": "left",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "现在"
+        },
+        "bindings": {
+          "labelProps.text": "time"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      },
+      {
+        "type": "image",
+        "id": "hourly_item_icon",
+        "layout": {
+          "type": "none"
+        },
+        "placement": {
+          "width": "${constant.weather.layout.hourlyIconSize}",
+          "height": "${constant.weather.layout.hourlyIconSize}",
+          "mode": "flow"
+        },
+        "imageProps": {
+          "src": "${image.icon_clear}",
+          "innerAlign": "contain"
+        },
+        "bindings": {
+          "imageProps.src": "icon",
+          "commonProps.hidden": "iconHidden"
+        },
+        "commonProps": {
+          "clickable": false,
+          "hidden": true
+        }
+      },
+      {
+        "type": "label",
+        "id": "hourly_item_precip",
+        "placement": {
+          "width": "wrap",
+          "height": "wrap",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#58b8ff",
+          "fontSize": "${constant.weather.font.caption}",
+          "textAlign": "left",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "0%"
+        },
+        "bindings": {
+          "labelProps.text": "precip"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      },
+      {
+        "type": "label",
+        "id": "hourly_item_temp",
+        "placement": {
+          "width": "wrap",
+          "height": "wrap",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#f7fbff",
+          "fontSize": "${constant.weather.font.lg}",
+          "textAlign": "left",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "31°"
+        },
+        "bindings": {
+          "labelProps.text": "temp"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      }
+    ]
+  }
+}

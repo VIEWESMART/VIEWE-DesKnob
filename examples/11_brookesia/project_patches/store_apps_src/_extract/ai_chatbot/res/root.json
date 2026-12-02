@@ -1,0 +1,44 @@
+{
+    "version": "0.1.0",
+    "assets": [
+        "constants/default.json",
+        "i18n/en.json",
+        "images/index.json",
+        "flows/ai_chatbot.json",
+        "flows/chrome.json",
+        "screens/chrome.json",
+        "screens/chat.json",
+        "screens/settings.json",
+        "screens/agent_select.json",
+        "templates/menu_item.json",
+        "templates/nav_menu_item.json",
+        "templates/chat_message_agent.json",
+        "templates/chat_message_user.json"
+    ],
+    "variants": [
+        {
+            "when": "${expr(${env.language} == \"zh_CN\")}",
+            "assets": [
+                "i18n/zh_CN.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} == 1024dp && ${env.heightDp} == 600dp)}",
+            "assets": [
+                "constants/1024x600.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} == 800dp && ${env.heightDp} == 480dp)}",
+            "assets": [
+                "constants/800x480.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} < ${env.heightDp})}",
+            "assets": [
+                "constants/portrait.json"
+            ]
+        }
+    ]
+}

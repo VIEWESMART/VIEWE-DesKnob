@@ -1,0 +1,84 @@
+{
+    "type": "viewTemplate",
+    "id": "nes_rom_item",
+    "node": {
+        "type": "button",
+        "commonProps": {
+            "clickable": true,
+            "scrollable": false
+        },
+        "events": [
+            {
+                "type": "clicked",
+                "action": "nes.rom.select"
+            }
+        ],
+        "bindings": {
+            "commonProps.disabled": "disabled"
+        },
+        "styleRefs": [
+            "app.listItem"
+        ],
+        "style": {
+            "opacity": 232,
+            "radius": "8dp",
+            "padding": "8dp"
+        },
+        "layout": {
+            "type": "flex",
+            "flexFlow": "column",
+            "mainAlign": "center",
+            "crossAlign": "start",
+            "gap": "2dp"
+        },
+        "placement": {
+            "mode": "flow",
+            "width": "match",
+            "height": "54dp"
+        },
+        "children": [
+            {
+                "type": "label",
+                "id": "title",
+                "bindings": {
+                    "labelProps.text": "title"
+                },
+                "labelProps": {
+                    "text": "${constant.nesEmulator.i18n.rom}"
+                },
+                "styleRefs": [
+                    "app.listItemTitle"
+                ],
+                "style": {
+                    "fontSize": "15sp"
+                },
+                "placement": {
+                    "mode": "flow",
+                    "width": "match",
+                    "height": "22dp"
+                }
+            },
+            {
+                "type": "label",
+                "id": "detail",
+                "bindings": {
+                    "labelProps.text": "detail"
+                },
+                "labelProps": {
+                    "text": ""
+                },
+                "styleRefs": [
+                    "app.listItemValue"
+                ],
+                "style": {
+                    "fontSize": "11sp"
+                },
+                "placement": {
+                    "mode": "flow",
+                    "width": "match",
+                    "height": "18dp"
+                }
+            }
+        ]
+    }
+}

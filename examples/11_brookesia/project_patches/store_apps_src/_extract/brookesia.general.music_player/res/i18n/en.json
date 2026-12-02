@@ -1,0 +1,29 @@
+{
+    "type": "constant",
+    "data": {
+        "musicPlayer": {
+            "i18n": {
+                "track": "Track",
+                "ready": "Ready",
+                "music": "Music",
+                "no_music": "No music",
+                "no_mp3": "No mp3 files found",
+                "prev": "Prev",
+                "play": "Play",
+                "pause": "Pause",
+                "resume": "Resume",
+                "next": "Next",
+                "playlist": "Playlist",
+                "playlist_ui_error": "Playlist UI error",
+                "audio_unavailable": "Audio service unavailable",
+                "playing": "Playing",
+                "no_music_dialog_title": "No music found",
+                "no_music_dialog_body_prefix": "No MP3 files were found. Put .mp3 files in ",
+                "no_music_dialog_body_suffix": " and refresh or reopen Music Player.",
+                "source_app_files": "App files",
+                "source_public_music": "Public music",
+                "ok": "OK"
+            }
+        }
+    }
+}

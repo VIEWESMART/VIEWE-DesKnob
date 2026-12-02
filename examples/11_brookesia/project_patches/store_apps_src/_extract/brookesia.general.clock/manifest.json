@@ -1,0 +1,30 @@
+{
+    "package": {
+        "id": "brookesia.general.clock",
+        "name": {
+            "en": "Chronos",
+            "zh_CN": "时钟"
+        },
+        "version": "0.2.0",
+        "visible": true,
+        "systems": [
+            "super"
+        ]
+    },
+    "runtime": {
+        "type": "JavaScript",
+        "entry": "app/app.js",
+        "resource_dir": "res",
+        "arguments": []
+    },
+    "services": [
+        {
+            "name": "Storage",
+            "version": "0.8.1"
+        },
+        {
+            "name": "AudioPlayback",
+            "version": "0.8.1"
+        }
+    ]
+}

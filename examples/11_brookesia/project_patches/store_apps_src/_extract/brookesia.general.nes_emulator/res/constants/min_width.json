@@ -1,0 +1,10 @@
+{
+    "type": "constant",
+    "data": {
+        "nes": {
+            "viewport": {
+                "width": "256dp"
+            }
+        }
+    }
+}

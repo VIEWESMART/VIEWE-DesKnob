@@ -1,0 +1,35 @@
+{
+    "version": "0.1.0",
+    "assets": [
+        "constants/default.json",
+        "i18n/en.json",
+        "templates/rom_item.json",
+        "screens/nes_emulator.json",
+        "flows/nes_emulator.json",
+        "images/index.json"
+    ],
+    "variants": [
+        {
+            "when": "${expr(${env.widthDp} == 360dp && ${env.heightDp} == 360dp)}",
+            "assets": ["constants/round360.json"]
+        },
+        {
+            "when": "${expr(${env.language} == \"zh_CN\")}",
+            "assets": [
+                "i18n/zh_CN.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.heightDp} < 299dp)}",
+            "assets": [
+                "constants/min_width.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.heightDp} < 299dp)}",
+            "assets": [
+                "constants/min_height.json"
+            ]
+        }
+    ]
+}

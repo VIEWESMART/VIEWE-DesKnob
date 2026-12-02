@@ -1,0 +1,320 @@
+{
+    "type": "screenFlow",
+    "id": "main",
+    "screens": [
+        "world_clock",
+        "city_picker",
+        "alarms",
+        "alarm_editor",
+        "stopwatch",
+        "timer",
+        "alarm_ringing",
+        "timer_ringing",
+        "appearance",
+        "settings",
+        "alarm_sound"
+    ],
+    "initial": "world_clock",
+    "transitions": [
+        {
+            "from": [],
+            "action": "proto.world_clock_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.world_clock_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.world_clock_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.world_clock_add_city.clicked",
+            "to": "city_picker"
+        },
+        {
+            "from": [],
+            "action": "proto.city_picker_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.city_picker_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.city_picker_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.city_picker_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.city_picker_cancel.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.alarms_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.alarms_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.alarms_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_preview_edit_1.clicked",
+            "to": "alarm_editor"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_preview_edit_2.clicked",
+            "to": "alarm_editor"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_preview_edit_3.clicked",
+            "to": "alarm_editor"
+        },
+        {
+            "from": [],
+            "action": "proto.alarms_add.clicked",
+            "to": "alarm_editor"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_delete.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_cancel.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_save.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_preview_ring.clicked",
+            "to": "alarm_ringing"
+        },
+        {
+            "from": [],
+            "action": "proto.stopwatch_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.stopwatch_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.stopwatch_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_preview_ring.clicked",
+            "to": "timer_ringing"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_ringing_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_ringing_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_ringing_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_ringing_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_ringing_primary.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_ringing_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_ringing_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_ringing_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_ringing_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_ringing_primary.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.appearance_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.world_clock_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.city_picker_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.alarms_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_editor_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.stopwatch_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.alarm_ringing_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.timer_ringing_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.appearance_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.appearance_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.appearance_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "proto.appearance_nav_settings.clicked",
+            "to": "settings"
+        },
+        {
+            "from": [],
+            "action": "proto.settings_nav_world_clock.clicked",
+            "to": "world_clock"
+        },
+        {
+            "from": [],
+            "action": "proto.settings_nav_alarms.clicked",
+            "to": "alarms"
+        },
+        {
+            "from": [],
+            "action": "proto.settings_nav_stopwatch.clicked",
+            "to": "stopwatch"
+        },
+        {
+            "from": [],
+            "action": "proto.settings_nav_timer.clicked",
+            "to": "timer"
+        },
+        {
+            "from": [],
+            "action": "settings.open_appearance.clicked",
+            "to": "appearance"
+        },
+        {
+            "from": [],
+            "action": "settings.open_alarm_sound.clicked",
+            "to": "alarm_sound"
+        }
+    ]
+}

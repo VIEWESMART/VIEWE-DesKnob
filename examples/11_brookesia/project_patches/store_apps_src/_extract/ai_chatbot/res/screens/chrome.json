@@ -1,0 +1,412 @@
+{
+    "type": "viewScreen",
+    "id": "ai_chatbot_chrome",
+    "commonProps": {
+        "scrollable": false,
+        "clickable": false
+    },
+    "bindings": {
+        "commonProps.hidden": "commonProps.hidden"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "header_bg",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "0dp",
+                "y": "0dp",
+                "width": "${env.widthDp}",
+                "height": "66dp"
+            },
+            "style": {
+                "bgColor": "#F8F2F1"
+            },
+            "children": []
+        },
+        {
+            "type": "container",
+            "id": "header_glow",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "568dp",
+                "y": "-60dp",
+                "width": "240dp",
+                "height": "120dp"
+            },
+            "style": {
+                "bgColor": "#FFE7C8",
+                "radius": "60dp"
+            },
+            "children": []
+        },
+        {
+            "type": "container",
+            "id": "mark_box",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "16dp",
+                "y": "14dp",
+                "width": "42dp",
+                "height": "42dp"
+            },
+            "style": {
+                "bgColor": "#E8362D",
+                "radius": "15dp"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "mark",
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "0dp",
+                        "y": "9dp",
+                        "width": "42dp",
+                        "height": "24dp"
+                    },
+                    "style": {
+                        "textColor": "#FFFFFF",
+                        "fontSize": "24sp",
+                        "textAlign": "center"
+                    },
+                    "labelProps": {
+                        "text": "AI",
+                        "longMode": "dot"
+                    }
+                }
+            ]
+        },
+        {
+            "type": "container",
+            "id": "status_dot",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "64dp",
+                "y": "24dp",
+                "width": "8dp",
+                "height": "8dp"
+            },
+            "style": {
+                "bgColor": "#4CCFD6",
+                "radius": "4dp"
+            },
+            "children": []
+        },
+        {
+            "type": "label",
+            "id": "title",
+            "placement": {
+                "mode": "absolute",
+                "x": "78dp",
+                "y": "15dp",
+                "width": "210dp",
+                "height": "32dp"
+            },
+            "style": {
+                "textColor": "#2F3033",
+                "fontSize": "28sp"
+            },
+            "labelProps": {
+                "text": "AI Chatbot",
+                "longMode": "dot"
+            },
+            "bindings": {
+                "labelProps.text": "labelProps.text"
+            }
+        },
+        {
+            "type": "label",
+            "id": "status",
+            "placement": {
+                "mode": "absolute",
+                "x": "78dp",
+                "y": "43dp",
+                "width": "390dp",
+                "height": "18dp"
+            },
+            "style": {
+                "textColor": "#777173",
+                "fontSize": "12sp"
+            },
+            "labelProps": {
+                "text": "Starting",
+                "longMode": "dot"
+            },
+            "bindings": {
+                "labelProps.text": "labelProps.text"
+            }
+        },
+        {
+            "type": "button",
+            "id": "clear",
+            "commonProps": {
+                "scrollable": false,
+                "hidden": true
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "676dp",
+                "y": "16dp",
+                "width": "94dp",
+                "height": "34dp"
+            },
+            "style": {
+                "bgColor": "#FFF9F8",
+                "borderColor": "#E4D9D5",
+                "borderWidth": "1dp",
+                "radius": "17dp"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "label",
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "0dp",
+                        "y": "9dp",
+                        "width": "94dp",
+                        "height": "18dp"
+                    },
+                    "style": {
+                        "textColor": "#2F3033",
+                        "fontSize": "13sp",
+                        "textAlign": "center"
+                    },
+                    "labelProps": {
+                        "text": "Clear",
+                        "longMode": "dot"
+                    },
+                    "bindings": {
+                        "labelProps.text": "labelProps.text"
+                    }
+                }
+            ],
+            "bindings": {
+                "commonProps.hidden": "commonProps.hidden"
+            },
+            "events": [
+                {
+                    "type": "clicked",
+                    "action": "ai_chatbot.history.clear"
+                }
+            ]
+        },
+        {
+            "type": "container",
+            "id": "header_hairline",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "0dp",
+                "y": "65dp",
+                "width": "${env.widthDp}",
+                "height": "1dp"
+            },
+            "style": {
+                "bgColor": "#E4D9D5"
+            },
+            "children": []
+        },
+        {
+            "type": "container",
+            "id": "nav_bg",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "0dp",
+                "y": "404dp",
+                "width": "${env.widthDp}",
+                "height": "76dp"
+            },
+            "style": {
+                "bgColor": "#F8F2F1"
+            },
+            "children": []
+        },
+        {
+            "type": "button",
+            "id": "chat",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "136dp",
+                "y": "407dp",
+                "width": "128dp",
+                "height": "54dp"
+            },
+            "style": {
+                "bgColor": "#E8362D",
+                "borderColor": "#E8362D",
+                "borderWidth": "0dp",
+                "radius": "18dp"
+            },
+            "children": [
+                {
+                    "type": "image",
+                    "id": "icon",
+                    "commonProps": {
+                        "scrollable": false,
+                        "clickable": false
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "53dp",
+                        "y": "8dp",
+                        "width": "22dp",
+                        "height": "22dp"
+                    },
+                    "style": {
+                        "imageRecolor": "#FFFFFF",
+                        "imageRecolorOpacity": 255
+                    },
+                    "imageProps": {
+                        "src": "${image.nav.chat}",
+                        "innerAlign": "contain"
+                    },
+                    "bindings": {
+                        "style.imageRecolor": "style.imageRecolor",
+                        "style.imageRecolorOpacity": "style.imageRecolorOpacity"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "label",
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "0dp",
+                        "y": "33dp",
+                        "width": "128dp",
+                        "height": "18dp"
+                    },
+                    "style": {
+                        "textColor": "#FFFFFF",
+                        "fontSize": "13sp",
+                        "textAlign": "center"
+                    },
+                    "labelProps": {
+                        "text": "Chat",
+                        "longMode": "dot"
+                    },
+                    "bindings": {
+                        "labelProps.text": "labelProps.text",
+                        "style.textColor": "style.textColor"
+                    }
+                }
+            ],
+            "bindings": {
+                "style.bgColor": "style.bgColor",
+                "style.borderColor": "style.borderColor",
+                "style.borderWidth": "style.borderWidth"
+            },
+            "events": [
+                {
+                    "type": "clicked",
+                    "action": "ai_chatbot.chat.open.chat"
+                }
+            ]
+        },
+        {
+            "type": "button",
+            "id": "settings",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "536dp",
+                "y": "407dp",
+                "width": "128dp",
+                "height": "54dp"
+            },
+            "style": {
+                "bgColor": "#FAF4F3",
+                "borderColor": "#E4D9D5",
+                "borderWidth": "1dp",
+                "radius": "18dp"
+            },
+            "children": [
+                {
+                    "type": "image",
+                    "id": "icon",
+                    "commonProps": {
+                        "scrollable": false,
+                        "clickable": false
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "53dp",
+                        "y": "8dp",
+                        "width": "22dp",
+                        "height": "22dp"
+                    },
+                    "style": {
+                        "imageRecolor": "#777173",
+                        "imageRecolorOpacity": 255
+                    },
+                    "imageProps": {
+                        "src": "${image.nav.settings}",
+                        "innerAlign": "contain"
+                    },
+                    "bindings": {
+                        "style.imageRecolor": "style.imageRecolor",
+                        "style.imageRecolorOpacity": "style.imageRecolorOpacity"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "label",
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "0dp",
+                        "y": "33dp",
+                        "width": "128dp",
+                        "height": "18dp"
+                    },
+                    "style": {
+                        "textColor": "#777173",
+                        "fontSize": "13sp",
+                        "textAlign": "center"
+                    },
+                    "labelProps": {
+                        "text": "Settings",
+                        "longMode": "dot"
+                    },
+                    "bindings": {
+                        "labelProps.text": "labelProps.text",
+                        "style.textColor": "style.textColor"
+                    }
+                }
+            ],
+            "bindings": {
+                "style.bgColor": "style.bgColor",
+                "style.borderColor": "style.borderColor",
+                "style.borderWidth": "style.borderWidth"
+            },
+            "events": [
+                {
+                    "type": "clicked",
+                    "action": "ai_chatbot.chat.open.settings"
+                }
+            ]
+        }
+    ]
+}

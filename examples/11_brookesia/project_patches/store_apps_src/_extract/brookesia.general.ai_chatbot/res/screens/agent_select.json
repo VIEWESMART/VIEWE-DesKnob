@@ -1,0 +1,250 @@
+{
+    "type": "viewScreen",
+    "id": "ai_chatbot_select",
+    "commonProps": {
+        "scrollable": false
+    },
+    "style": {
+        "bgColor": "#F3EEEE"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "select_header_bg",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "0dp",
+                "y": "0dp",
+                "width": "${env.widthDp}",
+                "height": "72dp"
+            },
+            "style": {
+                "bgColor": "#F8F2F1"
+            },
+            "children": []
+        },
+        {
+            "type": "button",
+            "id": "back",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "24dp",
+                "y": "20dp",
+                "width": "64dp",
+                "height": "34dp"
+            },
+            "style": {
+                "bgColor": "#FFF9F8",
+                "radius": "17dp"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "label",
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "0dp",
+                        "y": "9dp",
+                        "width": "64dp",
+                        "height": "24dp"
+                    },
+                    "style": {
+                        "textColor": "#2F3033",
+                        "fontSize": "13sp",
+                        "textAlign": "center"
+                    },
+                    "labelProps": {
+                        "text": "Back",
+                        "longMode": "dot"
+                    },
+                    "bindings": {
+                        "labelProps.text": "labelProps.text"
+                    }
+                }
+            ],
+            "events": [
+                {
+                    "type": "clicked",
+                    "action": "ai_chatbot.select.back"
+                }
+            ]
+        },
+        {
+            "type": "label",
+            "id": "title",
+            "placement": {
+                "mode": "absolute",
+                "x": "108dp",
+                "y": "13dp",
+                "width": "${expr(${env.widthDp} - 140dp)}",
+                "height": "34dp"
+            },
+            "style": {
+                "textColor": "#2F3033",
+                "fontSize": "28sp"
+            },
+            "labelProps": {
+                "text": "Select agent",
+                "longMode": "dot"
+            },
+            "bindings": {
+                "labelProps.text": "labelProps.text"
+            }
+        },
+        {
+            "type": "label",
+            "id": "subtitle",
+            "placement": {
+                "mode": "absolute",
+                "x": "108dp",
+                "y": "46dp",
+                "width": "${expr(${env.widthDp} - 140dp)}",
+                "height": "18dp"
+            },
+            "style": {
+                "textColor": "#777173",
+                "fontSize": "13sp"
+            },
+            "labelProps": {
+                "text": "Choose the active AI service",
+                "longMode": "dot"
+            },
+            "bindings": {
+                "labelProps.text": "labelProps.text"
+            }
+        },
+        {
+            "type": "container",
+            "id": "list_card",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "8dp",
+                "y": "76dp",
+                "width": "${expr(${env.widthDp} - 16dp)}",
+                "height": "${expr(${env.heightDp} - 200dp)}"
+            },
+            "style": {
+                "bgColor": "#FFF9F8",
+                "borderColor": "#E4D9D5",
+                "borderWidth": "1dp",
+                "radius": "22dp"
+            },
+            "children": [
+                {
+                    "type": "container",
+                    "id": "empty_state",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "0dp",
+                        "y": "0dp",
+                        "width": "${expr(${env.widthDp} - 16dp)}",
+                        "height": "${expr(${env.heightDp} - 200dp)}"
+                    },
+                    "style": {},
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "empty_orbit",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "${expr(${env.widthDp} - 120dp)}",
+                                "y": "48dp",
+                                "width": "148dp",
+                                "height": "148dp"
+                            },
+                            "style": {
+                                "bgColor": "#FFE8E5",
+                                "radius": "74dp"
+                            },
+                            "children": []
+                        },
+                        {
+                            "type": "label",
+                            "id": "message",
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "24dp",
+                                "y": "154dp",
+                                "width": "${expr(${env.widthDp} - 100dp)}",
+                                "height": "26dp"
+                            },
+                            "style": {
+                                "textColor": "#777173",
+                                "fontSize": "18sp"
+                            },
+                            "labelProps": {
+                                "text": "Agent manager unavailable",
+                                "longMode": "dot"
+                            },
+                            "bindings": {
+                                "labelProps.text": "labelProps.text"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "hint",
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "24dp",
+                                "y": "188dp",
+                                "width": "${expr(${env.widthDp} - 80dp)}",
+                                "height": "24dp"
+                            },
+                            "style": {
+                                "textColor": "#AEA5A7",
+                                "fontSize": "14sp"
+                            },
+                            "labelProps": {
+                                "text": "Create or connect an agent service to continue.",
+                                "longMode": "dot"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "commonProps.hidden": "commonProps.hidden"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "list",
+                    "commonProps": {
+                        "hidden": true,
+                        "scrollable": true
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "18dp",
+                        "y": "18dp",
+                        "width": "${expr(${env.widthDp} - 52dp)}",
+                        "height": "${expr(${env.heightDp} - 236dp)}"
+                    },
+                    "style": {},
+                    "children": [],
+                    "bindings": {
+                        "commonProps.hidden": "commonProps.hidden"
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "column",
+                        "gap": "10dp"
+                    }
+                }
+            ]
+        }
+    ]
+}

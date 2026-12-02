@@ -1,0 +1,11 @@
+{
+  "root": "root.json",
+  "icon_id": "launcher_icon",
+  "preload_dom": false,
+  "screen_flows": [
+    {
+      "screen_flow": "main",
+      "layer": "AppDefault"
+    }
+  ]
+}

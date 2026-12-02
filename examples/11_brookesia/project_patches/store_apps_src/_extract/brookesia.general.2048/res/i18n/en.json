@@ -1,0 +1,20 @@
+{
+    "type": "constant",
+    "data": {
+        "app2048": {
+            "i18n": {
+                "status_swipe": "Swipe to move",
+                "score": "SCORE",
+                "best": "BEST",
+                "new_game": "New Game",
+                "game_over": "Game over",
+                "preparing_board": "Preparing board",
+                "board_unavailable": "Board layout unavailable",
+                "win_title": "You win!",
+                "win_body": "You reached 2048. Start a new game?",
+                "restart": "Restart",
+                "continue": "Continue"
+            }
+        }
+    }
+}

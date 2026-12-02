@@ -1,0 +1,39 @@
+{
+    "type": "constant",
+    "data": {
+        "game2048": {
+            "layout": {
+                "pagePadding": "36dp",
+                "pageFlow": "column",
+                "pageGap": "6dp",
+                "headerWidth": "match",
+                "headerHeight": "48dp",
+                "headerColumns": ["match", "56dp", "56dp", "72dp"],
+                "headerRows": ["48dp"],
+                "titleBoxColumn": 0,
+                "titleBoxRow": 0,
+                "scoreBoxColumn": 1,
+                "scoreBoxRow": 0,
+                "bestBoxColumn": 2,
+                "bestBoxRow": 0,
+                "newGameColumn": 3,
+                "newGameRow": 0,
+                "scoreBoxWidth": "56dp",
+                "newGameWidth": "72dp",
+                "cardPadding": "6dp",
+                "boardSize": "248dp",
+                "boardPadding": "6dp",
+                "boardGap": "5dp",
+                "tileRadius": "6dp"
+            },
+            "font": {
+                "title": "18sp",
+                "status": "11sp",
+                "caption": "9sp",
+                "score": "12sp",
+                "button": "11sp",
+                "tile": "16sp"
+            }
+        }
+    }
+}

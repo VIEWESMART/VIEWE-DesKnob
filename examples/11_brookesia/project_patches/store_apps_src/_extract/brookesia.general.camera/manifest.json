@@ -1,0 +1,30 @@
+{
+    "package": {
+        "id": "brookesia.general.camera",
+        "name": {
+            "en": "Camera",
+            "zh_CN": "相机"
+        },
+        "version": "0.2.1",
+        "visible": true,
+        "systems": [
+            "super"
+        ]
+    },
+    "runtime": {
+        "type": "JavaScript",
+        "entry": "app/app.js",
+        "resource_dir": "res",
+        "arguments": []
+    },
+    "services": [
+        {
+            "name": "Display",
+            "version": "0.8.1"
+        },
+        {
+            "name": "VideoEncoder0",
+            "version": "0.8.1"
+        }
+    ]
+}

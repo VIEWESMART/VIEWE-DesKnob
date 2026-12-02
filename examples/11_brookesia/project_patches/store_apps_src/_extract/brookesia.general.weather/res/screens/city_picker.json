@@ -1,0 +1,870 @@
+{
+  "type": "viewScreen",
+  "id": "city_picker",
+  "commonProps": {
+    "scrollable": false,
+    "clickable": false
+  },
+  "layout": {
+    "type": "none"
+  },
+  "placement": {
+    "width": "match",
+    "height": "match"
+  },
+  "style": {
+    "bgColor": "#071827"
+  },
+  "children": [
+    {
+      "type": "container",
+      "id": "city_picker_scroll",
+      "commonProps": {
+        "scrollable": true
+      },
+      "layout": {
+        "type": "flex",
+        "flexFlow": "column",
+        "mainAlign": "start",
+        "crossAlign": "start",
+        "gap": "${constant.weather.layout.pageGap}"
+      },
+      "placement": {
+        "width": "match",
+        "height": "match",
+        "mode": "absolute",
+        "x": 0,
+        "y": 0
+      },
+      "style": {
+        "bgColor": "#071827",
+        "padding": "${constant.weather.layout.pagePadding}"
+      },
+      "children": [
+        {
+          "type": "container",
+          "id": "city_picker_header",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "start",
+            "crossAlign": "center",
+            "gap": "${constant.weather.layout.pickerHeaderGap}"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.pickerHeaderHeight}",
+            "mode": "flow"
+          },
+          "children": [
+            {
+              "type": "button",
+              "id": "city_back_button",
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "center",
+                "crossAlign": "center"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.pickerBackSize}",
+                "height": "${constant.weather.layout.pickerBackSize}",
+                "mode": "flow"
+              },
+              "style": {
+                "bgColor": "#102d47",
+                "radius": "${constant.weather.layout.pickerBackRadius}"
+              },
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.cancel"
+                }
+              ],
+              "stateStyles": {
+                "pressed": {
+                  "bgColor": "#1A4164"
+                }
+              },
+              "children": [
+                {
+                  "type": "image",
+                  "id": "city_back_icon",
+                  "commonProps": {
+                    "clickable": false
+                  },
+                  "layout": {
+                    "type": "none"
+                  },
+                  "placement": {
+                    "width": "${constant.weather.layout.pickerBackIconSize}",
+                    "height": "${constant.weather.layout.pickerBackIconSize}",
+                    "mode": "flow"
+                  },
+                  "imageProps": {
+                    "src": "${image.city_back_icon}",
+                    "innerAlign": "contain"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "id": "city_picker_title_wrap",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "center",
+                "crossAlign": "start",
+                "gap": 1
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "${constant.weather.layout.pickerTitleWrapHeight}",
+                "mode": "flow",
+                "flexGrow": 1
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "city_picker_title",
+                  "commonProps": {
+                    "clickable": false
+                  },
+                  "placement": {
+                    "width": "wrap",
+                    "height": "wrap",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#f7fbff",
+                    "fontSize": "${constant.weather.font.pickerTitle}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "选择城市"
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "city_picker_subtitle",
+                  "commonProps": {
+                    "clickable": false
+                  },
+                  "placement": {
+                    "width": "wrap",
+                    "height": "wrap",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#b9cad8",
+                    "fontSize": "${constant.weather.font.caption}",
+                    "textAlign": "left",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "英文名或拼音搜索 · 结果以中文显示"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "id": "city_picker_count_badge",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "layout": {
+                "type": "flex",
+                "flexFlow": "row",
+                "mainAlign": "center",
+                "crossAlign": "center"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.pickerBadgeWidth}",
+                "height": "${constant.weather.layout.pickerBadgeHeight}",
+                "mode": "flow"
+              },
+              "style": {
+                "bgColor": "#17496D",
+                "radius": "${constant.weather.layout.pickerBadgeRadius}"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "city_picker_count",
+                  "commonProps": {
+                    "clickable": false
+                  },
+                  "placement": {
+                    "width": "wrap",
+                    "height": "wrap",
+                    "mode": "flow"
+                  },
+                  "style": {
+                    "textColor": "#65c7ff",
+                    "fontSize": "${constant.weather.font.caption}",
+                    "textAlign": "center",
+                    "font": "${font.zh_CN}"
+                  },
+                  "labelProps": {
+                    "text": "3/6 个收藏"
+                  },
+                  "bindings": {
+                    "labelProps.text": "favoriteCount"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "id": "city_search_button",
+          "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "start",
+            "crossAlign": "center",
+            "gap": "${constant.weather.layout.pickerSearchGap}"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.pickerSearchHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "bgColor": "#102d47",
+            "borderColor": "#33536D",
+            "borderWidth": 1,
+            "radius": "${constant.weather.layout.cardRadius}",
+            "paddingTop": "${constant.weather.layout.pickerSearchPaddingY}",
+            "paddingRight": "${constant.weather.layout.pickerSearchPaddingX}",
+            "paddingBottom": "${constant.weather.layout.pickerSearchPaddingY}",
+            "paddingLeft": "${constant.weather.layout.pickerSearchPaddingX}"
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "weather.city.search.open"
+            }
+          ],
+          "stateStyles": {
+            "pressed": {
+              "bgColor": "#1A4164"
+            }
+          },
+          "children": [
+            {
+              "type": "image",
+              "id": "city_search_icon",
+              "commonProps": {
+                "clickable": false
+              },
+              "layout": {
+                "type": "none"
+              },
+              "placement": {
+                "width": "${constant.weather.layout.pickerSearchIconSize}",
+                "height": "${constant.weather.layout.pickerSearchIconSize}",
+                "mode": "flow"
+              },
+              "imageProps": {
+                "src": "${image.city_search_icon}",
+                "innerAlign": "contain"
+              }
+            },
+            {
+              "type": "label",
+              "id": "city_search_label",
+              "commonProps": {
+                "clickable": false
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "wrap",
+                "mode": "flow",
+                "flexGrow": 1
+              },
+              "style": {
+                "textColor": "#b9cad8",
+                "fontSize": "${constant.weather.font.md}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "输入英文名或拼音"
+              },
+              "bindings": {
+                "labelProps.text": "searchLabel"
+              }
+            },
+            {
+              "type": "label",
+              "id": "city_search_action",
+              "commonProps": {
+                "clickable": false
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "wrap",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#65c7ff",
+                "fontSize": "${constant.weather.font.sm}",
+                "textAlign": "right",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "搜索"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "city_search_status",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "commonProps.hidden": "statusHidden"
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "column",
+            "mainAlign": "center",
+            "crossAlign": "start",
+            "gap": "${constant.weather.layout.pickerStatusGap}"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.pickerStatusHeight}",
+            "mode": "flow"
+          },
+          "style": {
+            "bgColor": "#0D263B",
+            "borderColor": "#33536D",
+            "borderWidth": 1,
+            "radius": "${constant.weather.layout.cardRadius}",
+            "paddingTop": "${constant.weather.layout.pickerSearchPaddingY}",
+            "paddingRight": "${constant.weather.layout.pickerSearchPaddingX}",
+            "paddingBottom": "${constant.weather.layout.pickerSearchPaddingY}",
+            "paddingLeft": "${constant.weather.layout.pickerSearchPaddingX}"
+          },
+          "children": [
+            {
+              "type": "label",
+              "id": "city_search_status_title",
+              "commonProps": {
+                "clickable": false
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "wrap",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#f7fbff",
+                "fontSize": "${constant.weather.font.statusTitle}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "正在搜索"
+              },
+              "bindings": {
+                "labelProps.text": "statusTitle"
+              }
+            },
+            {
+              "type": "label",
+              "id": "city_search_status_detail",
+              "commonProps": {
+                "clickable": false
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "wrap",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#b9cad8",
+                "fontSize": "${constant.weather.font.caption}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "请稍候。"
+              },
+              "bindings": {
+                "labelProps.text": "statusDetail"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "city_search_results_header",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "commonProps.hidden": "resultsHeaderHidden"
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "start",
+            "crossAlign": "center"
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.pickerResultsHeaderHeight}",
+            "mode": "flow"
+          },
+          "children": [
+            {
+              "type": "label",
+              "id": "city_search_results_title",
+              "commonProps": {
+                "clickable": false
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "wrap",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#f7fbff",
+                "fontSize": "${constant.weather.font.md}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "搜索结果 · 0 个"
+              },
+              "bindings": {
+                "labelProps.text": "resultsTitle"
+              }
+            }
+          ]
+        },
+        {
+          "type": "templateRef",
+          "id": "city_search_result_00",
+          "templateId": "search_city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.searchRowHeight}",
+                "mode": "flow"
+              },
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.search.select.0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_search_result_01",
+          "templateId": "search_city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.searchRowHeight}",
+                "mode": "flow"
+              },
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.search.select.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_search_result_02",
+          "templateId": "search_city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.searchRowHeight}",
+                "mode": "flow"
+              },
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.search.select.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_search_result_03",
+          "templateId": "search_city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.searchRowHeight}",
+                "mode": "flow"
+              },
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.search.select.3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_search_result_04",
+          "templateId": "search_city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.searchRowHeight}",
+                "mode": "flow"
+              },
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.search.select.4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "container",
+          "id": "city_favorites_header",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "layout": {
+            "type": "flex",
+            "flexFlow": "column",
+            "mainAlign": "center",
+            "crossAlign": "start",
+            "gap": 2
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "${constant.weather.layout.pickerFavoritesHeaderHeight}",
+            "mode": "flow"
+          },
+          "children": [
+            {
+              "type": "label",
+              "id": "city_favorites_title",
+              "commonProps": {
+                "clickable": false
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "wrap",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#f7fbff",
+                "fontSize": "${constant.weather.font.md}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "收藏城市"
+              }
+            },
+            {
+              "type": "label",
+              "id": "city_favorites_hint",
+              "commonProps": {
+                "clickable": false
+              },
+              "placement": {
+                "width": "wrap",
+                "height": "wrap",
+                "mode": "flow"
+              },
+              "style": {
+                "textColor": "#6f899d",
+                "fontSize": "${constant.weather.font.xs}",
+                "textAlign": "left",
+                "font": "${font.zh_CN}"
+              },
+              "labelProps": {
+                "text": "当前城市不可删除；最多保留 6 个"
+              }
+            }
+          ]
+        },
+        {
+          "type": "templateRef",
+          "id": "city_favorite_00",
+          "templateId": "city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.favoriteRowHeight}",
+                "mode": "flow"
+              }
+            },
+            "favorite_main": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.select.0"
+                }
+              ]
+            },
+            "favorite_delete": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.delete.0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_favorite_01",
+          "templateId": "city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.favoriteRowHeight}",
+                "mode": "flow"
+              }
+            },
+            "favorite_main": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.select.1"
+                }
+              ]
+            },
+            "favorite_delete": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.delete.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_favorite_02",
+          "templateId": "city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.favoriteRowHeight}",
+                "mode": "flow"
+              }
+            },
+            "favorite_main": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.select.2"
+                }
+              ]
+            },
+            "favorite_delete": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.delete.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_favorite_03",
+          "templateId": "city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.favoriteRowHeight}",
+                "mode": "flow"
+              }
+            },
+            "favorite_main": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.select.3"
+                }
+              ]
+            },
+            "favorite_delete": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.delete.3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_favorite_04",
+          "templateId": "city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.favoriteRowHeight}",
+                "mode": "flow"
+              }
+            },
+            "favorite_main": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.select.4"
+                }
+              ]
+            },
+            "favorite_delete": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.delete.4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "templateRef",
+          "id": "city_favorite_05",
+          "templateId": "city_row",
+          "overrides": {
+            ".": {
+              "commonProps": {
+                "scrollable": false
+              },
+              "placement": {
+                "width": "${constant.weather.layout.contentWidth}",
+                "height": "${constant.weather.layout.favoriteRowHeight}",
+                "mode": "flow"
+              }
+            },
+            "favorite_main": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.select.5"
+                }
+              ]
+            },
+            "favorite_delete": {
+              "events": [
+                {
+                  "type": "clicked",
+                  "action": "weather.city.favorite.delete.5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "label",
+          "id": "city_picker_footer",
+          "commonProps": {
+            "clickable": false
+          },
+          "placement": {
+            "width": "${constant.weather.layout.contentWidth}",
+            "height": "wrap",
+            "mode": "flow"
+          },
+          "style": {
+            "textColor": "#6f899d",
+            "fontSize": "${constant.weather.font.xs}",
+            "textAlign": "left",
+            "font": "${font.zh_CN}"
+          },
+          "labelProps": {
+            "text": "城市搜索与天气数据：Open-Meteo.com · GeoNames · CC BY 4.0"
+          }
+        }
+      ]
+    }
+  ],
+  "mount_mode": "eager"
+}

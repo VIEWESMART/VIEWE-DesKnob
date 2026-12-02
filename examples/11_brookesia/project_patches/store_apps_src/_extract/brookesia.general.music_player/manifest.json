@@ -1,0 +1,26 @@
+{
+    "package": {
+        "id": "brookesia.general.music_player",
+        "name": {
+            "en": "Music Player",
+            "zh_CN": "音乐播放器"
+        },
+        "version": "0.2.1",
+        "visible": true,
+        "systems": [
+            "super"
+        ]
+    },
+    "runtime": {
+        "type": "JavaScript",
+        "entry": "app/app.js",
+        "resource_dir": "res",
+        "arguments": []
+    },
+    "services": [
+        {
+            "name": "AudioPlayback",
+            "version": "0.8.1"
+        }
+    ]
+}

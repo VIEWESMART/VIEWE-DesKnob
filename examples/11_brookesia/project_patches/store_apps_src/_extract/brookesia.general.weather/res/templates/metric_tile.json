@@ -1,0 +1,103 @@
+{
+  "type": "viewTemplate",
+  "id": "metric_tile",
+  "node": {
+    "type": "container",
+    "commonProps": {
+      "scrollable": false,
+      "clickable": false
+    },
+    "layout": {
+      "type": "flex",
+      "flexFlow": "column",
+      "mainAlign": "start",
+      "crossAlign": "start",
+      "gap": "${constant.weather.layout.metricTileGap}"
+    },
+    "placement": {
+      "width": "${constant.weather.layout.metricTileWidth}",
+      "height": "${constant.weather.layout.metricTileHeight}"
+    },
+    "style": {
+      "bgColor": "#102d47",
+      "borderColor": "#33536D",
+      "borderWidth": 1,
+      "radius": "${constant.weather.layout.cardRadius}",
+      "padding": "${constant.weather.layout.metricTilePadding}"
+    },
+    "children": [
+      {
+        "type": "label",
+        "id": "metric_tile_title",
+        "placement": {
+          "width": "wrap",
+          "height": "wrap",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#b9cad8",
+          "fontSize": "${constant.weather.font.section}",
+          "textAlign": "left",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "天气指标"
+        },
+        "bindings": {
+          "labelProps.text": "title"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      },
+      {
+        "type": "label",
+        "id": "metric_tile_value",
+        "placement": {
+          "width": "wrap",
+          "height": "wrap",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#f7fbff",
+          "fontSize": "${constant.weather.font.xl}",
+          "textAlign": "left",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "--"
+        },
+        "bindings": {
+          "labelProps.text": "value"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      },
+      {
+        "type": "label",
+        "id": "metric_tile_detail",
+        "placement": {
+          "width": "wrap",
+          "height": "wrap",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#b9cad8",
+          "fontSize": "${constant.weather.font.caption}",
+          "textAlign": "left",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "等待实时数据"
+        },
+        "bindings": {
+          "labelProps.text": "detail"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      }
+    ]
+  }
+}

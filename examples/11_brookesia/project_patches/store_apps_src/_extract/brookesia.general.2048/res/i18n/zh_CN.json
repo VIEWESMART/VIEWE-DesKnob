@@ -1,0 +1,20 @@
+{
+    "type": "constant",
+    "data": {
+        "app2048": {
+            "i18n": {
+                "status_swipe": "滑动移动方块",
+                "score": "分数",
+                "best": "最佳",
+                "new_game": "新游戏",
+                "game_over": "游戏结束",
+                "preparing_board": "正在准备棋盘",
+                "board_unavailable": "棋盘布局不可用",
+                "win_title": "你赢了！",
+                "win_body": "你已经合成 2048。要开始新游戏吗？",
+                "restart": "重新开始",
+                "continue": "继续"
+            }
+        }
+    }
+}

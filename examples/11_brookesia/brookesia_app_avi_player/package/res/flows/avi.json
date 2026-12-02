@@ -1,0 +1,9 @@
+{
+    "type": "screenFlow",
+    "id": "avi",
+    "initial": "main",
+    "screens": [
+        "main"
+    ],
+    "transitions": []
+}

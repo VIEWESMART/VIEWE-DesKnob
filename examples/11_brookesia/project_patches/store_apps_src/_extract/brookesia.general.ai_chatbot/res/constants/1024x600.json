@@ -1,0 +1,39 @@
+{
+    "type": "constant",
+    "data": {
+        "aiChatbot": {
+            "layout": {
+                "chromeHeaderHeight": "72dp",
+                "chromeNavHeight": "80dp",
+                "chromeMarkWidth": "42dp",
+                "chromeTitleWidth": "190dp",
+                "chromeStatusHeight": "26dp",
+                "chromeHeaderGap": "10dp",
+                "chromeButtonWidth": "104dp",
+                "chromeButtonHeight": "36dp",
+                "selectHeaderHeight": "78dp",
+                "selectBackButtonWidth": "64dp",
+                "selectBackButtonHeight": "36dp",
+                "selectHeaderGap": "10dp",
+                "selectTitleHeight": "36dp",
+                "selectSubtitleHeight": "18dp",
+                "selectTitleGap": "4dp",
+                "headerHeight": "118dp",
+                "headerMarkWidth": "42dp",
+                "headerTitleHeight": "40dp",
+                "headerButtonWidth": "104dp",
+                "headerButtonHeight": "36dp",
+                "statusHeight": "48dp",
+                "navRailHeight": "80dp",
+                "navPillWidth": "142dp",
+                "navPillHeight": "58dp",
+                "bubbleWidth": "62%",
+                "agentValueColumn": "220dp"
+            },
+            "font": {
+                "title": "30sp",
+                "status": "13sp"
+            }
+        }
+    }
+}

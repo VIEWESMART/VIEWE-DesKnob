@@ -1,0 +1,229 @@
+{
+    "type": "viewTemplate",
+    "id": "alarm_row",
+    "node": {
+        "type": "container",
+        "commonProps": {
+            "scrollable": false,
+            "hidden": true
+        },
+        "bindings": {
+            "commonProps.hidden": "hidden",
+            "style.bgColor": "bgColor",
+            "style.borderColor": "borderColor"
+        },
+        "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "spaceBetween",
+            "crossAlign": "center",
+            "gap": "${constant.clock.layout.alarmRowGap}"
+        },
+        "placement": {
+            "width": "${constant.clock.layout.alarmRowW}",
+            "height": "${constant.clock.layout.alarmRowH}"
+        },
+        "style": {
+            "bgColor": "${constant.clock.palette.surface}",
+            "borderColor": "${constant.clock.palette.border}",
+            "borderWidth": 1,
+            "radius": "${constant.clock.layout.cardRadius}",
+            "paddingRight": "${constant.clock.layout.alarmRowPadR}",
+            "paddingLeft": "${constant.clock.layout.alarmRowPadL}"
+        },
+        "children": [
+            {
+                "type": "container",
+                "id": "alarm_template_info",
+                "commonProps": {
+                    "scrollable": false
+                },
+                "layout": {
+                    "type": "flex",
+                    "flexFlow": "column",
+                    "mainAlign": "start",
+                    "crossAlign": "start",
+                    "gap": "${constant.clock.layout.alarmTemplateInfoGap}"
+                },
+                "placement": {
+                    "width": "${constant.clock.layout.alarmRowInfoW}",
+                    "height": "${constant.clock.layout.alarmTemplateInfoH}",
+                    "mode": "flow"
+                },
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "label",
+                        "placement": {
+                            "width": "${constant.clock.layout.alarmRowInfoW}",
+                            "height": "${constant.clock.layout.labelH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.textMuted}",
+                            "fontSize": "${constant.clock.font.caption}",
+                            "textAlign": "left"
+                        },
+                        "labelProps": {
+                            "text": "${constant.clock.i18n.alarm}"
+                        },
+                        "bindings": {
+                            "labelProps.text": "labelProps.text",
+                            "style.textColor": "textColor"
+                        }
+                    },
+                    {
+                        "type": "label",
+                        "id": "time_2",
+                        "placement": {
+                            "width": "${constant.clock.layout.alarmRowInfoW}",
+                            "height": "${constant.clock.layout.time2H}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.text}",
+                            "font": "${font.default}",
+                            "fontSize": "${constant.clock.font.title}",
+                            "textAlign": "left"
+                        },
+                        "labelProps": {
+                            "text": "00:00"
+                        },
+                        "bindings": {
+                            "labelProps.text": "labelProps.text",
+                            "style.textColor": "textColor"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "label",
+                "id": "repeat",
+                "placement": {
+                    "width": "${constant.clock.layout.alarmRowRepeatW}",
+                    "height": "${constant.clock.layout.repeatH}",
+                    "mode": "flow"
+                },
+                "style": {
+                    "textColor": "${constant.clock.palette.accent}",
+                    "fontSize": "${constant.clock.font.caption}",
+                    "textAlign": "center"
+                },
+                "labelProps": {
+                    "text": "${constant.clock.i18n.alarm_once}"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text",
+                    "style.textColor": "textColor"
+                }
+            },
+            {
+                "type": "button",
+                "id": "edit",
+                "layout": {
+                    "type": "flex",
+                    "flexFlow": "row",
+                    "mainAlign": "center",
+                    "crossAlign": "center"
+                },
+                "placement": {
+                    "width": "${constant.clock.layout.editW}",
+                    "height": "${constant.clock.layout.editH}",
+                    "mode": "flow"
+                },
+                "style": {
+                    "bgColor": "${constant.clock.palette.surfaceRaised}",
+                    "borderColor": "${constant.clock.palette.border}",
+                    "borderWidth": 1,
+                    "radius": "${constant.clock.layout.cardRadius}"
+                },
+                "events": [
+                    {
+                        "type": "clicked",
+                        "action": "alarm.edit"
+                    }
+                ],
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "edit_label",
+                        "placement": {
+                            "width": "${constant.clock.layout.editLabelW}",
+                            "height": "${constant.clock.layout.editLabelH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.textMuted}",
+                            "fontSize": "${constant.clock.font.body}",
+                            "textAlign": "center"
+                        },
+                        "labelProps": {
+                            "text": "${constant.clock.i18n.button_edit}"
+                        },
+                        "bindings": {
+                            "style.textColor": "textColor"
+                        }
+                    }
+                ],
+                "bindings": {
+                    "style.bgColor": "bgColor",
+                    "style.borderColor": "borderColor"
+                }
+            },
+            {
+                "type": "button",
+                "id": "toggle",
+                "layout": {
+                    "type": "flex",
+                    "flexFlow": "row",
+                    "mainAlign": "center",
+                    "crossAlign": "center"
+                },
+                "placement": {
+                    "width": "${constant.clock.layout.toggleW}",
+                    "height": "${constant.clock.layout.toggleH}",
+                    "mode": "flow"
+                },
+                "style": {
+                    "bgColor": "${constant.clock.palette.accentSoft}",
+                    "borderColor": "${constant.clock.palette.border}",
+                    "borderWidth": 1,
+                    "radius": "${constant.clock.layout.cardRadius}"
+                },
+                "events": [
+                    {
+                        "type": "clicked",
+                        "action": "alarm.toggle"
+                    }
+                ],
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "toggle_label",
+                        "placement": {
+                            "width": "${constant.clock.layout.toggleLabelW}",
+                            "height": "${constant.clock.layout.toggleLabelH}",
+                            "mode": "flow"
+                        },
+                        "style": {
+                            "textColor": "${constant.clock.palette.accent}",
+                            "fontSize": "${constant.clock.font.body}",
+                            "textAlign": "center"
+                        },
+                        "labelProps": {
+                            "text": "${constant.clock.i18n.state_on}"
+                        },
+                        "bindings": {
+                            "labelProps.text": "text",
+                            "style.textColor": "textColor"
+                        }
+                    }
+                ],
+                "bindings": {
+                    "style.bgColor": "bgColor",
+                    "style.borderColor": "borderColor"
+                }
+            }
+        ]
+    }
+}

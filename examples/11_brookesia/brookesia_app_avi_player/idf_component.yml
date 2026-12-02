@@ -1,0 +1,17 @@
+## Local Brookesia AVI player app (MJPEG + PCM via espressif/avi_player).
+version: "0.1.0"
+description: Native Brookesia app for playing MJPEG+PCM AVI files from SD card
+dependencies:
+  idf:
+    version: ">=5.5.0"
+  espressif/avi_player:
+    version: "2.0.*"
+  espressif/brookesia_system_core:
+    version: "0.8.*"
+    require: public
+  espressif/brookesia_service_manager:
+    version: "0.8.*"
+    require: public
+  espressif/brookesia_hal_adaptor:
+    version: "0.8.*"
+    require: public

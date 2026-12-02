@@ -1,0 +1,137 @@
+{
+    "type": "viewTemplate",
+    "id": "nav_menu_item",
+    "node": {
+        "type": "button",
+        "commonProps": {
+            "scrollable": false
+        },
+        "placement": {
+            "mode": "flow",
+            "width": "match",
+            "height": "86dp",
+            "alignSelf": "stretch"
+        },
+        "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "start",
+            "crossAlign": "center",
+            "gap": "16dp"
+        },
+        "style": {
+            "bgColor": "#FFF9F8",
+            "borderColor": "#E4D9D5",
+            "borderWidth": "1dp",
+            "radius": "24dp",
+            "paddingLeft": "18dp",
+            "paddingRight": "18dp"
+        },
+        "events": [],
+        "children": [
+            {
+                "type": "image",
+                "id": "icon",
+                "commonProps": {
+                    "scrollable": false,
+                    "clickable": false
+                },
+                "placement": {
+                    "mode": "flow",
+                    "width": "44dp",
+                    "height": "44dp"
+                },
+                "style": {
+                    "bgColor": "#E8362D",
+                    "radius": "22dp",
+                    "imageRecolor": "#FFFFFF",
+                    "imageRecolorOpacity": 255
+                },
+                "imageProps": {
+                    "src": "${image.nav.settings}",
+                    "innerAlign": "contain"
+                }
+            },
+            {
+                "type": "label",
+                "id": "title",
+                "placement": {
+                    "mode": "flow",
+                    "width": "150dp",
+                    "height": "wrap"
+                },
+                "style": {
+                    "textColor": "#2F3033",
+                    "fontSize": "23sp"
+                },
+                "labelProps": {
+                    "text": "Agent",
+                    "longMode": "dot"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text"
+                }
+            },
+            {
+                "type": "container",
+                "id": "spacer",
+                "commonProps": {
+                    "scrollable": false
+                },
+                "placement": {
+                    "mode": "flow",
+                    "width": "wrap",
+                    "height": "1dp",
+                    "flexGrow": 1
+                },
+                "style": {
+                    "bgColor": "#000000",
+                    "opacity": 0
+                },
+                "children": []
+            },
+            {
+                "type": "label",
+                "id": "value",
+                "placement": {
+                    "mode": "flow",
+                    "width": "160dp",
+                    "height": "wrap"
+                },
+                "style": {
+                    "textColor": "#777173",
+                    "fontSize": "17sp",
+                    "textAlign": "right"
+                },
+                "labelProps": {
+                    "text": "AI Chatbot",
+                    "longMode": "dot"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text"
+                }
+            },
+            {
+                "type": "label",
+                "id": "chevron",
+                "placement": {
+                    "mode": "flow",
+                    "width": "24dp",
+                    "height": "wrap"
+                },
+                "style": {
+                    "textColor": "#777173",
+                    "fontSize": "22sp",
+                    "textAlign": "center"
+                },
+                "labelProps": {
+                    "text": ">",
+                    "longMode": "dot"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text"
+                }
+            }
+        ]
+    }
+}

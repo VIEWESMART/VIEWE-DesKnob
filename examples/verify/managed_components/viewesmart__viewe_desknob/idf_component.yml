@@ -1,0 +1,51 @@
+dependencies:
+  espressif/button:
+    public: true
+    version: ^4
+  espressif/esp_codec_dev:
+    public: true
+    version: ~1.5
+  espressif/esp_lcd_touch:
+    public: true
+    version: ^1
+  espressif/esp_lvgl_adapter:
+    public: true
+    version: ^0.5.0
+  espressif/esp_tinyusb:
+    matches:
+    - if: $CONFIG{BSP_USB_MSC} == True
+    version: ^2.0.1
+  espressif/led_strip:
+    public: true
+    version: ^3
+  idf: '>=6.1.0'
+  viewesmart/esp_lcd_gc9b72:
+    public: true
+    version: ^1.0.0
+  viewesmart/esp_lcd_touch_cst826:
+    public: true
+    version: ^1.0.0
+description: Board Support Package for VIEWE DeskNob (ESP32-S31, 2.1 inch round knob
+  display)
+documentation: https://github.com/VIEWESMART/Viewe-esp32-components/blob/main/bsp/viewe_desknob/README.md
+files:
+  exclude:
+  - dist/**
+  - '**/.git/**'
+  - '**/build/**'
+  - '**/managed_components/**'
+  - '**/.cache/**'
+  - '**/.cursor/**'
+  - '**/.vscode/**'
+  - '**/.clangd'
+issues: https://github.com/VIEWESMART/Viewe-esp32-components/issues
+license: Apache-2.0
+repository: https://github.com/VIEWESMART/Viewe-esp32-components.git
+repository_info:
+  path: bsp/viewe_desknob
+tags:
+- bsp
+targets:
+- esp32s31
+url: https://github.com/VIEWESMART/Viewe-esp32-components/tree/main/bsp/viewe_desknob
+version: 0.1.2

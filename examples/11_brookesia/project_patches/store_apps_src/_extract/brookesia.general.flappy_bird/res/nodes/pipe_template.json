@@ -1,0 +1,24 @@
+{
+    "type": "viewTemplate",
+    "id": "pipe_template",
+    "node": {
+        "type": "image",
+        "commonProps": {
+            "scrollable": false,
+            "clickable": false
+        },
+        "bindings": {
+            "commonProps.hidden": "hidden",
+            "placement.x": "x",
+            "placement.y": "y",
+            "placement.width": "width",
+            "placement.height": "height",
+            "imageProps.zoom": "zoom"
+        },
+        "imageProps": {
+            "src": "${image.pipe_img}",
+            "pivotX": 0,
+            "pivotY": 0
+        }
+    }
+}

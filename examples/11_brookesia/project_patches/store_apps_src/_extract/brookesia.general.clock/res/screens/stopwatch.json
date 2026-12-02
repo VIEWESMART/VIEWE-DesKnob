@@ -1,0 +1,1876 @@
+{
+    "type": "viewScreen",
+    "id": "stopwatch",
+    "layout": {
+        "type": "flex",
+        "flexFlow": "${constant.clock.layout.pageFlow}",
+        "mainAlign": "start",
+        "crossAlign": "start"
+    },
+    "placement": {
+        "width": "match",
+        "height": "match"
+    },
+    "style": {
+        "bgColor": "${constant.clock.palette.bg}"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "stopwatch_sidebar",
+            "commonProps": {
+                "scrollable": false
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "${constant.clock.layout.sidebarFlow}",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.clock.layout.sidebarGap}"
+            },
+            "placement": {
+                "width": "${constant.clock.layout.sidebarWidth}",
+                "height": "${constant.clock.layout.sidebarHeight}",
+                "mode": "flow"
+            },
+            "style": {
+                "bgColor": "${constant.clock.palette.surface}",
+                "borderColor": "${constant.clock.palette.border}",
+                "borderWidth": 1,
+                "paddingTop": "${constant.clock.layout.sidebarPadT}",
+                "paddingRight": "${constant.clock.layout.sidebarPadR}",
+                "paddingBottom": "${constant.clock.layout.sidebarPadB}",
+                "paddingLeft": "${constant.clock.layout.sidebarPadL}"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "stopwatch_brand",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.brandH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.text}",
+                        "fontSize": "${constant.clock.font.title}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "${constant.clock.i18n.app_name}"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "stopwatch_tagline",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.taglineH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.textMuted}",
+                        "fontSize": "${constant.clock.font.caption}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "${constant.clock.i18n.tagline}"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "stopwatch_nav_gap",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "start"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.navGapH}",
+                        "mode": "flow"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "stopwatch_nav_world_clock",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.stopwatch_nav_world_clock.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "stopwatch_nav_world_clock_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "stopwatch_nav_world_clock_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_world_clock}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "stopwatch_nav_alarms",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.stopwatch_nav_alarms.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "stopwatch_nav_alarms_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "stopwatch_nav_alarms_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_alarms}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "stopwatch_nav_stopwatch",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.accentSoft}",
+                        "borderColor": "${constant.clock.palette.accent}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.stopwatch_nav_stopwatch.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "stopwatch_nav_stopwatch_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.accent}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "stopwatch_nav_stopwatch_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.text}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_stopwatch}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "stopwatch_nav_timer",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.stopwatch_nav_timer.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "stopwatch_nav_timer_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "stopwatch_nav_timer_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_timer}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "stopwatch_nav_flex",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "start"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.navFlexH}",
+                        "mode": "flow"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "stopwatch_version",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.versionH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.textSubtle}",
+                        "fontSize": "${constant.clock.font.caption}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "DEV 0.1.0"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "stopwatch_nav_settings",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.stopwatch_nav_settings.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "stopwatch_nav_settings_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "stopwatch_nav_settings_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_settings}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                }
+            ],
+            "bindings": {
+                "style.bgColor": "bgColor",
+                "style.borderColor": "borderColor"
+            }
+        },
+        {
+            "type": "container",
+            "id": "stopwatch_content",
+            "commonProps": {
+                "scrollable": "${constant.clock.layout.contentScrollable}"
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.clock.layout.contentGap}"
+            },
+            "placement": {
+                "width": "${constant.clock.layout.contentWidth}",
+                "height": "${constant.clock.layout.contentHeight}",
+                "mode": "flow"
+            },
+            "style": {
+                "bgColor": "${constant.clock.palette.bg}",
+                "paddingTop": "${constant.clock.layout.contentPadT}",
+                "paddingRight": "${constant.clock.layout.contentPadR}",
+                "paddingBottom": "${constant.clock.layout.contentPadB}",
+                "paddingLeft": "${constant.clock.layout.contentPadL}"
+            },
+            "children": [
+                {
+                    "type": "container",
+                    "id": "stopwatch_status",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "spaceBetween",
+                        "crossAlign": "center"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.statusH}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "stopwatch_status_date",
+                            "placement": {
+                                "width": "${constant.clock.layout.dateW}",
+                                "height": "${constant.clock.layout.statusItemH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.sm}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.status_date_default}"
+                            },
+                            "bindings": {
+                                "labelProps.text": "status_date",
+                                "style.textColor": "textColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "stopwatch_status_time",
+                            "placement": {
+                                "width": "${constant.clock.layout.statusTimeW}",
+                                "height": "${constant.clock.layout.statusItemH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.accent}",
+                                "fontSize": "${constant.clock.font.md}",
+                                "textAlign": "right"
+                            },
+                            "labelProps": {
+                                "text": "17:42"
+                            },
+                            "bindings": {
+                                "labelProps.text": "status_time",
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "container",
+                    "id": "stopwatch_heading",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "spaceBetween",
+                        "crossAlign": "center"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.headingH}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "stopwatch_title",
+                            "placement": {
+                                "width": "${constant.clock.layout.titleW}",
+                                "height": "${constant.clock.layout.titleH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.text}",
+                                "fontSize": "${constant.clock.font.title}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.page_stopwatch}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "stopwatch_eyebrow",
+                            "placement": {
+                                "width": "${constant.clock.layout.eyebrowW}",
+                                "height": "${constant.clock.layout.eyebrowH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textSubtle}",
+                                "fontSize": "${constant.clock.font.caption}",
+                                "textAlign": "right"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.kicker_stopwatch}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "container",
+                    "id": "stopwatch_body",
+                    "commonProps": {
+                        "scrollable": "${constant.clock.layout.bodyScrollable}"
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "${constant.clock.layout.bodyFlow}",
+                        "mainAlign": "start",
+                        "crossAlign": "start",
+                        "gap": "${constant.clock.layout.bodyGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.bodyHeight}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "stopwatch_timer_panel",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "center",
+                                "crossAlign": "center",
+                                "gap": "${constant.clock.layout.stopwatchTimerPanelGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.stopwatchTimerPanelW}",
+                                "height": "${constant.clock.layout.stopwatchTimerPanelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.surface}",
+                                "borderColor": "${constant.clock.palette.border}",
+                                "borderWidth": 1,
+                                "radius": "${constant.clock.layout.cardRadius}",
+                                "paddingTop": "${constant.clock.layout.stopwatchTimerPanelPadT}",
+                                "paddingRight": "${constant.clock.layout.stopwatchTimerPanelPadR}",
+                                "paddingBottom": "${constant.clock.layout.stopwatchTimerPanelPadB}",
+                                "paddingLeft": "${constant.clock.layout.stopwatchTimerPanelPadL}"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "stopwatch_ring",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "none"
+                                    },
+                                    "placement": {
+                                        "width": 204,
+                                        "height": 204,
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.bg}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": 102
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_00",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 0
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_05",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 30
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_10",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 60
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_15",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 90
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_20",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 120
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_25",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 150
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_30",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 180
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_35",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 210
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_40",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 240
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_45",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 270
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_50",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 300
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_tick_55",
+                                            "placement": {
+                                                "width": 204,
+                                                "height": 204,
+                                                "mode": "absolute",
+                                                "x": 0,
+                                                "y": 0
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.textMuted}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 102,
+                                                        "y": 20
+                                                    },
+                                                    {
+                                                        "x": 102,
+                                                        "y": 7
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "hidden": true,
+                                                "pivotX": "50%",
+                                                "pivotY": "50%",
+                                                "angle": 330
+                                            },
+                                            "bindings": {
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_00",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 90,
+                                                "y": 34
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "60"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_01",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 120,
+                                                "y": 42
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "05"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_02",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 142,
+                                                "y": 64
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "10"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_03",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 150,
+                                                "y": 94
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "15"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_04",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 142,
+                                                "y": 124
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "20"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_05",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 120,
+                                                "y": 146
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "25"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_06",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 90,
+                                                "y": 154
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "30"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_07",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 60,
+                                                "y": 146
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "35"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_08",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 38,
+                                                "y": 124
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "40"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_09",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 30,
+                                                "y": 94
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "45"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_10",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 38,
+                                                "y": 64
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "50"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_number_11",
+                                            "placement": {
+                                                "width": 24,
+                                                "height": 16,
+                                                "mode": "absolute",
+                                                "x": 60,
+                                                "y": 42
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.text}",
+                                                "font": "${font.default}",
+                                                "fontSize": "9sp",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "55"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "line",
+                                            "id": "stopwatch_second_hand",
+                                            "placement": {
+                                                "width": 6,
+                                                "height": 90,
+                                                "mode": "absolute",
+                                                "x": 99,
+                                                "y": 25
+                                            },
+                                            "style": {
+                                                "lineColor": "${constant.clock.palette.accent}",
+                                                "lineWidth": 2
+                                            },
+                                            "lineProps": {
+                                                "points": [
+                                                    {
+                                                        "x": 3,
+                                                        "y": 89
+                                                    },
+                                                    {
+                                                        "x": 3,
+                                                        "y": 0
+                                                    }
+                                                ]
+                                            },
+                                            "commonProps": {
+                                                "pivotX": 3,
+                                                "pivotY": 77,
+                                                "angle": 0
+                                            },
+                                            "bindings": {
+                                                "commonProps.angle": "stopwatch_second_angle",
+                                                "style.lineColor": "lineColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "container",
+                                            "id": "stopwatch_hub",
+                                            "commonProps": {
+                                                "scrollable": false
+                                            },
+                                            "placement": {
+                                                "width": 10,
+                                                "height": 10,
+                                                "mode": "absolute",
+                                                "x": 97,
+                                                "y": 97
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.accent}"
+                                            },
+                                            "bindings": {
+                                                "style.bgColor": "bgColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "stopwatch_time",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.stopwatchTimerInnerW}",
+                                        "height": "${constant.clock.layout.stopwatchTimeH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.text}",
+                                        "font": "${font.default}",
+                                        "fontSize": "${constant.clock.font.dialTime}",
+                                        "textAlign": "center"
+                                    },
+                                    "labelProps": {
+                                        "text": "00:00:00"
+                                    },
+                                    "bindings": {
+                                        "labelProps.text": "stopwatch_time",
+                                        "style.textColor": "textColor"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "stopwatch_state",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.stopwatchStateW}",
+                                        "height": "${constant.clock.layout.stopwatchStateH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.textMuted}",
+                                        "fontSize": "${constant.clock.font.caption}",
+                                        "textAlign": "center"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.state_ready}"
+                                    },
+                                    "bindings": {
+                                        "labelProps.text": "stopwatch_state",
+                                        "style.textColor": "textColor"
+                                    }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "stopwatch_controls",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "center",
+                                        "crossAlign": "center",
+                                        "gap": "${constant.clock.layout.stopwatchControlsGap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.stopwatchControlsW}",
+                                        "height": "${constant.clock.layout.stopwatchControlsH}",
+                                        "mode": "flow"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "button",
+                                            "id": "stopwatch_reset",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.stopwatchResetW}",
+                                                "height": "${constant.clock.layout.stopwatchResetH}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "stopwatch_reset.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "stopwatch_reset_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.sm}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_reset}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "stopwatch_start",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.stopwatchStartW}",
+                                                "height": "${constant.clock.layout.stopwatchStartH}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.accent}",
+                                                "borderColor": "${constant.clock.palette.accent}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "stopwatch_start.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "stopwatch_start_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.ink}",
+                                                        "fontSize": "${constant.clock.font.sm}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_start}"
+                                                    },
+                                                    "bindings": {
+                                                        "labelProps.text": "stopwatch_start_label",
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "stopwatch_lap",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.stopwatchLapW}",
+                                                "height": "${constant.clock.layout.stopwatchLapH}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "stopwatch_lap.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "stopwatch_lap_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.sm}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_lap}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "bindings": {
+                                "style.bgColor": "bgColor",
+                                "style.borderColor": "borderColor"
+                            }
+                        },
+                        {
+                            "type": "container",
+                            "id": "stopwatch_lap_panel",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "start",
+                                "gap": "${constant.clock.layout.stopwatchLapPanelGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.stopwatchLapPanelW}",
+                                "height": "${constant.clock.layout.stopwatchLapPanelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.surface}",
+                                "borderColor": "${constant.clock.palette.border}",
+                                "borderWidth": 1,
+                                "radius": "${constant.clock.layout.cardRadius}",
+                                "paddingTop": "${constant.clock.layout.stopwatchLapPanelPadT}",
+                                "paddingRight": "${constant.clock.layout.stopwatchLapPanelPadR}",
+                                "paddingBottom": "${constant.clock.layout.stopwatchLapPanelPadB}",
+                                "paddingLeft": "${constant.clock.layout.stopwatchLapPanelPadL}"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "stopwatch_lap_header",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "spaceBetween",
+                                        "crossAlign": "center"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.stopwatchLapInnerW}",
+                                        "height": "${constant.clock.layout.stopwatchLapHeaderH}",
+                                        "mode": "flow"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_lap_title",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.stopwatchLapTitleW}",
+                                                "height": "${constant.clock.layout.stopwatchLapTitleH}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.textMuted}",
+                                                "fontSize": "${constant.clock.font.sm}",
+                                                "textAlign": "left"
+                                            },
+                                            "labelProps": {
+                                                "text": "${constant.clock.i18n.lap_history}"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "stopwatch_lap_count",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.stopwatchLapCountW}",
+                                                "height": "${constant.clock.layout.stopwatchLapCountH}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.accent}",
+                                                "fontSize": "${constant.clock.font.body}",
+                                                "textAlign": "right"
+                                            },
+                                            "labelProps": {
+                                                "text": "00"
+                                            },
+                                            "bindings": {
+                                                "labelProps.text": "lap_count",
+                                                "style.textColor": "textColor"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "stopwatch_lap_list",
+                                    "commonProps": {
+                                        "scrollable": true
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "column",
+                                        "mainAlign": "start",
+                                        "crossAlign": "start",
+                                        "gap": "${constant.clock.layout.stopwatchLapListGap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.stopwatchLapInnerW}",
+                                        "height": "${constant.clock.layout.stopwatchLapListH}",
+                                        "mode": "flow"
+                                    },
+                                    "children": []
+                                }
+                            ],
+                            "bindings": {
+                                "style.bgColor": "bgColor",
+                                "style.borderColor": "borderColor"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bindings": {
+                "style.bgColor": "bgColor"
+            }
+        }
+    ],
+    "bindings": {
+        "style.bgColor": "bgColor"
+    }
+}

@@ -1,0 +1,58 @@
+## ESP-Brookesia System Super for VIEWE DeskNob
+##
+## Most espressif/brookesia_* components come from the Component Registry (0.8.*).
+## Local overrides:
+##   - brookesia_hal_boards: DeskNob board YAML + GC9B72/CST826 factories
+##   - brookesia_app_avi_player: optional local AVI app
+dependencies:
+  espressif/brookesia_hal_adaptor:
+    version: "0.8.*"
+  espressif/brookesia_hal_boards:
+    version: "0.8.*"
+    override_path: ../components/brookesia_hal_boards
+
+  espressif/brookesia_service_audio:
+    version: "0.8.*"
+  espressif/brookesia_service_device:
+    version: "0.8.*"
+  espressif/brookesia_service_storage:
+    version: "0.8.*"
+  espressif/brookesia_service_sntp:
+    version: "0.8.*"
+  espressif/brookesia_service_http:
+    version: "0.8.*"
+  espressif/brookesia_service_wifi:
+    version: "0.8.*"
+  espressif/brookesia_service_display:
+    version: "0.8.*"
+
+  espressif/brookesia_agent_coze:
+    version: "0.8.*"
+  espressif/brookesia_agent_xiaozhi:
+    version: "0.8.*"
+
+  espressif/brookesia_gui_lvgl:
+    version: "0.8.*"
+
+  espressif/brookesia_runtime_js:
+    version: "0.8.*"
+    require: public
+
+  espressif/brookesia_system_super:
+    version: "0.8.*"
+    require: public
+
+  espressif/brookesia_app_settings:
+    version: "0.8.*"
+    require: public
+  espressif/brookesia_app_store:
+    version: "0.8.*"
+    require: public
+  espressif/brookesia_app_files:
+    version: "0.8.*"
+    require: public
+
+  espressif/brookesia_app_avi_player:
+    version: "*"
+    override_path: ../brookesia_app_avi_player
+    require: public

@@ -1,0 +1,127 @@
+# Devices for VIEWE DeskNob (GC9B72 QSPI 360x360 + CST826 + ES8311 + SDMMC)
+devices:
+  - name: lcd_brightness
+    type: ledc_ctrl
+    version: default
+    config:
+      default_percent: 100
+    peripherals:
+      - name: ledc_backlight
+
+  - name: audio_dac
+    chip: es8311
+    type: audio_codec
+    version: default
+    config:
+      adc_enabled: false
+      dac_enabled: true
+      dac_max_channel: 1
+      dac_channel_mask: "1"
+      mclk_enabled: false
+    peripherals:
+      - name: gpio_pa_control
+        gain: 6
+        active_level: 1
+      - name: i2s_audio_out
+      - name: i2c_codec
+        address: 0x30
+        frequency: 400000
+
+  - name: audio_adc
+    chip: es8311
+    type: audio_codec
+    version: default
+    config:
+      adc_enabled: true
+      dac_enabled: false
+      adc_max_channel: 2
+      adc_channel_mask: "11"
+      adc_channel_labels: [RE, FC]
+      adc_init_gain: 24
+      mclk_enabled: false
+    peripherals:
+      - name: i2s_audio_in
+      - name: i2c_codec
+        address: 0x30
+        frequency: 400000
+
+  # microSD on SDMMC 4-bit. No card-detect GPIO on this board.
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: sdmmc
+    version: default
+    config:
+      mount_point: "/sdcard"
+      vfs_config:
+        format_if_mount_failed: false
+        max_files: 5
+        allocation_unit_size: 16384
+      sub_config:
+        slot: SDMMC_HOST_SLOT_0
+        frequency: SDMMC_FREQ_DEFAULT
+        bus_width: 4
+        slot_flags: SDMMC_SLOT_FLAG_INTERNAL_PULLUP
+        pins:
+          clk: 24
+          cmd: 25
+          d0: 20
+          d1: 21
+          d2: 22
+          d3: 23
+          cd: -1
+          wp: -1
+
+  - name: display_lcd
+    chip: gc9b72
+    type: display_lcd
+    sub_type: spi
+    version: default
+    dependencies:
+      viewesmart/esp_lcd_gc9b72: "^1.0.0"
+    config:
+      x_max: 360
+      y_max: 360
+      need_reset: true
+      io_spi_config:
+        cs_gpio_num: 17
+        dc_gpio_num: -1
+        spi_mode: 0
+        pclk_hz: 40000000
+        lcd_cmd_bits: 32
+        lcd_param_bits: 8
+        flags:
+          quad_mode: true
+      lcd_panel_config:
+        reset_gpio_num: 12
+        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_RGB
+        bits_per_pixel: 16
+        vendor_config: NULL
+    peripherals:
+      - name: spi_display
+
+  - name: lcd_touch
+    chip: cst826
+    type: lcd_touch
+    sub_type: i2c
+    version: default
+    dependencies:
+      viewesmart/esp_lcd_touch_cst826: "^1.0.0"
+    config:
+      io_i2c_config:
+        lcd_cmd_bits: 8
+        scl_speed_hz: 400000
+      touch_config:
+        x_max: 360
+        y_max: 360
+        rst_gpio_num: 8
+        int_gpio_num: 11
+        levels:
+          reset: 0
+          interrupt: 0
+        flags:
+          swap_xy: false
+          mirror_x: true
+          mirror_y: false
+    peripherals:
+      - name: i2c_touch
+        i2c_addr: [0x2A]

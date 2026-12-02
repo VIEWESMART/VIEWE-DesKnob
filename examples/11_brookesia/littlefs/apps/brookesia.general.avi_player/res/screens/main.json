@@ -1,0 +1,215 @@
+{
+    "type": "viewScreen",
+    "id": "main",
+    "commonProps": {
+        "scrollable": false
+    },
+    "styleRefs": [
+        "app.page"
+    ],
+    "children": [
+        {
+            "type": "container",
+            "id": "page",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "24dp",
+                "y": "24dp",
+                "width": "${expr(${env.widthDp} - 48dp)}",
+                "height": "${expr(${env.heightDp} - 48dp)}"
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "gap": "16dp",
+                "mainAlign": "center",
+                "crossAlign": "stretch"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "title",
+                    "styleRefs": [
+                        "app.cardTitle"
+                    ],
+                    "labelProps": {
+                        "text": "AVI Player"
+                    },
+                    "placement": {
+                        "mode": "flow",
+                        "width": "match",
+                        "height": "wrap"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "status",
+                    "styleRefs": [
+                        "app.caption"
+                    ],
+                    "bindings": {
+                        "labelProps.text": "labelProps.text"
+                    },
+                    "labelProps": {
+                        "text": "…"
+                    },
+                    "placement": {
+                        "mode": "flow",
+                        "width": "match",
+                        "height": "wrap"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "file",
+                    "styleRefs": [
+                        "app.caption"
+                    ],
+                    "bindings": {
+                        "labelProps.text": "labelProps.text"
+                    },
+                    "labelProps": {
+                        "text": "-"
+                    },
+                    "placement": {
+                        "mode": "flow",
+                        "width": "match",
+                        "height": "wrap"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "actions",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "gap": "12dp",
+                        "mainAlign": "center",
+                        "crossAlign": "center"
+                    },
+                    "placement": {
+                        "mode": "flow",
+                        "width": "match",
+                        "height": "wrap"
+                    },
+                    "children": [
+                        {
+                            "type": "button",
+                            "id": "refresh",
+                            "events": [
+                                {
+                                    "type": "clicked",
+                                    "action": "avi.refresh"
+                                }
+                            ],
+                            "styleRefs": [
+                                "app.secondaryChip"
+                            ],
+                            "placement": {
+                                "mode": "flow",
+                                "width": "120dp",
+                                "height": "52dp"
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "mainAlign": "center",
+                                "crossAlign": "center"
+                            },
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "label",
+                                    "labelProps": {
+                                        "text": "刷新"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "button",
+                            "id": "play",
+                            "events": [
+                                {
+                                    "type": "clicked",
+                                    "action": "avi.play"
+                                }
+                            ],
+                            "styleRefs": [
+                                "app.primaryChip"
+                            ],
+                            "placement": {
+                                "mode": "flow",
+                                "width": "120dp",
+                                "height": "52dp"
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "mainAlign": "center",
+                                "crossAlign": "center"
+                            },
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "label",
+                                    "labelProps": {
+                                        "text": "播放"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "button",
+                            "id": "stop",
+                            "events": [
+                                {
+                                    "type": "clicked",
+                                    "action": "avi.stop"
+                                }
+                            ],
+                            "styleRefs": [
+                                "app.secondaryChip"
+                            ],
+                            "placement": {
+                                "mode": "flow",
+                                "width": "120dp",
+                                "height": "52dp"
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "mainAlign": "center",
+                                "crossAlign": "center"
+                            },
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "label",
+                                    "labelProps": {
+                                        "text": "停止"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "label",
+                    "id": "hint",
+                    "styleRefs": [
+                        "app.caption"
+                    ],
+                    "labelProps": {
+                        "text": "仅支持 MJPEG+PCM 的 AVI。返回桌面可退出。"
+                    },
+                    "placement": {
+                        "mode": "flow",
+                        "width": "match",
+                        "height": "wrap"
+                    }
+                }
+            ]
+        }
+    ]
+}

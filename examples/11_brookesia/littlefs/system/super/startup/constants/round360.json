@@ -1,0 +1,9 @@
+{
+    "type": "constant",
+    "data": {
+        "startup": {
+            "titleFont": "18sp",
+            "titleGap": "4dp"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "type": "screenFlow",
+    "id": "nes_emulator",
+    "screens": [
+        "nes_emulator"
+    ],
+    "initial": "nes_emulator",
+    "transitions": []
+}

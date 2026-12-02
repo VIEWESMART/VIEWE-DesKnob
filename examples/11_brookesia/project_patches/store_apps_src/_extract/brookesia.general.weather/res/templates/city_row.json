@@ -1,0 +1,355 @@
+{
+  "type": "viewTemplate",
+  "id": "city_row",
+  "node": {
+    "type": "container",
+    "commonProps": {
+      "scrollable": false,
+      "clickable": false,
+      "hidden": true
+    },
+    "bindings": {
+      "commonProps.hidden": "hidden"
+    },
+    "layout": {
+      "type": "flex",
+      "flexFlow": "row",
+      "mainAlign": "start",
+      "crossAlign": "center",
+      "gap": "${constant.weather.layout.favoriteRowGap}"
+    },
+    "placement": {
+      "width": "${constant.weather.layout.contentWidth}",
+      "height": "${constant.weather.layout.favoriteRowHeight}"
+    },
+    "children": [
+      {
+        "type": "button",
+        "id": "favorite_main",
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "start",
+          "crossAlign": "center",
+          "gap": "${constant.weather.layout.favoriteMainGap}"
+        },
+        "placement": {
+          "width": "${constant.weather.layout.favoriteMainWidth}",
+          "height": "${constant.weather.layout.favoriteMainHeight}",
+          "mode": "flow"
+        },
+        "style": {
+          "bgColor": "#102d47",
+          "borderColor": "#33536D",
+          "borderWidth": 1,
+          "radius": "${constant.weather.layout.cardRadius}",
+          "paddingTop": "${constant.weather.layout.favoriteMainPaddingY}",
+          "paddingRight": "${constant.weather.layout.favoriteMainPaddingRight}",
+          "paddingBottom": "${constant.weather.layout.favoriteMainPaddingY}",
+          "paddingLeft": "${constant.weather.layout.favoriteMainPaddingLeft}"
+        },
+        "stateStyles": {
+          "pressed": {
+            "bgColor": "#1A4164"
+          }
+        },
+        "children": [
+          {
+            "type": "container",
+            "id": "favorite_copy",
+            "commonProps": {
+              "scrollable": false,
+              "clickable": false
+            },
+            "layout": {
+              "type": "flex",
+              "flexFlow": "column",
+              "mainAlign": "center",
+              "crossAlign": "start",
+              "gap": 2
+            },
+            "placement": {
+              "width": "wrap",
+              "height": "${constant.weather.layout.favoriteCopyHeight}",
+              "mode": "flow",
+              "flexGrow": 1
+            },
+            "children": [
+              {
+                "type": "label",
+                "id": "favorite_name",
+                "commonProps": {
+                  "clickable": false
+                },
+                "placement": {
+                  "width": "wrap",
+                  "height": "wrap",
+                  "mode": "flow"
+                },
+                "style": {
+                  "textColor": "#f7fbff",
+                  "fontSize": "${constant.weather.font.lg}",
+                  "textAlign": "left",
+                  "font": "${font.zh_CN}"
+                },
+                "labelProps": {
+                  "text": "上海"
+                },
+                "bindings": {
+                  "labelProps.text": "city"
+                }
+              },
+              {
+                "type": "label",
+                "id": "favorite_time",
+                "commonProps": {
+                  "clickable": false
+                },
+                "placement": {
+                  "width": "wrap",
+                  "height": "wrap",
+                  "mode": "flow"
+                },
+                "style": {
+                  "textColor": "#b9cad8",
+                  "fontSize": "${constant.weather.font.caption}",
+                  "textAlign": "left",
+                  "font": "${font.zh_CN}"
+                },
+                "labelProps": {
+                  "text": "14:35 · 获取中"
+                },
+                "bindings": {
+                  "labelProps.text": "time"
+                }
+              },
+              {
+                "type": "label",
+                "id": "favorite_condition",
+                "commonProps": {
+                  "clickable": false
+                },
+                "placement": {
+                  "width": "wrap",
+                  "height": "wrap",
+                  "mode": "flow"
+                },
+                "style": {
+                  "textColor": "#65c7ff",
+                  "fontSize": "${constant.weather.font.caption}",
+                  "textAlign": "left",
+                  "font": "${font.zh_CN}"
+                },
+                "labelProps": {
+                  "text": "上海市 · 中国 · 天气加载中"
+                },
+                "bindings": {
+                  "labelProps.text": "condition"
+                }
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "id": "favorite_icon",
+            "commonProps": {
+              "clickable": false,
+              "hidden": true
+            },
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": "${constant.weather.layout.favoriteIconSize}",
+              "height": "${constant.weather.layout.favoriteIconSize}",
+              "mode": "flow"
+            },
+            "imageProps": {
+              "src": "${image.icon_clear}",
+              "innerAlign": "contain"
+            },
+            "bindings": {
+              "imageProps.src": "icon",
+              "commonProps.hidden": "iconHidden"
+            }
+          },
+          {
+            "type": "container",
+            "id": "favorite_weather",
+            "commonProps": {
+              "scrollable": false,
+              "clickable": false
+            },
+            "layout": {
+              "type": "flex",
+              "flexFlow": "column",
+              "mainAlign": "center",
+              "crossAlign": "end",
+              "gap": 2
+            },
+            "placement": {
+              "width": "${constant.weather.layout.favoriteWeatherWidth}",
+              "height": "${constant.weather.layout.favoriteWeatherHeight}",
+              "mode": "flow"
+            },
+            "children": [
+              {
+                "type": "label",
+                "id": "favorite_temp",
+                "commonProps": {
+                  "clickable": false
+                },
+                "placement": {
+                  "width": "wrap",
+                  "height": "wrap",
+                  "mode": "flow"
+                },
+                "style": {
+                  "textColor": "#f7fbff",
+                  "fontSize": "${constant.weather.font.xl}",
+                  "textAlign": "right",
+                  "font": "${font.zh_CN}"
+                },
+                "labelProps": {
+                  "text": "--"
+                },
+                "bindings": {
+                  "labelProps.text": "temp"
+                }
+              },
+              {
+                "type": "label",
+                "id": "favorite_high_low",
+                "commonProps": {
+                  "clickable": false
+                },
+                "placement": {
+                  "width": "wrap",
+                  "height": "wrap",
+                  "mode": "flow"
+                },
+                "style": {
+                  "textColor": "#b9cad8",
+                  "fontSize": "${constant.weather.font.caption}",
+                  "textAlign": "right",
+                  "font": "${font.zh_CN}"
+                },
+                "labelProps": {
+                  "text": "-- / --"
+                },
+                "bindings": {
+                  "labelProps.text": "highLow"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "container",
+        "id": "favorite_current",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false,
+          "hidden": true
+        },
+        "bindings": {
+          "commonProps.hidden": "currentHidden"
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "center",
+          "crossAlign": "center"
+        },
+        "placement": {
+          "width": "${constant.weather.layout.favoriteActionWidth}",
+          "height": "${constant.weather.layout.favoriteCurrentHeight}",
+          "mode": "flow"
+        },
+        "style": {
+          "bgColor": "#17496D",
+          "radius": "${constant.weather.layout.favoriteCurrentRadius}"
+        },
+        "children": [
+          {
+            "type": "label",
+            "id": "favorite_current_label",
+            "commonProps": {
+              "clickable": false
+            },
+            "placement": {
+              "width": "wrap",
+              "height": "wrap",
+              "mode": "flow"
+            },
+            "style": {
+              "textColor": "#65c7ff",
+              "fontSize": "${constant.weather.font.caption}",
+              "textAlign": "center",
+              "font": "${font.zh_CN}"
+            },
+            "labelProps": {
+              "text": "当前"
+            }
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "id": "favorite_delete",
+        "commonProps": {
+          "hidden": true
+        },
+        "bindings": {
+          "commonProps.hidden": "deleteHidden"
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "center",
+          "crossAlign": "center"
+        },
+        "placement": {
+          "width": "${constant.weather.layout.favoriteActionWidth}",
+          "height": "${constant.weather.layout.favoriteDeleteHeight}",
+          "mode": "flow"
+        },
+        "style": {
+          "bgColor": "#3A2330",
+          "borderColor": "#754052",
+          "borderWidth": 1,
+          "radius": "${constant.weather.layout.favoriteDeleteRadius}"
+        },
+        "stateStyles": {
+          "pressed": {
+            "bgColor": "#603244"
+          }
+        },
+        "children": [
+          {
+            "type": "label",
+            "id": "favorite_delete_label",
+            "commonProps": {
+              "clickable": false
+            },
+            "placement": {
+              "width": "wrap",
+              "height": "wrap",
+              "mode": "flow"
+            },
+            "style": {
+              "textColor": "#ff9ba9",
+              "fontSize": "${constant.weather.font.caption}",
+              "textAlign": "center",
+              "font": "${font.zh_CN}"
+            },
+            "labelProps": {
+              "text": "删除"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

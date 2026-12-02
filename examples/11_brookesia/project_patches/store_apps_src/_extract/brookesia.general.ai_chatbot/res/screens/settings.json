@@ -1,0 +1,141 @@
+{
+    "type": "viewScreen",
+    "id": "ai_chatbot_settings",
+    "commonProps": {
+        "scrollable": false
+    },
+    "style": {
+        "bgColor": "#F3EEEE"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "content",
+            "commonProps": {
+                "scrollable": true
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "0dp",
+                "y": "84dp",
+                "width": "${env.widthDp}",
+                "height": "${expr(${env.heightDp} - 84dp - 92dp)}"
+            },
+            "style": {
+                "padding": "0dp"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "caption",
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "8dp",
+                        "y": "12dp",
+                        "width": "72dp",
+                        "height": "21dp"
+                    },
+                    "style": {
+                        "textColor": "#777173",
+                        "fontSize": "18sp"
+                    },
+                    "labelProps": {
+                        "text": "Settings",
+                        "longMode": "dot"
+                    },
+                    "bindings": {
+                        "labelProps.text": "labelProps.text"
+                    }
+                },
+                {
+                    "type": "templateRef",
+                    "id": "agent",
+                    "templateId": "nav_menu_item",
+                    "overrides": {
+                        ".": {
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "8dp",
+                                "y": "42dp",
+                                "width": "${expr(${env.widthDp} - 16dp)}",
+                                "height": "84dp"
+                            },
+                            "events": [
+                                {
+                                    "type": "clicked",
+                                    "action": "ai_chatbot.settings.open.agent_select"
+                                }
+                            ]
+                        },
+                        "icon": {
+                            "imageProps": {
+                                "src": "${image.nav.settings}",
+                                "innerAlign": "contain"
+                            },
+                            "style": {
+                                "imageRecolor": "#FFFFFF",
+                                "imageRecolorOpacity": 255
+                            }
+                        },
+                        "title": {
+                            "labelProps": {
+                                "text": "Agent",
+                                "longMode": "dot"
+                            }
+                        },
+                        "value": {
+                            "labelProps": {
+                                "text": "AI Chatbot",
+                                "longMode": "dot"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "status",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "8dp",
+                        "y": "138dp",
+                        "width": "${expr(${env.widthDp} - 16dp)}",
+                        "height": "46dp"
+                    },
+                    "style": {
+                        "bgColor": "#FFF9F8",
+                        "borderColor": "#E4D9D5",
+                        "borderWidth": "1dp",
+                        "radius": "23dp"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "value",
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "16dp",
+                                "y": "13dp",
+                                "width": "720dp",
+                                "height": "24dp"
+                            },
+                            "style": {
+                                "textColor": "#777173",
+                                "fontSize": "16sp"
+                            },
+                            "labelProps": {
+                                "text": "Starting",
+                                "longMode": "wrap"
+                            },
+                            "bindings": {
+                                "labelProps.text": "labelProps.text"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

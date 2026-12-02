@@ -1,0 +1,23 @@
+{
+    "type": "constant",
+    "data": {
+        "calculator": {
+            "layout": {
+                "pagePadding": "16dp",
+                "pageGap": "10dp",
+                "displayHeight": "126dp",
+                "displayPadding": "12dp",
+                "displayGap": "5dp",
+                "keypadGap": "8dp",
+                "keyHeight": "50dp",
+                "keyRadius": "16dp"
+            },
+            "font": {
+                "history": "14sp",
+                "formula": "30sp",
+                "result": "21sp",
+                "key": "21sp"
+            }
+        }
+    }
+}

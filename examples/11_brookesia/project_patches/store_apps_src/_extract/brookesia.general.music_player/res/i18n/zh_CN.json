@@ -1,0 +1,29 @@
+{
+    "type": "constant",
+    "data": {
+        "musicPlayer": {
+            "i18n": {
+                "track": "曲目",
+                "ready": "就绪",
+                "music": "音乐",
+                "no_music": "没有音乐",
+                "no_mp3": "未检测到 MP3 文件",
+                "prev": "上一首",
+                "play": "播放",
+                "pause": "暂停",
+                "resume": "继续",
+                "next": "下一首",
+                "playlist": "播放列表",
+                "playlist_ui_error": "播放列表界面错误",
+                "audio_unavailable": "音频服务不可用",
+                "playing": "播放中",
+                "no_music_dialog_title": "未检测到音乐",
+                "no_music_dialog_body_prefix": "未检测到 MP3 文件，请将 .mp3 文件放入 ",
+                "no_music_dialog_body_suffix": " 后刷新或重新打开音乐播放器。",
+                "source_app_files": "应用文件",
+                "source_public_music": "公共音乐",
+                "ok": "确定"
+            }
+        }
+    }
+}

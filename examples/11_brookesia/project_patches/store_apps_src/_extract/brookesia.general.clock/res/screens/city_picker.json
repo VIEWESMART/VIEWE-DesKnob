@@ -1,0 +1,1845 @@
+{
+    "type": "viewScreen",
+    "id": "city_picker",
+    "mountMode": "eager",
+    "layout": {
+        "type": "flex",
+        "flexFlow": "${constant.clock.layout.pageFlow}",
+        "mainAlign": "start",
+        "crossAlign": "start"
+    },
+    "placement": {
+        "width": "match",
+        "height": "match"
+    },
+    "style": {
+        "bgColor": "${constant.clock.palette.bg}"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "city_picker_sidebar",
+            "commonProps": {
+                "scrollable": false
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "${constant.clock.layout.sidebarFlow}",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.clock.layout.sidebarGap}"
+            },
+            "placement": {
+                "width": "${constant.clock.layout.sidebarWidth}",
+                "height": "${constant.clock.layout.sidebarHeight}",
+                "mode": "flow"
+            },
+            "style": {
+                "bgColor": "${constant.clock.palette.surface}",
+                "borderColor": "${constant.clock.palette.border}",
+                "borderWidth": 1,
+                "paddingTop": "${constant.clock.layout.sidebarPadT}",
+                "paddingRight": "${constant.clock.layout.sidebarPadR}",
+                "paddingBottom": "${constant.clock.layout.sidebarPadB}",
+                "paddingLeft": "${constant.clock.layout.sidebarPadL}"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "city_picker_brand",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.brandH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.text}",
+                        "fontSize": "${constant.clock.font.title}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "${constant.clock.i18n.app_name}"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "city_picker_tagline",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.taglineH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.textMuted}",
+                        "fontSize": "${constant.clock.font.caption}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "${constant.clock.i18n.tagline}"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "city_picker_nav_gap",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "start"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.navGapH}",
+                        "mode": "flow"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "city_picker_nav_world_clock",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.city_picker_nav_world_clock.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "city_picker_nav_world_clock_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "city_picker_nav_world_clock_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_world_clock}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "city_picker_nav_alarms",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.city_picker_nav_alarms.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "city_picker_nav_alarms_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "city_picker_nav_alarms_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_alarms}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "city_picker_nav_stopwatch",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.city_picker_nav_stopwatch.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "city_picker_nav_stopwatch_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "city_picker_nav_stopwatch_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_stopwatch}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "city_picker_nav_timer",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.city_picker_nav_timer.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "city_picker_nav_timer_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "city_picker_nav_timer_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_timer}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "city_picker_nav_flex",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "start"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.navFlexH}",
+                        "mode": "flow"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "city_picker_version",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.versionH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.textSubtle}",
+                        "fontSize": "${constant.clock.font.caption}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "DEV 0.1.0"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "city_picker_nav_settings",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.city_picker_nav_settings.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "city_picker_nav_settings_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "city_picker_nav_settings_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_settings}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                }
+            ],
+            "bindings": {
+                "style.bgColor": "bgColor",
+                "style.borderColor": "borderColor"
+            }
+        },
+        {
+            "type": "container",
+            "id": "city_picker_content",
+            "commonProps": {
+                "scrollable": "${constant.clock.layout.contentScrollable}"
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.clock.layout.contentGap}"
+            },
+            "placement": {
+                "width": "${constant.clock.layout.contentWidth}",
+                "height": "${constant.clock.layout.contentHeight}",
+                "mode": "flow"
+            },
+            "style": {
+                "bgColor": "${constant.clock.palette.bg}",
+                "paddingTop": "${constant.clock.layout.contentPadT}",
+                "paddingRight": "${constant.clock.layout.contentPadR}",
+                "paddingBottom": "${constant.clock.layout.contentPadB}",
+                "paddingLeft": "${constant.clock.layout.contentPadL}"
+            },
+            "children": [
+                {
+                    "type": "container",
+                    "id": "city_picker_status",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "spaceBetween",
+                        "crossAlign": "center"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.statusH}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "city_picker_status_date",
+                            "placement": {
+                                "width": "${constant.clock.layout.dateW}",
+                                "height": "${constant.clock.layout.statusItemH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.sm}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.status_date_default}"
+                            },
+                            "bindings": {
+                                "labelProps.text": "status_date",
+                                "style.textColor": "textColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "city_picker_status_time",
+                            "placement": {
+                                "width": "${constant.clock.layout.statusTimeW}",
+                                "height": "${constant.clock.layout.statusItemH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.accent}",
+                                "fontSize": "${constant.clock.font.md}",
+                                "textAlign": "right"
+                            },
+                            "labelProps": {
+                                "text": "17:42"
+                            },
+                            "bindings": {
+                                "labelProps.text": "status_time",
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "container",
+                    "id": "city_picker_heading",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "spaceBetween",
+                        "crossAlign": "center"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.headingH}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "city_picker_title",
+                            "placement": {
+                                "width": "${constant.clock.layout.titleW}",
+                                "height": "${constant.clock.layout.titleH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.text}",
+                                "fontSize": "${constant.clock.font.title}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.page_city_picker}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "city_picker_eyebrow",
+                            "placement": {
+                                "width": "${constant.clock.layout.eyebrowW}",
+                                "height": "${constant.clock.layout.eyebrowH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textSubtle}",
+                                "fontSize": "${constant.clock.font.caption}",
+                                "textAlign": "right"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.kicker_city_picker}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "container",
+                    "id": "city_picker_body",
+                    "commonProps": {
+                        "scrollable": "${constant.clock.layout.bodyScrollable}"
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "${constant.clock.layout.listBodyFlow}",
+                        "mainAlign": "start",
+                        "crossAlign": "start",
+                        "gap": "${constant.clock.layout.listBodyGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.bodyHeight}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "city_picker_notice",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "spaceBetween",
+                                "crossAlign": "center",
+                                "gap": "${constant.clock.layout.cityPickerNoticeGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.cityPickerNoticeW}",
+                                "height": "${constant.clock.layout.cityPickerNoticeH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.surface}",
+                                "borderColor": "${constant.clock.palette.border}",
+                                "borderWidth": 1,
+                                "radius": "${constant.clock.layout.cardRadius}",
+                                "paddingRight": "${constant.clock.layout.cityPickerNoticePadR}",
+                                "paddingLeft": "${constant.clock.layout.cityPickerNoticePadL}"
+                            },
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "city_picker_notice_text",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityPickerNoticeTextW}",
+                                        "height": "${constant.clock.layout.cityPickerNoticeTextH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.textMuted}",
+                                        "fontSize": "${constant.clock.font.sm}",
+                                        "textAlign": "left"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.city_picker_hint}"
+                                    },
+                                    "bindings": {
+                                        "style.textColor": "textColor"
+                                    }
+                                }
+                            ],
+                            "bindings": {
+                                "style.bgColor": "bgColor",
+                                "style.borderColor": "borderColor"
+                            }
+                        },
+                        {
+                            "type": "container",
+                            "id": "city_picker_catalog",
+                            "commonProps": {
+                                "scrollable": true
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "start",
+                                "gap": "${constant.clock.layout.cityPickerCatalogGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.cityPickerCatalogW}",
+                                "height": "${constant.clock.layout.cityPickerCatalogH}",
+                                "mode": "flow"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "city_option_1",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "spaceBetween",
+                                        "crossAlign": "center",
+                                        "gap": "${constant.clock.layout.cityOption1Gap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityOption1W}",
+                                        "height": "${constant.clock.layout.cityOption1H}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.surface}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": "${constant.clock.layout.cardRadius}",
+                                        "paddingRight": "${constant.clock.layout.cityOption1PadR}",
+                                        "paddingLeft": "${constant.clock.layout.cityOption1PadL}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "container",
+                                            "id": "city_option_info_1",
+                                            "commonProps": {
+                                                "scrollable": false
+                                            },
+                                            "layout": {
+                                                "type": "flex",
+                                                "flexFlow": "column",
+                                                "mainAlign": "start",
+                                                "crossAlign": "start",
+                                                "gap": "${constant.clock.layout.cityOptionInfo1Gap}"
+                                            },
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionInfo1W}",
+                                                "height": "${constant.clock.layout.cityOptionInfo1H}",
+                                                "mode": "flow"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_name_1",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionName1W}",
+                                                        "height": "${constant.clock.layout.cityOptionName1H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_utc_name}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_region_1",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionRegion1W}",
+                                                        "height": "${constant.clock.layout.cityOptionRegion1H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.textSubtle}",
+                                                        "fontSize": "${constant.clock.font.caption}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_utc_region}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "city_option_offset_1",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionOffset1W}",
+                                                "height": "${constant.clock.layout.cityOptionOffset1H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.accent}",
+                                                "fontSize": "${constant.clock.font.sm}",
+                                                "textAlign": "right"
+                                            },
+                                            "labelProps": {
+                                                "text": "UTC +00:00"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "city_option_add_1",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionAdd1W}",
+                                                "height": "${constant.clock.layout.cityOptionAdd1H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "city_add_1.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_add_1_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_add}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "commonProps.disabled": "disabled",
+                                                "style.opacity": "opacity",
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "city_option_2",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "spaceBetween",
+                                        "crossAlign": "center",
+                                        "gap": "${constant.clock.layout.cityOption2Gap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityOption2W}",
+                                        "height": "${constant.clock.layout.cityOption2H}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.surface}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": "${constant.clock.layout.cardRadius}",
+                                        "paddingRight": "${constant.clock.layout.cityOption2PadR}",
+                                        "paddingLeft": "${constant.clock.layout.cityOption2PadL}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "container",
+                                            "id": "city_option_info_2",
+                                            "commonProps": {
+                                                "scrollable": false
+                                            },
+                                            "layout": {
+                                                "type": "flex",
+                                                "flexFlow": "column",
+                                                "mainAlign": "start",
+                                                "crossAlign": "start",
+                                                "gap": "${constant.clock.layout.cityOptionInfo2Gap}"
+                                            },
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionInfo2W}",
+                                                "height": "${constant.clock.layout.cityOptionInfo2H}",
+                                                "mode": "flow"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_name_2",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionName2W}",
+                                                        "height": "${constant.clock.layout.cityOptionName2H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_new_york_name}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_region_2",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionRegion2W}",
+                                                        "height": "${constant.clock.layout.cityOptionRegion2H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.textSubtle}",
+                                                        "fontSize": "${constant.clock.font.caption}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_new_york_region}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "city_option_offset_2",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionOffset2W}",
+                                                "height": "${constant.clock.layout.cityOptionOffset2H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.accent}",
+                                                "fontSize": "${constant.clock.font.sm}",
+                                                "textAlign": "right"
+                                            },
+                                            "labelProps": {
+                                                "text": "UTC -05:00"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "city_option_add_2",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionAdd2W}",
+                                                "height": "${constant.clock.layout.cityOptionAdd2H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "city_add_2.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_add_2_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_add}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "commonProps.disabled": "disabled",
+                                                "style.opacity": "opacity",
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "city_option_3",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "spaceBetween",
+                                        "crossAlign": "center",
+                                        "gap": "${constant.clock.layout.cityOption3Gap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityOption3W}",
+                                        "height": "${constant.clock.layout.cityOption3H}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.surface}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": "${constant.clock.layout.cardRadius}",
+                                        "paddingRight": "${constant.clock.layout.cityOption3PadR}",
+                                        "paddingLeft": "${constant.clock.layout.cityOption3PadL}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "container",
+                                            "id": "city_option_info_3",
+                                            "commonProps": {
+                                                "scrollable": false
+                                            },
+                                            "layout": {
+                                                "type": "flex",
+                                                "flexFlow": "column",
+                                                "mainAlign": "start",
+                                                "crossAlign": "start",
+                                                "gap": "${constant.clock.layout.cityOptionInfo3Gap}"
+                                            },
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionInfo3W}",
+                                                "height": "${constant.clock.layout.cityOptionInfo3H}",
+                                                "mode": "flow"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_name_3",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionName3W}",
+                                                        "height": "${constant.clock.layout.cityOptionName3H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_london_name}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_region_3",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionRegion3W}",
+                                                        "height": "${constant.clock.layout.cityOptionRegion3H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.textSubtle}",
+                                                        "fontSize": "${constant.clock.font.caption}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_london_region}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "city_option_offset_3",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionOffset3W}",
+                                                "height": "${constant.clock.layout.cityOptionOffset3H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.accent}",
+                                                "fontSize": "${constant.clock.font.sm}",
+                                                "textAlign": "right"
+                                            },
+                                            "labelProps": {
+                                                "text": "UTC +00:00"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "city_option_add_3",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionAdd3W}",
+                                                "height": "${constant.clock.layout.cityOptionAdd3H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "city_add_3.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_add_3_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_add}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "commonProps.disabled": "disabled",
+                                                "style.opacity": "opacity",
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "city_option_4",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "spaceBetween",
+                                        "crossAlign": "center",
+                                        "gap": "${constant.clock.layout.cityOption4Gap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityOption4W}",
+                                        "height": "${constant.clock.layout.cityOption4H}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.surface}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": "${constant.clock.layout.cardRadius}",
+                                        "paddingRight": "${constant.clock.layout.cityOption4PadR}",
+                                        "paddingLeft": "${constant.clock.layout.cityOption4PadL}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "container",
+                                            "id": "city_option_info_4",
+                                            "commonProps": {
+                                                "scrollable": false
+                                            },
+                                            "layout": {
+                                                "type": "flex",
+                                                "flexFlow": "column",
+                                                "mainAlign": "start",
+                                                "crossAlign": "start",
+                                                "gap": "${constant.clock.layout.cityOptionInfo4Gap}"
+                                            },
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionInfo4W}",
+                                                "height": "${constant.clock.layout.cityOptionInfo4H}",
+                                                "mode": "flow"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_name_4",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionName4W}",
+                                                        "height": "${constant.clock.layout.cityOptionName4H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_dubai_name}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_region_4",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionRegion4W}",
+                                                        "height": "${constant.clock.layout.cityOptionRegion4H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.textSubtle}",
+                                                        "fontSize": "${constant.clock.font.caption}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_dubai_region}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "city_option_offset_4",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionOffset4W}",
+                                                "height": "${constant.clock.layout.cityOptionOffset4H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.accent}",
+                                                "fontSize": "${constant.clock.font.sm}",
+                                                "textAlign": "right"
+                                            },
+                                            "labelProps": {
+                                                "text": "UTC +04:00"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "city_option_add_4",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionAdd4W}",
+                                                "height": "${constant.clock.layout.cityOptionAdd4H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "city_add_4.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_add_4_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_add}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "commonProps.disabled": "disabled",
+                                                "style.opacity": "opacity",
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "city_option_5",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "spaceBetween",
+                                        "crossAlign": "center",
+                                        "gap": "${constant.clock.layout.cityOption5Gap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityOption5W}",
+                                        "height": "${constant.clock.layout.cityOption5H}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.surface}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": "${constant.clock.layout.cardRadius}",
+                                        "paddingRight": "${constant.clock.layout.cityOption5PadR}",
+                                        "paddingLeft": "${constant.clock.layout.cityOption5PadL}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "container",
+                                            "id": "city_option_info_5",
+                                            "commonProps": {
+                                                "scrollable": false
+                                            },
+                                            "layout": {
+                                                "type": "flex",
+                                                "flexFlow": "column",
+                                                "mainAlign": "start",
+                                                "crossAlign": "start",
+                                                "gap": "${constant.clock.layout.cityOptionInfo5Gap}"
+                                            },
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionInfo5W}",
+                                                "height": "${constant.clock.layout.cityOptionInfo5H}",
+                                                "mode": "flow"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_name_5",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionName5W}",
+                                                        "height": "${constant.clock.layout.cityOptionName5H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_tokyo_name}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_region_5",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionRegion5W}",
+                                                        "height": "${constant.clock.layout.cityOptionRegion5H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.textSubtle}",
+                                                        "fontSize": "${constant.clock.font.caption}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_tokyo_region}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "city_option_offset_5",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionOffset5W}",
+                                                "height": "${constant.clock.layout.cityOptionOffset5H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.accent}",
+                                                "fontSize": "${constant.clock.font.sm}",
+                                                "textAlign": "right"
+                                            },
+                                            "labelProps": {
+                                                "text": "UTC +09:00"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "city_option_add_5",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionAdd5W}",
+                                                "height": "${constant.clock.layout.cityOptionAdd5H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "city_add_5.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_add_5_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_add}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "commonProps.disabled": "disabled",
+                                                "style.opacity": "opacity",
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "city_option_6",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "row",
+                                        "mainAlign": "spaceBetween",
+                                        "crossAlign": "center",
+                                        "gap": "${constant.clock.layout.cityOption6Gap}"
+                                    },
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityOption6W}",
+                                        "height": "${constant.clock.layout.cityOption6H}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.surface}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": "${constant.clock.layout.cardRadius}",
+                                        "paddingRight": "${constant.clock.layout.cityOption6PadR}",
+                                        "paddingLeft": "${constant.clock.layout.cityOption6PadL}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "container",
+                                            "id": "city_option_info_6",
+                                            "commonProps": {
+                                                "scrollable": false
+                                            },
+                                            "layout": {
+                                                "type": "flex",
+                                                "flexFlow": "column",
+                                                "mainAlign": "start",
+                                                "crossAlign": "start",
+                                                "gap": "${constant.clock.layout.cityOptionInfo6Gap}"
+                                            },
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionInfo6W}",
+                                                "height": "${constant.clock.layout.cityOptionInfo6H}",
+                                                "mode": "flow"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_name_6",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionName6W}",
+                                                        "height": "${constant.clock.layout.cityOptionName6H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_paris_name}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_region_6",
+                                                    "placement": {
+                                                        "width": "${constant.clock.layout.cityOptionRegion6W}",
+                                                        "height": "${constant.clock.layout.cityOptionRegion6H}",
+                                                        "mode": "flow"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.textSubtle}",
+                                                        "fontSize": "${constant.clock.font.caption}",
+                                                        "textAlign": "left"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.city_paris_region}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "city_option_offset_6",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionOffset6W}",
+                                                "height": "${constant.clock.layout.cityOptionOffset6H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.accent}",
+                                                "fontSize": "${constant.clock.font.sm}",
+                                                "textAlign": "right"
+                                            },
+                                            "labelProps": {
+                                                "text": "UTC +01:00"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "city_option_add_6",
+                                            "placement": {
+                                                "width": "${constant.clock.layout.cityOptionAdd6W}",
+                                                "height": "${constant.clock.layout.cityOptionAdd6H}",
+                                                "mode": "flow"
+                                            },
+                                            "style": {
+                                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                                "borderColor": "${constant.clock.palette.border}",
+                                                "borderWidth": 1,
+                                                "radius": "${constant.clock.layout.cardRadius}"
+                                            },
+                                            "events": [
+                                                {
+                                                    "type": "clicked",
+                                                    "action": "city_add_6.clicked"
+                                                }
+                                            ],
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "city_option_add_6_label",
+                                                    "placement": {
+                                                        "mode": "relative",
+                                                        "align": "center"
+                                                    },
+                                                    "style": {
+                                                        "textColor": "${constant.clock.palette.text}",
+                                                        "fontSize": "${constant.clock.font.body}",
+                                                        "textAlign": "center"
+                                                    },
+                                                    "labelProps": {
+                                                        "text": "${constant.clock.i18n.button_add}"
+                                                    },
+                                                    "bindings": {
+                                                        "style.textColor": "textColor"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": {
+                                                "commonProps.disabled": "disabled",
+                                                "style.opacity": "opacity",
+                                                "style.bgColor": "bgColor",
+                                                "style.borderColor": "borderColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "container",
+                            "id": "city_picker_actions",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "end",
+                                "crossAlign": "center",
+                                "gap": "${constant.clock.layout.cityPickerActionsGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.cityPickerActionsW}",
+                                "height": "${constant.clock.layout.cityPickerActionsH}",
+                                "mode": "flow"
+                            },
+                            "children": [
+                                {
+                                    "type": "button",
+                                    "id": "city_picker_cancel",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.cityPickerCancelW}",
+                                        "height": "${constant.clock.layout.cityPickerCancelH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                        "borderColor": "${constant.clock.palette.border}",
+                                        "borderWidth": 1,
+                                        "radius": "${constant.clock.layout.cardRadius}"
+                                    },
+                                    "events": [
+                                        {
+                                            "type": "clicked",
+                                            "action": "proto.city_picker_cancel.clicked"
+                                        }
+                                    ],
+                                    "children": [
+                                        {
+                                            "type": "label",
+                                            "id": "city_picker_cancel_label",
+                                            "placement": {
+                                                "mode": "relative",
+                                                "align": "center"
+                                            },
+                                            "style": {
+                                                "textColor": "${constant.clock.palette.textMuted}",
+                                                "fontSize": "${constant.clock.font.body}",
+                                                "textAlign": "center"
+                                            },
+                                            "labelProps": {
+                                                "text": "${constant.clock.i18n.button_cancel}"
+                                            },
+                                            "bindings": {
+                                                "style.textColor": "textColor"
+                                            }
+                                        }
+                                    ],
+                                    "bindings": {
+                                        "style.bgColor": "bgColor",
+                                        "style.borderColor": "borderColor"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "bindings": {
+                "style.bgColor": "bgColor"
+            }
+        }
+    ],
+    "bindings": {
+        "style.bgColor": "bgColor"
+    }
+}

@@ -1,0 +1,557 @@
+{
+  "type": "viewTemplate",
+  "id": "weather_image_assets",
+  "node": {
+    "type": "container",
+    "commonProps": {
+      "scrollable": false,
+      "clickable": false
+    },
+    "layout": {
+      "type": "flex",
+      "flexFlow": "column",
+      "mainAlign": "start",
+      "crossAlign": "start",
+      "gap": 12
+    },
+    "placement": {
+      "width": 548,
+      "height": 866
+    },
+    "style": {
+      "bgColor": "#102d47",
+      "radius": 16,
+      "padding": 16
+    },
+    "children": [
+      {
+        "type": "container",
+        "id": "weather_assets_raster_row_01",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "start",
+          "crossAlign": "start",
+          "gap": 12
+        },
+        "placement": {
+          "width": 516,
+          "height": 150,
+          "mode": "flow"
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "hero_clear_day",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 252,
+              "height": 138,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.hero_clear_day}",
+              "innerAlign": "cover"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "hero_clear_night",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 252,
+              "height": 138,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.hero_clear_night}",
+              "innerAlign": "cover"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          }
+        ]
+      },
+      {
+        "type": "container",
+        "id": "weather_assets_raster_row_02",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "start",
+          "crossAlign": "start",
+          "gap": 12
+        },
+        "placement": {
+          "width": 516,
+          "height": 150,
+          "mode": "flow"
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "hero_partly_cloudy",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 252,
+              "height": 138,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.hero_partly_cloudy}",
+              "innerAlign": "cover"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "hero_overcast",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 252,
+              "height": 138,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.hero_overcast}",
+              "innerAlign": "cover"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          }
+        ]
+      },
+      {
+        "type": "container",
+        "id": "weather_assets_raster_row_03",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "start",
+          "crossAlign": "start",
+          "gap": 12
+        },
+        "placement": {
+          "width": 516,
+          "height": 150,
+          "mode": "flow"
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "hero_rain",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 252,
+              "height": 138,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.hero_rain}",
+              "innerAlign": "cover"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "hero_thunder",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 252,
+              "height": 138,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.hero_thunder}",
+              "innerAlign": "cover"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          }
+        ]
+      },
+      {
+        "type": "container",
+        "id": "weather_assets_raster_row_04",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "start",
+          "crossAlign": "start",
+          "gap": 12
+        },
+        "placement": {
+          "width": 516,
+          "height": 160,
+          "mode": "flow"
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "hero_snow",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 252,
+              "height": 138,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.hero_snow}",
+              "innerAlign": "cover"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "sun_orb",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 150,
+              "height": 150,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 75
+            },
+            "imageProps": {
+              "src": "${image.sun_orb}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          }
+        ]
+      },
+      {
+        "type": "container",
+        "id": "weather_assets_icon_row_01",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "start",
+          "crossAlign": "start",
+          "gap": 18
+        },
+        "placement": {
+          "width": 516,
+          "height": 82,
+          "mode": "flow"
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "icon_clear",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_clear}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_partly_cloudy",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_partly_cloudy}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_overcast",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_overcast}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_rain",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_rain}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_thunder",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_thunder}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          }
+        ]
+      },
+      {
+        "type": "container",
+        "id": "weather_assets_icon_row_02",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "row",
+          "mainAlign": "start",
+          "crossAlign": "start",
+          "gap": 18
+        },
+        "placement": {
+          "width": 516,
+          "height": 82,
+          "mode": "flow"
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "icon_snow",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_snow}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_wind",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_wind}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_humidity",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_humidity}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_location",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_location}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          },
+          {
+            "type": "image",
+            "id": "icon_search",
+            "layout": {
+              "type": "none"
+            },
+            "placement": {
+              "width": 82,
+              "height": 82,
+              "mode": "flow"
+            },
+            "style": {
+              "radius": 12
+            },
+            "imageProps": {
+              "src": "${image.icon_search}",
+              "innerAlign": "contain"
+            },
+            "commonProps": {
+              "clickable": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+    "package": {
+        "id": "brookesia.general.ai_chatbot",
+        "name": {
+            "en": "AI Chatbot",
+            "zh_CN": "AI 聊天机器人"
+        },
+        "version": "0.2.1",
+        "visible": true,
+        "systems": [
+            "super"
+        ]
+    },
+    "runtime": {
+        "type": "JavaScript",
+        "entry": "app/app.js",
+        "resource_dir": "res",
+        "arguments": []
+    },
+    "services": [
+        {
+            "name": "Device",
+            "version": "0.8.1"
+        },
+        {
+            "name": "AgentManager",
+            "version": "0.8.1"
+        },
+        {
+            "name": "AudioPlayback",
+            "version": "0.8.1"
+        },
+        {
+            "name": "XiaoZhi",
+            "version": "0.8.1"
+        },
+        {
+            "name": "Coze",
+            "version": "0.8.1"
+        }
+    ]
+}

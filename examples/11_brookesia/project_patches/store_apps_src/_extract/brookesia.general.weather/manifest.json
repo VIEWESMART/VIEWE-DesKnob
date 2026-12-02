@@ -1,0 +1,30 @@
+{
+  "package": {
+    "id": "brookesia.general.weather",
+    "name": {
+      "en": "Weather",
+      "zh_CN": "天气"
+    },
+    "version": "0.2.0",
+    "visible": true,
+    "systems": [
+      "super"
+    ]
+  },
+  "runtime": {
+    "type": "JavaScript",
+    "entry": "app/app.js",
+    "resource_dir": "res",
+    "arguments": []
+  },
+  "services": [
+    {
+      "name": "Storage",
+      "version": "0.8.1"
+    },
+    {
+      "name": "Http",
+      "version": "0.8.1"
+    }
+  ]
+}

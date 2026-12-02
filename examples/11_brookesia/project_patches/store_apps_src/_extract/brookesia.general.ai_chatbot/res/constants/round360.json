@@ -1,0 +1,27 @@
+{
+    "type": "constant",
+    "data": {
+        "aiChatbot": {
+            "layout": {
+                "pageX": "28dp",
+                "pageY": "36dp",
+                "pageWidth": "${expr(${env.widthDp} - 56dp)}",
+                "pageHeight": "${expr(${env.heightDp} - 36dp - 52dp)}",
+                "contentInset": "4dp",
+                "bottomSafeGap": "40dp",
+                "chromeHeaderHeight": "48dp",
+                "chromeNavHeight": "56dp",
+                "navPillWidth": "88dp",
+                "navPillHeight": "44dp",
+                "bubbleWidth": "78%"
+            },
+            "font": {
+                "title": "16sp",
+                "body": "12sp",
+                "caption": "10sp",
+                "chipLabel": "10sp",
+                "status": "10sp"
+            }
+        }
+    }
+}

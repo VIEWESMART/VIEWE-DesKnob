@@ -1,0 +1,926 @@
+{
+    "type": "viewScreen",
+    "id": "appearance",
+    "mountMode": "dynamic",
+    "layout": {
+        "type": "flex",
+        "flexFlow": "${constant.clock.layout.pageFlow}",
+        "mainAlign": "start",
+        "crossAlign": "start"
+    },
+    "placement": {
+        "width": "match",
+        "height": "match"
+    },
+    "style": {
+        "bgColor": "${constant.clock.palette.bg}"
+    },
+    "bindings": {
+        "style.bgColor": "bgColor"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "appearance_sidebar",
+            "commonProps": {
+                "scrollable": false
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "${constant.clock.layout.sidebarFlow}",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.clock.layout.sidebarGap}"
+            },
+            "placement": {
+                "width": "${constant.clock.layout.sidebarWidth}",
+                "height": "${constant.clock.layout.sidebarHeight}",
+                "mode": "flow"
+            },
+            "style": {
+                "bgColor": "${constant.clock.palette.surface}",
+                "borderColor": "${constant.clock.palette.border}",
+                "borderWidth": 1,
+                "paddingTop": "${constant.clock.layout.sidebarPadT}",
+                "paddingRight": "${constant.clock.layout.sidebarPadR}",
+                "paddingBottom": "${constant.clock.layout.sidebarPadB}",
+                "paddingLeft": "${constant.clock.layout.sidebarPadL}"
+            },
+            "bindings": {
+                "style.bgColor": "bgColor",
+                "style.borderColor": "borderColor"
+            },
+            "children": [
+                {
+                    "type": "label",
+                    "id": "appearance_brand",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.brandH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.text}",
+                        "fontSize": "${constant.clock.font.title}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "${constant.clock.i18n.app_name}"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "appearance_tagline",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.taglineH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.textMuted}",
+                        "fontSize": "${constant.clock.font.caption}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "${constant.clock.i18n.tagline}"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "appearance_nav_gap",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "start"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.navGapH}",
+                        "mode": "flow"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "appearance_nav_world_clock",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.appearance_nav_world_clock.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "appearance_nav_world_clock_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "appearance_nav_world_clock_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_world_clock}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "appearance_nav_alarms",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.appearance_nav_alarms.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "appearance_nav_alarms_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "appearance_nav_alarms_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_alarms}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "appearance_nav_stopwatch",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.appearance_nav_stopwatch.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "appearance_nav_stopwatch_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "appearance_nav_stopwatch_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_stopwatch}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "appearance_nav_timer",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.appearance_nav_timer.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "appearance_nav_timer_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "appearance_nav_timer_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_timer}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "appearance_nav_flex",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "start"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.navFlexH}",
+                        "mode": "flow"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "appearance_version",
+                    "placement": {
+                        "width": "${constant.clock.layout.brandW}",
+                        "height": "${constant.clock.layout.versionH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "textColor": "${constant.clock.palette.textSubtle}",
+                        "fontSize": "${constant.clock.font.caption}",
+                        "textAlign": "left"
+                    },
+                    "labelProps": {
+                        "text": "DEV 0.1.0"
+                    },
+                    "bindings": {
+                        "style.textColor": "textColor"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "appearance_nav_settings",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "row",
+                        "mainAlign": "start",
+                        "crossAlign": "center",
+                        "gap": "${constant.clock.layout.navButtonGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.navButtonW}",
+                        "height": "${constant.clock.layout.navButtonH}",
+                        "mode": "flow"
+                    },
+                    "style": {
+                        "bgColor": "${constant.clock.palette.surface}",
+                        "borderColor": "${constant.clock.palette.border}",
+                        "borderWidth": 1,
+                        "radius": "${constant.clock.layout.cardRadius}",
+                        "paddingRight": "${constant.clock.layout.navButtonPadX}",
+                        "paddingLeft": "${constant.clock.layout.navButtonPadX}"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "proto.appearance_nav_settings.clicked"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "appearance_nav_settings_marker",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "row",
+                                "mainAlign": "start",
+                                "crossAlign": "start"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.navMarkerW}",
+                                "height": "${constant.clock.layout.navMarkerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.textSubtle}",
+                                "radius": "${constant.clock.layout.navMarkerRadius}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "appearance_nav_settings_label",
+                            "placement": {
+                                "width": "${constant.clock.layout.navLabelW}",
+                                "height": "${constant.clock.layout.navLabelH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textMuted}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.nav_settings}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "style.bgColor": "bgColor",
+                        "style.borderColor": "borderColor"
+                    }
+                }
+            ]
+        },
+        {
+            "type": "container",
+            "id": "appearance_content",
+            "commonProps": {
+                "scrollable": "${constant.clock.layout.contentScrollable}"
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "gap": "${constant.clock.layout.contentGap}"
+            },
+            "placement": {
+                "width": "${constant.clock.layout.contentWidth}",
+                "height": "${constant.clock.layout.contentHeight}",
+                "mode": "flow"
+            },
+            "style": {
+                "bgColor": "${constant.clock.palette.bg}",
+                "paddingTop": "${constant.clock.layout.contentPadT}",
+                "paddingRight": "${constant.clock.layout.contentPadR}",
+                "paddingBottom": "${constant.clock.layout.contentPadB}",
+                "paddingLeft": "${constant.clock.layout.contentPadL}"
+            },
+            "bindings": {
+                "style.bgColor": "bgColor"
+            },
+            "children": [
+                {
+                    "type": "container",
+                    "id": "appearance_heading",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "column",
+                        "mainAlign": "start",
+                        "crossAlign": "start",
+                        "gap": "${constant.clock.layout.settingsHeadingGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.settingsHeadingH}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "appearance_kicker",
+                            "placement": {
+                                "width": "${constant.clock.layout.bodyWidth}",
+                                "height": "${constant.clock.layout.kickerH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.accent}",
+                                "fontSize": "${constant.clock.font.sm}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.kicker_appearance}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "appearance_title",
+                            "placement": {
+                                "width": "${constant.clock.layout.bodyWidth}",
+                                "height": "${constant.clock.layout.settingsTitleH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.text}",
+                                "fontSize": "${constant.clock.font.settingsTitle}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": "${constant.clock.i18n.page_appearance}"
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "container",
+                    "id": "appearance_body",
+                    "commonProps": {
+                        "scrollable": "${constant.clock.layout.bodyScrollable}"
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "${constant.clock.layout.listBodyFlow}",
+                        "mainAlign": "start",
+                        "crossAlign": "start",
+                        "gap": "${constant.clock.layout.bodyGap}"
+                    },
+                    "placement": {
+                        "width": "${constant.clock.layout.bodyWidth}",
+                        "height": "${constant.clock.layout.bodyHeight}",
+                        "mode": "flow"
+                    },
+                    "children": [
+                        {
+                            "type": "button",
+                            "id": "appearance_option_light",
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "start",
+                                "gap": "${constant.clock.layout.appearanceOptionLightGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.appearanceOptionLightW}",
+                                "height": "${constant.clock.layout.appearanceOptionLightH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                "borderColor": "${constant.clock.palette.border}",
+                                "borderWidth": 1,
+                                "radius": "${constant.clock.layout.settingsCardRadius}",
+                                "paddingTop": "${constant.clock.layout.appearanceOptionLightPadT}",
+                                "paddingRight": "${constant.clock.layout.appearanceOptionLightPadR}",
+                                "paddingBottom": "${constant.clock.layout.appearanceOptionLightPadB}",
+                                "paddingLeft": "${constant.clock.layout.appearanceOptionLightPadL}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor",
+                                "style.borderColor": "borderColor"
+                            },
+                            "events": [
+                                {
+                                    "type": "clicked",
+                                    "action": "appearance_select_light.clicked"
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "appearance_option_light_title",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.settingsLabelW}",
+                                        "height": "${constant.clock.layout.appearanceOptionLightTitleH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.text}",
+                                        "fontSize": "${constant.clock.font.lg}",
+                                        "textAlign": "left"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.appearance_light}"
+                                    },
+                                    "bindings": {
+                                        "style.textColor": "textColor"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "appearance_option_light_desc",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.settingsLabelW}",
+                                        "height": "${constant.clock.layout.appearanceOptionLightDescH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.textMuted}",
+                                        "fontSize": "${constant.clock.font.body}",
+                                        "textAlign": "left"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.appearance_light_desc}"
+                                    },
+                                    "bindings": {
+                                        "style.textColor": "textColor"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "button",
+                            "id": "appearance_option_dark",
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "start",
+                                "gap": "${constant.clock.layout.appearanceOptionDarkGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.appearanceOptionDarkW}",
+                                "height": "${constant.clock.layout.appearanceOptionDarkH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                "borderColor": "${constant.clock.palette.border}",
+                                "borderWidth": 1,
+                                "radius": "${constant.clock.layout.settingsCardRadius}",
+                                "paddingTop": "${constant.clock.layout.appearanceOptionDarkPadT}",
+                                "paddingRight": "${constant.clock.layout.appearanceOptionDarkPadR}",
+                                "paddingBottom": "${constant.clock.layout.appearanceOptionDarkPadB}",
+                                "paddingLeft": "${constant.clock.layout.appearanceOptionDarkPadL}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor",
+                                "style.borderColor": "borderColor"
+                            },
+                            "events": [
+                                {
+                                    "type": "clicked",
+                                    "action": "appearance_select_dark.clicked"
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "appearance_option_dark_title",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.settingsLabelW}",
+                                        "height": "${constant.clock.layout.appearanceOptionDarkTitleH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.text}",
+                                        "fontSize": "${constant.clock.font.lg}",
+                                        "textAlign": "left"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.appearance_dark}"
+                                    },
+                                    "bindings": {
+                                        "style.textColor": "textColor"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "appearance_option_dark_desc",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.settingsLabelW}",
+                                        "height": "${constant.clock.layout.appearanceOptionDarkDescH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.textMuted}",
+                                        "fontSize": "${constant.clock.font.body}",
+                                        "textAlign": "left"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.appearance_dark_desc}"
+                                    },
+                                    "bindings": {
+                                        "style.textColor": "textColor"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "button",
+                            "id": "appearance_option_system",
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "start",
+                                "gap": "${constant.clock.layout.appearanceOptionSystemGap}"
+                            },
+                            "placement": {
+                                "width": "${constant.clock.layout.appearanceOptionSystemW}",
+                                "height": "${constant.clock.layout.appearanceOptionSystemH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "bgColor": "${constant.clock.palette.surfaceRaised}",
+                                "borderColor": "${constant.clock.palette.border}",
+                                "borderWidth": 1,
+                                "radius": "${constant.clock.layout.settingsCardRadius}",
+                                "paddingTop": "${constant.clock.layout.appearanceOptionSystemPadT}",
+                                "paddingRight": "${constant.clock.layout.appearanceOptionSystemPadR}",
+                                "paddingBottom": "${constant.clock.layout.appearanceOptionSystemPadB}",
+                                "paddingLeft": "${constant.clock.layout.appearanceOptionSystemPadL}"
+                            },
+                            "bindings": {
+                                "style.bgColor": "bgColor",
+                                "style.borderColor": "borderColor"
+                            },
+                            "events": [
+                                {
+                                    "type": "clicked",
+                                    "action": "appearance_select_system.clicked"
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "appearance_option_system_title",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.settingsLabelW}",
+                                        "height": "${constant.clock.layout.appearanceOptionSystemTitleH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.text}",
+                                        "fontSize": "${constant.clock.font.lg}",
+                                        "textAlign": "left"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.appearance_system}"
+                                    },
+                                    "bindings": {
+                                        "style.textColor": "textColor"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "appearance_option_system_desc",
+                                    "placement": {
+                                        "width": "${constant.clock.layout.settingsLabelW}",
+                                        "height": "${constant.clock.layout.appearanceOptionSystemDescH}",
+                                        "mode": "flow"
+                                    },
+                                    "style": {
+                                        "textColor": "${constant.clock.palette.textMuted}",
+                                        "fontSize": "${constant.clock.font.body}",
+                                        "textAlign": "left"
+                                    },
+                                    "labelProps": {
+                                        "text": "${constant.clock.i18n.appearance_system_desc}"
+                                    },
+                                    "bindings": {
+                                        "style.textColor": "textColor"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "label",
+                            "id": "appearance_hint",
+                            "placement": {
+                                "width": "${constant.clock.layout.appearanceHintW}",
+                                "height": "${constant.clock.layout.appearanceHintH}",
+                                "mode": "flow"
+                            },
+                            "style": {
+                                "textColor": "${constant.clock.palette.textSubtle}",
+                                "fontSize": "${constant.clock.font.body}",
+                                "textAlign": "left"
+                            },
+                            "labelProps": {
+                                "text": ""
+                            },
+                            "bindings": {
+                                "style.textColor": "textColor",
+                                "labelProps.text": "hint"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

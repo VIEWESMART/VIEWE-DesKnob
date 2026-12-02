@@ -1,0 +1,64 @@
+{
+    "type": "viewTemplate",
+    "id": "chat_message_agent",
+    "node": {
+        "type": "container",
+        "commonProps": {
+            "scrollable": false
+        },
+        "placement": {
+            "mode": "flow",
+            "width": "match",
+            "height": "wrap",
+            "alignSelf": "stretch"
+        },
+        "layout": {
+            "type": "flex",
+            "flexFlow": "row",
+            "mainAlign": "start",
+            "crossAlign": "start"
+        },
+        "children": [
+            {
+                "type": "container",
+                "id": "bubble",
+                "commonProps": {
+                    "scrollable": false
+                },
+                "placement": {
+                    "mode": "flow",
+                    "width": "66%",
+                    "height": "wrap",
+                    "alignSelf": "start"
+                },
+                "style": {
+                    "bgColor": "#FFF9F8",
+                    "borderColor": "#E4D9D5",
+                    "borderWidth": "1dp",
+                    "radius": "18dp",
+                    "padding": "16dp"
+                },
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "text",
+                        "placement": {
+                            "mode": "flow",
+                            "width": "match",
+                            "height": "wrap",
+                            "alignSelf": "stretch"
+                        },
+                        "style": {
+                            "textColor": "#2F3033",
+                            "fontSize": "16sp"
+                        },
+                        "labelProps": {
+                            "text": "",
+                            "longMode": "wrap"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

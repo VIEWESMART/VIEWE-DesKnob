@@ -1,0 +1,94 @@
+{
+    "type": "viewTemplate",
+    "id": "menu_item",
+    "node": {
+        "type": "button",
+        "commonProps": {
+            "scrollable": false
+        },
+        "placement": {
+            "mode": "flow",
+            "width": "match",
+            "height": "70dp",
+            "alignSelf": "stretch"
+        },
+        "style": {
+            "bgColor": "#FFF9F8",
+            "borderColor": "#E4D9D5",
+            "borderWidth": "1dp",
+            "radius": "20dp",
+            "padding": "0dp"
+        },
+        "events": [
+            {
+                "type": "clicked",
+                "action": "ai_chatbot.agent.select"
+            }
+        ],
+        "children": [
+            {
+                "type": "container",
+                "id": "agent_dot",
+                "commonProps": {
+                    "scrollable": false
+                },
+                "placement": {
+                    "mode": "absolute",
+                    "x": "22dp",
+                    "y": "28dp",
+                    "width": "12dp",
+                    "height": "12dp"
+                },
+                "style": {
+                    "bgColor": "#4CCFD6",
+                    "radius": "6dp"
+                },
+                "children": []
+            },
+            {
+                "type": "label",
+                "id": "title",
+                "placement": {
+                    "mode": "absolute",
+                    "x": "48dp",
+                    "y": "20dp",
+                    "width": "200dp",
+                    "height": "22dp"
+                },
+                "style": {
+                    "textColor": "#2F3033",
+                    "fontSize": "17sp"
+                },
+                "labelProps": {
+                    "text": "Agent",
+                    "longMode": "dot"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text"
+                }
+            },
+            {
+                "type": "label",
+                "id": "value",
+                "placement": {
+                    "mode": "absolute",
+                    "x": "288dp",
+                    "y": "22dp",
+                    "width": "96dp",
+                    "height": "24dp"
+                },
+                "style": {
+                    "textColor": "#777173",
+                    "fontSize": "15sp"
+                },
+                "labelProps": {
+                    "text": "",
+                    "longMode": "dot"
+                },
+                "bindings": {
+                    "labelProps.text": "labelProps.text"
+                }
+            }
+        ]
+    }
+}

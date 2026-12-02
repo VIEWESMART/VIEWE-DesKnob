@@ -1,0 +1,20 @@
+{
+    "type": "viewTemplate",
+    "id": "grass_tile_template",
+    "node": {
+        "type": "image",
+        "commonProps": {
+            "scrollable": false,
+            "clickable": false
+        },
+        "bindings": {
+            "placement.x": "x",
+            "placement.y": "y",
+            "placement.width": "width",
+            "placement.height": "height"
+        },
+        "imageProps": {
+            "src": "${image.bird_grass_img}"
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "package": {
+        "id": "brookesia.general.calculator",
+        "name": {
+            "en": "Calculator",
+            "zh_CN": "计算器"
+        },
+        "version": "0.3.0",
+        "visible": true,
+        "systems": [
+            "super"
+        ]
+    },
+    "runtime": {
+        "type": "JavaScript",
+        "entry": "app/app.js",
+        "resource_dir": "res",
+        "arguments": []
+    },
+    "services": []
+}

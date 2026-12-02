@@ -1,0 +1,187 @@
+{
+    "type": "viewScreen",
+    "id": "flappybird",
+    "commonProps": {
+        "scrollable": false
+    },
+    "style": {
+        "bgColor": "#000000"
+    },
+    "placement": {
+        "mode": "relative",
+        "align": "center",
+        "width": "${constant.flappy.layout.playfieldSize}",
+        "height": "${constant.flappy.layout.playfieldSize}"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "playfield",
+            "commonProps": {
+                "scrollable": false
+            },
+            "bindings": {
+                "placement.x": "x",
+                "placement.y": "y",
+                "placement.width": "width",
+                "placement.height": "height",
+                "commonProps.clickable": "clickable"
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": "match",
+                "height": "match"
+            },
+            "events": [
+                {
+                    "type": "clicked",
+                    "action": "flappybird.jump"
+                }
+            ],
+            "style": {
+                "bgColor": "#70c5cf"
+            },
+            "children": [
+                {
+                    "type": "image",
+                    "id": "background_layer",
+                    "commonProps": {
+                        "scrollable": false,
+                        "clickable": false
+                    },
+                    "bindings": {
+                        "placement.x": "x",
+                        "placement.y": "y",
+                        "placement.width": "width",
+                        "placement.height": "height",
+                        "imageProps.offsetX": "offsetX"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": 0,
+                        "y": 0,
+                        "width": "match",
+                        "height": "match"
+                    },
+                    "imageProps": {
+                        "src": "${image.bird_bg_img}",
+                        "innerAlign": "tile"
+                    }
+                },
+                {
+                    "type": "container",
+                    "id": "pipe_layer",
+                    "commonProps": {
+                        "scrollable": false,
+                        "clickable": false
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": 0,
+                        "y": 0,
+                        "width": "match",
+                        "height": "match"
+                    }
+                },
+                {
+                    "type": "image",
+                    "id": "grass_layer",
+                    "commonProps": {
+                        "scrollable": false,
+                        "clickable": false
+                    },
+                    "bindings": {
+                        "placement.x": "x",
+                        "placement.y": "y",
+                        "placement.width": "width",
+                        "placement.height": "height",
+                        "imageProps.offsetX": "offsetX"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": 0,
+                        "y": 0,
+                        "width": "match",
+                        "height": "match"
+                    },
+                    "imageProps": {
+                        "src": "${image.bird_grass_img}",
+                        "innerAlign": "tile"
+                    }
+                },
+                {
+                    "type": "image",
+                    "id": "bird",
+                    "commonProps": {
+                        "scrollable": false,
+                        "clickable": false,
+                        "pivotX": "50%",
+                        "pivotY": "50%"
+                    },
+                    "bindings": {
+                        "placement.x": "x",
+                        "placement.y": "y",
+                        "placement.width": "width",
+                        "placement.height": "height",
+                        "commonProps.angle": "angle"
+                    },
+                    "imageProps": {
+                        "src": "${image.bird_img1}",
+                        "innerAlign": "contain"
+                    }
+                },
+                {
+                    "type": "label",
+                    "id": "score_label",
+                    "commonProps": {
+                        "scrollable": false,
+                        "clickable": false
+                    },
+                    "bindings": {
+                        "labelProps.text": "scoreText",
+                        "style.fontSize": "scoreFontSize"
+                    },
+                    "labelProps": {
+                        "text": "0"
+                    },
+                    "placement": {
+                        "mode": "relative",
+                        "align": "topMid",
+                        "y": "${constant.flappy.layout.scoreOffsetY}",
+                        "width": "wrap",
+                        "height": "wrap"
+                    },
+                    "style": {
+                        "textColor": "#ffffff"
+                    }
+                },
+                {
+                    "type": "image",
+                    "id": "start_button",
+                    "commonProps": {
+                        "clickable": true
+                    },
+                    "bindings": {
+                        "commonProps.hidden": "hidden",
+                        "placement.x": "x",
+                        "placement.y": "y",
+                        "placement.width": "width",
+                        "placement.height": "height"
+                    },
+                    "events": [
+                        {
+                            "type": "clicked",
+                            "action": "flappybird.start"
+                        }
+                    ],
+                    "imageProps": {
+                        "src": "${image.bird_start_img}",
+                        "innerAlign": "contain"
+                    }
+                }
+            ]
+        }
+    ]
+}

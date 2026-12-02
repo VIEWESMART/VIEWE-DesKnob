@@ -1,0 +1,8 @@
+{
+    "type": "screenFlow",
+    "id": "flappybird",
+    "screens": [
+        "flappybird"
+    ],
+    "initial": "flappybird"
+}

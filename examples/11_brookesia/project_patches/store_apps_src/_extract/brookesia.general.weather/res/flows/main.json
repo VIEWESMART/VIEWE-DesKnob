@@ -1,0 +1,76 @@
+{
+  "type": "screenFlow",
+  "id": "main",
+  "screens": [
+    "weather_home",
+    "city_picker"
+  ],
+  "initial": "weather_home",
+  "transitions": [
+    {
+      "from": [],
+      "action": "weather.city.open_picker",
+      "to": "city_picker"
+    },
+    {
+      "from": [],
+      "action": "weather.city.cancel",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.search.select.0",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.search.select.1",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.search.select.2",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.search.select.3",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.search.select.4",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.favorite.select.0",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.favorite.select.1",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.favorite.select.2",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.favorite.select.3",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.favorite.select.4",
+      "to": "weather_home"
+    },
+    {
+      "from": [],
+      "action": "weather.city.favorite.select.5",
+      "to": "weather_home"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0",
+  "assets": [
+    "constants/default.json",
+    "images/index.json",
+    "screens/weather_home.json",
+    "screens/city_picker.json",
+    "templates/hourly_item.json",
+    "templates/daily_row.json",
+    "templates/metric_tile.json",
+    "templates/city_row.json",
+    "templates/search_city_row.json",
+    "templates/weather_image_assets.json",
+    "flows/main.json"
+  ],
+  "variants": [
+    {
+      "when": "${expr(${env.widthDp} == 360dp && ${env.heightDp} == 360dp)}",
+      "assets": ["constants/round360.json"]
+    },
+    {
+      "when": "${expr(${env.widthDp} == 480dp && ${env.heightDp} == 480dp)}",
+      "assets": [
+        "constants/480x480.json"
+      ]
+    }
+  ]
+}

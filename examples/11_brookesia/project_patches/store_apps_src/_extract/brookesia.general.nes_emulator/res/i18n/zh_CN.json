@@ -1,0 +1,20 @@
+{
+    "type": "constant",
+    "data": {
+        "nesEmulator": {
+            "i18n": {
+                "select_rom": "选择 NES 游戏",
+                "scanning": "正在扫描游戏...",
+                "rom": "游戏",
+                "status_select": "选择一个游戏开始",
+                "status_empty": "未检测到 .nes 文件",
+                "status_paused_prefix": "已暂停：",
+                "status_running_prefix": "运行中：",
+                "no_rom_title": "未检测到游戏",
+                "no_rom_body_prefix": "未检测到游戏，请将 NES 游戏存入 SD 卡 ",
+                "no_rom_body_suffix": "，然后插入机器并重新打开 App。",
+                "ok": "确定"
+            }
+        }
+    }
+}

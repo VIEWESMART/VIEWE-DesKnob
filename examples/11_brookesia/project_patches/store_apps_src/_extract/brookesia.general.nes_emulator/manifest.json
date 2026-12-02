@@ -1,0 +1,30 @@
+{
+    "package": {
+        "id": "brookesia.general.nes_emulator",
+        "name": {
+            "en": "NES Emulator",
+            "zh_CN": "NES 模拟器"
+        },
+        "version": "0.2.1",
+        "visible": true,
+        "systems": [
+            "super"
+        ]
+    },
+    "runtime": {
+        "type": "JavaScript",
+        "entry": "app/app.js",
+        "resource_dir": "res",
+        "arguments": []
+    },
+    "services": [
+        {
+            "name": "Display",
+            "version": "0.8.1"
+        },
+        {
+            "name": "NES",
+            "version": "0.8.1"
+        }
+    ]
+}

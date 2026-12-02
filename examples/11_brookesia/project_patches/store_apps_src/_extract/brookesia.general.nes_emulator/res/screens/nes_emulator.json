@@ -1,0 +1,591 @@
+{
+    "type": "viewScreen",
+    "id": "nes_emulator",
+    "commonProps": {
+        "clickable": false,
+        "scrollable": false
+    },
+    "style": {
+        "bgColor": "#101418",
+        "padding": 0
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "game_viewport",
+            "commonProps": {
+                "clickable": false,
+                "scrollable": false
+            },
+            "style": {
+                "bgColor": "#050505",
+                "radius": "8dp",
+                "borderWidth": "1dp",
+                "borderColor": "#26313d",
+                "padding": "12dp"
+            },
+            "placement": {
+                "mode": "relative",
+                "align": "center",
+                "width": "${constant.nes.viewport.width}",
+                "height": "${constant.nes.viewport.height}"
+            },
+            "children": [
+                {
+                    "type": "container",
+                    "id": "menu",
+                    "bindings": {
+                        "commonProps.hidden": "menuHidden"
+                    },
+                    "commonProps": {
+                        "clickable": false,
+                        "scrollable": false
+                    },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "column",
+                        "mainAlign": "start",
+                        "crossAlign": "stretch",
+                        "gap": "8dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": 0,
+                        "y": 0,
+                        "width": "match",
+                        "height": "match"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "title",
+                            "labelProps": {
+                                "text": "${constant.nesEmulator.i18n.select_rom}"
+                            },
+                            "style": {
+                                "textColor": "#f8fafc",
+                                "fontSize": "20sp"
+                            },
+                            "placement": {
+                                "mode": "flow",
+                                "width": "match",
+                                "height": "28dp"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "status",
+                            "bindings": {
+                                "labelProps.text": "statusText"
+                            },
+                            "labelProps": {
+                                "text": "${constant.nesEmulator.i18n.scanning}"
+                            },
+                            "style": {
+                                "textColor": "#94a3b8",
+                                "fontSize": "13sp"
+                            },
+                            "placement": {
+                                "mode": "flow",
+                                "width": "match",
+                                "height": "20dp"
+                            }
+                        },
+                        {
+                            "type": "container",
+                            "id": "rom_list",
+                            "commonProps": {
+                                "clickable": false,
+                                "scrollable": true
+                            },
+                            "style": {
+                                "bgColor": "#111827",
+                                "opacity": 205,
+                                "radius": "8dp",
+                                "padding": "6dp",
+                                "paddingBottom": "18dp"
+                            },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "stretch",
+                                "gap": "6dp"
+                            },
+                            "placement": {
+                                "mode": "flow",
+                                "width": "match",
+                                "height": "${expr(${constant.nes.viewport.height} - 28dp - 20dp - 16dp - 24dp)}"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "container",
+            "id": "dpad_group",
+            "commonProps": {
+                "clickable": false,
+                "scrollable": false
+            },
+            "style": {
+                "bgColor": "#111827",
+                "opacity": 188,
+                "radius": "14dp",
+                "borderWidth": "1dp",
+                "borderColor": "#64748b"
+            },
+            "placement": {
+                "mode": "relative",
+                "align": "leftMid",
+                "width": "${expr(${env.heightDp} * 2 / 5)}",
+                "height": "${expr(${env.heightDp} * 2 / 5)}"
+            },
+            "children": [
+                {
+                    "type": "button",
+                    "id": "up",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.up.press"},
+                        {"type": "released", "action": "nes.up.release"},
+                        {"type": "pressLost", "action": "nes.up.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#334155",
+                        "opacity": 232,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "34%",
+                        "y": "0%",
+                        "width": "32%",
+                        "height": "40%"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "UP"},
+                            "style": {"textColor": "#ffffff", "fontSize": "15sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "button",
+                    "id": "left",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.left.press"},
+                        {"type": "released", "action": "nes.left.release"},
+                        {"type": "pressLost", "action": "nes.left.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#334155",
+                        "opacity": 232,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "2%",
+                        "y": "30%",
+                        "width": "32%",
+                        "height": "40%"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "LT"},
+                            "style": {"textColor": "#ffffff", "fontSize": "15sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "container",
+                    "id": "dpad_center",
+                    "commonProps": {
+                        "clickable": false
+                    },
+                    "style": {
+                        "bgColor": "#1f2937",
+                        "opacity": 205,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "34%",
+                        "y": "30%",
+                        "width": "32%",
+                        "height": "40%"
+                    }
+                },
+                {
+                    "type": "button",
+                    "id": "right",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.right.press"},
+                        {"type": "released", "action": "nes.right.release"},
+                        {"type": "pressLost", "action": "nes.right.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#334155",
+                        "opacity": 232,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "66%",
+                        "y": "30%",
+                        "width": "32%",
+                        "height": "40%"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "RT"},
+                            "style": {"textColor": "#ffffff", "fontSize": "15sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "button",
+                    "id": "down",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.down.press"},
+                        {"type": "released", "action": "nes.down.release"},
+                        {"type": "pressLost", "action": "nes.down.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#334155",
+                        "opacity": 232,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "34%",
+                        "y": "60%",
+                        "width": "32%",
+                        "height": "40%"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "DN"},
+                            "style": {"textColor": "#ffffff", "fontSize": "15sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "container",
+            "id": "action_group",
+            "commonProps": {
+                "clickable": false,
+                "scrollable": false
+            },
+            "style": {
+                "bgColor": "#111827",
+                "opacity": 180,
+                "radius": "14dp",
+                "borderWidth": "1dp",
+                "borderColor": "#64748b"
+            },
+            "placement": {
+                "mode": "relative",
+                "align": "rightMid",
+                "width": "${expr(${env.heightDp} * 2 / 5)}",
+                "height": "${expr(${env.heightDp} * 2 / 5)}"
+            },
+            "children": [
+                {
+                    "type": "button",
+                    "id": "b",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.b.press"},
+                        {"type": "released", "action": "nes.b.release"},
+                        {"type": "pressLost", "action": "nes.b.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#b91c1c",
+                        "opacity": 235,
+                        "radius": "36dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "8%",
+                        "y": "48%",
+                        "width": "40%",
+                        "height": "45%"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "B"},
+                            "style": {"textColor": "#ffffff", "fontSize": "27sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "button",
+                    "id": "a",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.a.press"},
+                        {"type": "released", "action": "nes.a.release"},
+                        {"type": "pressLost", "action": "nes.a.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#dc2626",
+                        "opacity": 235,
+                        "radius": "36dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "52%",
+                        "y": "10%",
+                        "width": "40%",
+                        "height": "45%"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "A"},
+                            "style": {"textColor": "#ffffff", "fontSize": "27sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "container",
+            "id": "system_group",
+            "commonProps": {
+                "clickable": false,
+                "scrollable": false
+            },
+            "style": {
+                "bgColor": "#111827",
+                "opacity": 178,
+                "radius": "13dp",
+                "borderWidth": "1dp",
+                "borderColor": "#64748b"
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "${expr((${env.widthDp} - (${env.widthDp} / 2)) / 2)}",
+                "y": "${expr(${env.heightDp} - 56dp - ${constant.nes.safeBottomGap})}",
+                "width": "${expr(${env.widthDp} / 2)}",
+                "height": "56dp"
+            },
+            "children": [
+                {
+                    "type": "button",
+                    "id": "select",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.select.press"},
+                        {"type": "released", "action": "nes.select.release"},
+                        {"type": "pressLost", "action": "nes.select.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#475569",
+                        "opacity": 226,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "1%",
+                        "y": "7dp",
+                        "width": "18%",
+                        "height": "42dp"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "SELECT"},
+                            "style": {"textColor": "#ffffff", "fontSize": "13sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "button",
+                    "id": "start",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false,
+                        "pressLock": false
+                    },
+                    "events": [
+                        {"type": "pressed", "action": "nes.start.press"},
+                        {"type": "released", "action": "nes.start.release"},
+                        {"type": "pressLost", "action": "nes.start.release"}
+                    ],
+                    "style": {
+                        "bgColor": "#475569",
+                        "opacity": 226,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "20.5%",
+                        "y": "7dp",
+                        "width": "18%",
+                        "height": "42dp"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "START"},
+                            "style": {"textColor": "#ffffff", "fontSize": "13sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "button",
+                    "id": "pause",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false
+                    },
+                    "events": [
+                        {"type": "clicked", "action": "nes.pause"}
+                    ],
+                    "style": {
+                        "bgColor": "#2563eb",
+                        "opacity": 226,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "40%",
+                        "y": "7dp",
+                        "width": "18%",
+                        "height": "42dp"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "PAUSE"},
+                            "style": {"textColor": "#ffffff", "fontSize": "13sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "button",
+                    "id": "reset",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false
+                    },
+                    "events": [
+                        {"type": "clicked", "action": "nes.reset"}
+                    ],
+                    "style": {
+                        "bgColor": "#7c3aed",
+                        "opacity": 226,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "59.5%",
+                        "y": "7dp",
+                        "width": "18%",
+                        "height": "42dp"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "RESET"},
+                            "style": {"textColor": "#ffffff", "fontSize": "13sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                },
+                {
+                    "type": "button",
+                    "id": "menu",
+                    "commonProps": {
+                        "clickable": true,
+                        "scrollable": false
+                    },
+                    "events": [
+                        {"type": "clicked", "action": "nes.menu"}
+                    ],
+                    "style": {
+                        "bgColor": "#0f766e",
+                        "opacity": 226,
+                        "radius": "10dp"
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "79%",
+                        "y": "7dp",
+                        "width": "20%",
+                        "height": "42dp"
+                    },
+                    "children": [
+                        {
+                            "type": "label",
+                            "id": "label",
+                            "labelProps": {"text": "MENU"},
+                            "style": {"textColor": "#ffffff", "fontSize": "13sp"},
+                            "placement": {"mode": "relative", "align": "center"}
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+menu "BT Speaker Configuration"
+
+    config EXAMPLE_LOCAL_DEVICE_NAME
+        string "Bluetooth device name"
+        default "VIEWE-DeskNob"
+        help
+            Name shown when the phone scans for Classic Bluetooth devices.
+
+    config EXAMPLE_SPEAKER_DEFAULT_VOLUME
+        int "Default speaker volume (0-100)"
+        range 0 100
+        default 60
+
+    config EXAMPLE_ENABLE_DISPLAY
+        bool "Enable LCD display (LVGL UI)"
+        default y
+        help
+            Cover, title, artist and lyric line on the round display.
+
+endmenu

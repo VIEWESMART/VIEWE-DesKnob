@@ -1,0 +1,11 @@
+{
+    "type": "constant",
+    "data": {
+        "flappy": {
+            "layout": {
+                "playfieldSize": "280dp",
+                "scoreOffsetY": 56
+            }
+        }
+    }
+}

@@ -1,0 +1,173 @@
+{
+  "type": "imageSet",
+  "images": [
+    {
+      "id": "home_scene_image",
+      "src": "assets/hero_clear_day.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "home_sun_orb",
+      "src": "assets/sun_orb.png",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "home_location_icon",
+      "src": "assets/icon_location.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "city_back_icon",
+      "src": "assets/city_back_icon.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "city_search_icon",
+      "src": "assets/icon_search.png",
+      "width": 28,
+      "height": 28
+    },
+    {
+      "id": "hourly_item_icon",
+      "src": "assets/icon_clear.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "daily_row_icon",
+      "src": "assets/icon_partly_cloudy.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "metric_tile_icon",
+      "src": "assets/icon_wind.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "city_row_icon",
+      "src": "assets/icon_clear.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "hero_clear_day",
+      "src": "assets/hero_clear_day.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "hero_clear_night",
+      "src": "assets/hero_clear_night.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "hero_partly_cloudy",
+      "src": "assets/hero_partly_cloudy.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "hero_overcast",
+      "src": "assets/hero_overcast.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "hero_rain",
+      "src": "assets/hero_rain.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "hero_thunder",
+      "src": "assets/hero_thunder.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "hero_snow",
+      "src": "assets/hero_snow.bin",
+      "width": 384,
+      "height": 124
+    },
+    {
+      "id": "sun_orb",
+      "src": "assets/sun_orb.png",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "launcher_icon",
+      "src": "launcher_icon.png",
+      "width": 92,
+      "height": 92
+    },
+    {
+      "id": "icon_clear",
+      "src": "assets/icon_clear.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_partly_cloudy",
+      "src": "assets/icon_partly_cloudy.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_overcast",
+      "src": "assets/icon_overcast.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_rain",
+      "src": "assets/icon_rain.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_thunder",
+      "src": "assets/icon_thunder.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_snow",
+      "src": "assets/icon_snow.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_wind",
+      "src": "assets/icon_wind.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_humidity",
+      "src": "assets/icon_humidity.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "icon_location",
+      "src": "assets/icon_location.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "icon_search",
+      "src": "assets/icon_search.png",
+      "width": 28,
+      "height": 28
+    }
+  ]
+}

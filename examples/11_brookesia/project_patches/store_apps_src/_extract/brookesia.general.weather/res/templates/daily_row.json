@@ -1,0 +1,124 @@
+{
+  "type": "viewTemplate",
+  "id": "daily_row",
+  "node": {
+    "type": "container",
+    "commonProps": {
+      "scrollable": false,
+      "clickable": false
+    },
+    "layout": {
+      "type": "flex",
+      "flexFlow": "row",
+      "mainAlign": "start",
+      "crossAlign": "center",
+      "gap": "${constant.weather.layout.dailyColGap}"
+    },
+    "placement": {
+      "width": "match",
+      "height": "${constant.weather.layout.dailyRowHeight}"
+    },
+    "style": {
+      "paddingRight": "${constant.weather.layout.dailyRowPadding}",
+      "paddingLeft": "${constant.weather.layout.dailyRowPadding}"
+    },
+    "children": [
+      {
+        "type": "label",
+        "id": "daily_row_day",
+        "placement": {
+          "width": "${constant.weather.layout.dailyDayWidth}",
+          "height": "${constant.weather.layout.dailyDayHeight}",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#f7fbff",
+          "fontSize": "${constant.weather.font.sm}",
+          "textAlign": "left",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "今日"
+        },
+        "bindings": {
+          "labelProps.text": "day"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      },
+      {
+        "type": "image",
+        "id": "daily_row_icon",
+        "layout": {
+          "type": "none"
+        },
+        "placement": {
+          "width": "${constant.weather.layout.dailyIconSize}",
+          "height": "${constant.weather.layout.dailyIconSize}",
+          "mode": "flow"
+        },
+        "imageProps": {
+          "src": "${image.icon_clear}",
+          "innerAlign": "contain"
+        },
+        "bindings": {
+          "imageProps.src": "icon",
+          "commonProps.hidden": "iconHidden"
+        },
+        "commonProps": {
+          "clickable": false,
+          "hidden": true
+        }
+      },
+      {
+        "type": "label",
+        "id": "daily_row_precip",
+        "placement": {
+          "width": "${constant.weather.layout.dailyPrecipWidth}",
+          "height": "${constant.weather.layout.dailyPrecipHeight}",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#58b8ff",
+          "fontSize": "${constant.weather.font.caption}",
+          "textAlign": "center",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "--"
+        },
+        "bindings": {
+          "labelProps.text": "precip"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      },
+      {
+        "type": "label",
+        "id": "daily_row_temp_range",
+        "placement": {
+          "width": "${constant.weather.layout.dailyRangeWidth}",
+          "height": "${constant.weather.layout.dailyRangeHeight}",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#f7fbff",
+          "fontSize": "${constant.weather.font.sm}",
+          "textAlign": "right",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": "-- / --"
+        },
+        "bindings": {
+          "labelProps.text": "tempRange"
+        },
+        "commonProps": {
+          "clickable": false
+        }
+      }
+    ]
+  }
+}

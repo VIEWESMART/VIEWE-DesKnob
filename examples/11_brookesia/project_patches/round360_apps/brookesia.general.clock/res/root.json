@@ -1,0 +1,47 @@
+{
+    "version": "0.1.0",
+    "assets": [
+        "constants/default.json",
+        "constants/palette_dark.json",
+        "i18n/en.json",
+        "screens/world_clock.json",
+        "screens/city_picker.json",
+        "screens/alarms.json",
+        "screens/alarm_editor.json",
+        "screens/stopwatch.json",
+        "screens/timer.json",
+        "screens/alarm_ringing.json",
+        "screens/timer_ringing.json",
+        "screens/appearance.json",
+        "screens/settings.json",
+        "screens/alarm_sound.json",
+        "templates/world_city_row.json",
+        "templates/alarm_row.json",
+        "templates/lap_row.json",
+        "flows/main.json"
+    ],
+    "variants": [
+        {
+            "when": "${expr(${env.widthDp} == 360dp && ${env.heightDp} == 360dp)}",
+            "assets": ["constants/round360.json"]
+        },
+        {
+            "when": "${expr(${env.language} == \"zh_CN\")}",
+            "assets": [
+                "i18n/zh_CN.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.theme} == \"light\")}",
+            "assets": [
+                "constants/palette_light.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} == 480dp && ${env.heightDp} == 480dp)}",
+            "assets": [
+                "constants/480x480.json"
+            ]
+        }
+    ]
+}

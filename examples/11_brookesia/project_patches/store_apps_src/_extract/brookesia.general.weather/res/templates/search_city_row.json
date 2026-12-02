@@ -1,0 +1,133 @@
+{
+  "type": "viewTemplate",
+  "id": "search_city_row",
+  "node": {
+    "type": "button",
+    "commonProps": {
+      "hidden": true
+    },
+    "bindings": {
+      "commonProps.hidden": "hidden"
+    },
+    "layout": {
+      "type": "flex",
+      "flexFlow": "row",
+      "mainAlign": "start",
+      "crossAlign": "center",
+      "gap": "${constant.weather.layout.searchRowGap}"
+    },
+    "placement": {
+      "width": "${constant.weather.layout.contentWidth}",
+      "height": "${constant.weather.layout.searchRowHeight}"
+    },
+    "style": {
+      "bgColor": "#102d47",
+      "borderColor": "#33536D",
+      "borderWidth": 1,
+      "radius": "${constant.weather.layout.cardRadius}",
+      "paddingTop": "${constant.weather.layout.searchRowPaddingY}",
+      "paddingRight": "${constant.weather.layout.searchRowPaddingX}",
+      "paddingBottom": "${constant.weather.layout.searchRowPaddingY}",
+      "paddingLeft": "${constant.weather.layout.searchRowPaddingX}"
+    },
+    "stateStyles": {
+      "pressed": {
+        "bgColor": "#1A4164"
+      }
+    },
+    "children": [
+      {
+        "type": "container",
+        "id": "search_result_copy",
+        "commonProps": {
+          "scrollable": false,
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "flexFlow": "column",
+          "mainAlign": "center",
+          "crossAlign": "start",
+          "gap": "${constant.weather.layout.searchCopyGap}"
+        },
+        "placement": {
+          "width": "wrap",
+          "height": "${constant.weather.layout.searchCopyHeight}",
+          "mode": "flow",
+          "flexGrow": 1
+        },
+        "children": [
+          {
+            "type": "label",
+            "id": "search_result_name",
+            "commonProps": {
+              "clickable": false
+            },
+            "placement": {
+              "width": "wrap",
+              "height": "wrap",
+              "mode": "flow"
+            },
+            "style": {
+              "textColor": "#f7fbff",
+              "fontSize": "${constant.weather.font.lg}",
+              "textAlign": "left",
+              "font": "${font.zh_CN}"
+            },
+            "labelProps": {
+              "text": "广州"
+            },
+            "bindings": {
+              "labelProps.text": "city"
+            }
+          },
+          {
+            "type": "label",
+            "id": "search_result_detail",
+            "commonProps": {
+              "clickable": false
+            },
+            "placement": {
+              "width": "wrap",
+              "height": "wrap",
+              "mode": "flow"
+            },
+            "style": {
+              "textColor": "#b9cad8",
+              "fontSize": "${constant.weather.font.caption}",
+              "textAlign": "left",
+              "font": "${font.zh_CN}"
+            },
+            "labelProps": {
+              "text": "广东 · 中国"
+            },
+            "bindings": {
+              "labelProps.text": "detail"
+            }
+          }
+        ]
+      },
+      {
+        "type": "label",
+        "id": "search_result_arrow",
+        "commonProps": {
+          "clickable": false
+        },
+        "placement": {
+          "width": "${constant.weather.layout.searchArrowWidth}",
+          "height": "wrap",
+          "mode": "flow"
+        },
+        "style": {
+          "textColor": "#65c7ff",
+          "fontSize": "${constant.weather.font.arrow}",
+          "textAlign": "right",
+          "font": "${font.zh_CN}"
+        },
+        "labelProps": {
+          "text": ">"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,441 @@
+{
+    "type": "viewScreen",
+    "id": "ai_chatbot_chat",
+    "commonProps": {
+        "scrollable": false
+    },
+    "style": {
+        "bgColor": "#F3EEEE"
+    },
+    "children": [
+        {
+            "type": "container",
+            "id": "content",
+            "commonProps": {
+                "scrollable": false
+            },
+            "placement": {
+                "mode": "absolute",
+                "x": "0dp",
+                "y": "84dp",
+                "width": "${env.widthDp}",
+                "height": "${expr(${env.heightDp} - 84dp - 92dp)}"
+            },
+            "style": {},
+            "children": [
+                {
+                    "type": "container",
+                    "id": "empty_state",
+                    "commonProps": {
+                        "scrollable": false
+                    },
+                    "placement": {
+                        "mode": "absolute",
+                        "x": "8dp",
+                        "y": "8dp",
+                        "width": "${expr(${env.widthDp} - 16dp)}",
+                        "height": "${expr(${env.heightDp} - 200dp)}"
+                    },
+                    "style": {
+                        "bgColor": "#FFF9F8",
+                        "borderColor": "#E4D9D5",
+                        "borderWidth": "1dp",
+                        "radius": "22dp"
+                    },
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "status_chip_network",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "24dp",
+                                "y": "24dp",
+                                "width": "178dp",
+                                "height": "34dp"
+                            },
+                            "style": {
+                                "bgColor": "#F7F0EF",
+                                "radius": "17dp"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "status_dot",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "14dp",
+                                        "y": "13dp",
+                                        "width": "8dp",
+                                        "height": "8dp"
+                                    },
+                                    "style": {
+                                        "bgColor": "#4CCFD6",
+                                        "radius": "4dp"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "status_label",
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "30dp",
+                                        "y": "8dp",
+                                        "width": "50dp",
+                                        "height": "14dp"
+                                    },
+                                    "style": {
+                                        "textColor": "#777173",
+                                        "fontSize": "11sp"
+                                    },
+                                    "labelProps": {
+                                        "text": "Network",
+                                        "longMode": "dot"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "status_value",
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "86dp",
+                                        "y": "8dp",
+                                        "width": "80dp",
+                                        "height": "16dp"
+                                    },
+                                    "style": {
+                                        "textColor": "#2F3033",
+                                        "fontSize": "12sp"
+                                    },
+                                    "labelProps": {
+                                        "text": "Waiting",
+                                        "longMode": "dot"
+                                    },
+                                    "bindings": {
+                                        "labelProps.text": "labelProps.text"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "container",
+                            "id": "status_chip_agent",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "218dp",
+                                "y": "24dp",
+                                "width": "178dp",
+                                "height": "34dp"
+                            },
+                            "style": {
+                                "bgColor": "#F7F0EF",
+                                "radius": "17dp"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "status_dot",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "14dp",
+                                        "y": "13dp",
+                                        "width": "8dp",
+                                        "height": "8dp"
+                                    },
+                                    "style": {
+                                        "bgColor": "#F3B44B",
+                                        "radius": "4dp"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "status_label",
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "30dp",
+                                        "y": "8dp",
+                                        "width": "35dp",
+                                        "height": "14dp"
+                                    },
+                                    "style": {
+                                        "textColor": "#777173",
+                                        "fontSize": "11sp"
+                                    },
+                                    "labelProps": {
+                                        "text": "Agent",
+                                        "longMode": "dot"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "status_value",
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "86dp",
+                                        "y": "8dp",
+                                        "width": "80dp",
+                                        "height": "16dp"
+                                    },
+                                    "style": {
+                                        "textColor": "#2F3033",
+                                        "fontSize": "12sp"
+                                    },
+                                    "labelProps": {
+                                        "text": "Offline",
+                                        "longMode": "dot"
+                                    },
+                                    "bindings": {
+                                        "labelProps.text": "labelProps.text"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "container",
+                            "id": "status_chip_cloud",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "412dp",
+                                "y": "24dp",
+                                "width": "178dp",
+                                "height": "34dp"
+                            },
+                            "style": {
+                                "bgColor": "#F7F0EF",
+                                "radius": "17dp"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "status_dot",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "14dp",
+                                        "y": "13dp",
+                                        "width": "8dp",
+                                        "height": "8dp"
+                                    },
+                                    "style": {
+                                        "bgColor": "#56C897",
+                                        "radius": "4dp"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "status_label",
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "30dp",
+                                        "y": "8dp",
+                                        "width": "36dp",
+                                        "height": "14dp"
+                                    },
+                                    "style": {
+                                        "textColor": "#777173",
+                                        "fontSize": "11sp"
+                                    },
+                                    "labelProps": {
+                                        "text": "Cloud",
+                                        "longMode": "dot"
+                                    }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "status_value",
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "86dp",
+                                        "y": "8dp",
+                                        "width": "80dp",
+                                        "height": "16dp"
+                                    },
+                                    "style": {
+                                        "textColor": "#2F3033",
+                                        "fontSize": "12sp"
+                                    },
+                                    "labelProps": {
+                                        "text": "Ready",
+                                        "longMode": "dot"
+                                    },
+                                    "bindings": {
+                                        "labelProps.text": "labelProps.text"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "container",
+                            "id": "ambient_orbit",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "550dp",
+                                "y": "70dp",
+                                "width": "154dp",
+                                "height": "154dp"
+                            },
+                            "style": {
+                                "bgColor": "#FFE8E5",
+                                "radius": "77dp"
+                            },
+                            "children": []
+                        },
+                        {
+                            "type": "container",
+                            "id": "ambient_core",
+                            "commonProps": {
+                                "scrollable": false
+                            },
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "596dp",
+                                "y": "116dp",
+                                "width": "62dp",
+                                "height": "62dp"
+                            },
+                            "style": {
+                                "bgColor": "#E8362D",
+                                "radius": "31dp"
+                            },
+                            "children": []
+                        },
+                        {
+                            "type": "label",
+                            "id": "message_title",
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "32dp",
+                                "y": "146dp",
+                                "width": "430dp",
+                                "height": "34dp"
+                            },
+                            "style": {
+                                "textColor": "#2F3033",
+                                "fontSize": "26sp"
+                            },
+                            "labelProps": {
+                                "text": "Ready when your agent is",
+                                "longMode": "dot"
+                            }
+                        },
+                        {
+                            "type": "label",
+                            "id": "message",
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "32dp",
+                                "y": "184dp",
+                                "width": "456dp",
+                                "height": "24dp"
+                            },
+                            "style": {
+                                "textColor": "#777173",
+                                "fontSize": "16sp"
+                            },
+                            "labelProps": {
+                                "text": "Waiting for the agent to start",
+                                "longMode": "wrap"
+                            },
+                            "bindings": {
+                                "labelProps.text": "labelProps.text"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "commonProps.hidden": "commonProps.hidden"
+                    }
+                },
+            {
+                "type": "container",
+                "id": "chat_panel",
+                "commonProps": {
+                    "scrollable": false,
+                    "hidden": true
+                },
+                "placement": {
+                    "mode": "absolute",
+                    "x": "8dp",
+                    "y": "8dp",
+                    "width": "${expr(${env.widthDp} - 16dp)}",
+                    "height": "${expr(${env.heightDp} - 200dp)}"
+                },
+                "style": {
+                    "bgColor": "#FFF9F8",
+                    "radius": "22dp"
+                },
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "list",
+                            "commonProps": {
+                                "scrollable": true
+                            },
+                            "placement": {
+                                "mode": "absolute",
+                                "x": "18dp",
+                                "y": "18dp",
+                                "width": "${expr(${env.widthDp} - 52dp)}",
+                                "height": "286dp"
+                            },
+                            "style": {
+                                "padding": "0dp"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "items",
+                                    "commonProps": {
+                                        "scrollable": false
+                                    },
+                                    "placement": {
+                                        "mode": "flow",
+                                        "width": "match",
+                                        "height": "wrap",
+                                        "alignSelf": "stretch"
+                                    },
+                                    "style": {},
+                                    "children": [],
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "column",
+                                        "gap": "10dp"
+                                    }
+                                }
+                            ],
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "gap": "10dp"
+                            }
+                        }
+                    ],
+                    "bindings": {
+                        "commonProps.hidden": "commonProps.hidden"
+                    }
+                }
+            ]
+        }
+    ]
+}

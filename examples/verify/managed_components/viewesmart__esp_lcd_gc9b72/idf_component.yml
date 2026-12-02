@@ -1,0 +1,17 @@
+dependencies:
+  espressif/cmake_utilities:
+    version: 0.*
+  idf: '>=5.3'
+description: ESP LCD GC9B72 (SPI & QSPI)
+documentation: https://github.com/VIEWESMART/Viewe-esp32-components/blob/main/display/esp_lcd_gc9b72/README.md
+issues: https://github.com/VIEWESMART/Viewe-esp32-components/issues
+license: Apache-2.0
+repository: https://github.com/VIEWESMART/Viewe-esp32-components.git
+repository_info:
+  path: display/esp_lcd_gc9b72
+tags:
+- lcd
+- display
+- gc9b72
+url: https://github.com/VIEWESMART/Viewe-esp32-components/tree/main/display/esp_lcd_gc9b72
+version: 1.0.0

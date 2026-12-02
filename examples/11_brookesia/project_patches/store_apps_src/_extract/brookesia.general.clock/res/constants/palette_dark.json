@@ -1,0 +1,21 @@
+{
+    "type": "constant",
+    "data": {
+        "clock": {
+            "palette": {
+                "bg": "#0b0e12",
+                "surface": "#10141a",
+                "surfaceRaised": "#141a22",
+                "accentSoft": "#17313a",
+                "border": "#27313d",
+                "textSubtle": "#51606e",
+                "textMuted": "#8b9aaa",
+                "text": "#ecfeff",
+                "accent": "#67e8f9",
+                "danger": "#ff6b6b",
+                "warning": "#f9b44c",
+                "ink": "#0b0e12"
+            }
+        }
+    }
+}

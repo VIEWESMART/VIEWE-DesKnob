@@ -1,0 +1,255 @@
+{
+    "version": "0.1.0",
+    "assets": [
+        "i18n/en.json",
+        "images/index.json",
+        {
+            "type": "screenFlow",
+            "id": "music_player",
+            "initial": "music_player",
+            "screens": ["music_player"],
+            "transitions": []
+        },
+        {
+            "type": "viewTemplate",
+            "id": "music_track_item",
+            "node": {
+                "type": "button",
+                "events": [{ "type": "clicked", "action": "music.track.select" }],
+                "bindings": { "commonProps.disabled": "disabled" },
+                "styleRefs": ["app.listItem"],
+                "style": { "radius": "8dp", "padding": "8dp" },
+                "layout": {
+                    "type": "flex",
+                    "flexFlow": "column",
+                    "mainAlign": "center",
+                    "crossAlign": "start",
+                    "gap": "2dp"
+                },
+                "placement": { "mode": "flow", "width": "match", "height": "48dp" },
+                "children": [
+                    {
+                        "type": "label",
+                        "id": "title",
+                        "bindings": { "labelProps.text": "title" },
+                        "labelProps": { "text": "${constant.musicPlayer.i18n.track}" },
+                        "styleRefs": ["app.listItemTitle"],
+                        "style": { "fontSize": "13sp" }
+                    },
+                    {
+                        "type": "label",
+                        "id": "detail",
+                        "bindings": { "labelProps.text": "detail" },
+                        "labelProps": { "text": "${constant.musicPlayer.i18n.ready}" },
+                        "styleRefs": ["app.listItemValue"],
+                        "style": { "fontSize": "10sp" }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "viewScreen",
+            "id": "music_player",
+            "commonProps": { "scrollable": false },
+            "styleRefs": ["app.page"],
+            "style": { "padding": "36dp" },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "start",
+                "crossAlign": "stretch",
+                "gap": "8dp"
+            },
+            "children": [
+                {
+                    "type": "container",
+                    "id": "page",
+                    "placement": { "mode": "flow", "width": "match", "height": "match" },
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "column",
+                        "mainAlign": "start",
+                        "crossAlign": "stretch",
+                        "gap": "8dp"
+                    },
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "now_playing",
+                            "styleRefs": ["app.card"],
+                            "style": { "radius": "12dp", "padding": "10dp" },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "stretch",
+                                "gap": "8dp"
+                            },
+                            "placement": { "mode": "flow", "width": "match", "height": "wrap" },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "cover",
+                                    "style": {
+                                        "bgGradientColor": "${color.info.fill}",
+                                        "bgColor": "${color.primary.fill}",
+                                        "bgGradientDirection": "vertical",
+                                        "radius": "12dp"
+                                    },
+                                    "layout": { "type": "flex", "mainAlign": "center", "crossAlign": "center" },
+                                    "placement": { "mode": "flow", "width": "match", "height": "88dp" },
+                                    "children": [
+                                        {
+                                            "type": "label",
+                                            "id": "note",
+                                            "labelProps": { "text": "${constant.musicPlayer.i18n.music}" },
+                                            "style": { "textColor": "${color.primary.on}", "fontSize": "18sp" }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "track_name",
+                                    "bindings": { "labelProps.text": "labelProps.text" },
+                                    "labelProps": { "text": "${constant.musicPlayer.i18n.no_music}" },
+                                    "styleRefs": ["app.cardTitle"],
+                                    "style": { "fontSize": "14sp" },
+                                    "placement": { "mode": "flow" }
+                                },
+                                {
+                                    "type": "label",
+                                    "id": "status",
+                                    "bindings": { "labelProps.text": "labelProps.text" },
+                                    "labelProps": { "text": "${constant.musicPlayer.i18n.no_mp3}" },
+                                    "styleRefs": ["app.cardSubtitle"],
+                                    "style": { "fontSize": "11sp" },
+                                    "placement": { "mode": "flow" }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "controls",
+                                    "layout": {
+                                        "type": "grid",
+                                        "gridTemplateColumns": ["match", "match", "match"],
+                                        "gridTemplateRows": ["40dp"],
+                                        "gap": "6dp"
+                                    },
+                                    "placement": { "mode": "flow", "width": "match", "height": "42dp" },
+                                    "children": [
+                                        {
+                                            "type": "button",
+                                            "id": "prev",
+                                            "bindings": {
+                                                "commonProps.disabled": "commonProps.disabled",
+                                                "style.opacity": "style.opacity"
+                                            },
+                                            "events": [{ "type": "clicked", "action": "music.prev" }],
+                                            "styleRefs": ["app.buttonSecondary"],
+                                            "style": { "radius": "8dp" },
+                                            "layout": { "type": "flex", "mainAlign": "center", "crossAlign": "center" },
+                                            "placement": { "mode": "flow", "gridColumn": 0, "gridRow": 0, "alignSelf": "stretch" },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "label",
+                                                    "labelProps": { "text": "${constant.musicPlayer.i18n.prev}" },
+                                                    "style": { "fontSize": "12sp" }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "play_pause",
+                                            "bindings": {
+                                                "commonProps.disabled": "commonProps.disabled",
+                                                "style.opacity": "style.opacity"
+                                            },
+                                            "events": [{ "type": "clicked", "action": "music.play_pause" }],
+                                            "styleRefs": ["app.buttonPrimary"],
+                                            "style": { "radius": "8dp" },
+                                            "layout": { "type": "flex", "mainAlign": "center", "crossAlign": "center" },
+                                            "placement": { "mode": "flow", "gridColumn": 1, "gridRow": 0, "alignSelf": "stretch" },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "label",
+                                                    "bindings": { "labelProps.text": "labelProps.text" },
+                                                    "labelProps": { "text": "${constant.musicPlayer.i18n.play}" },
+                                                    "style": { "textColor": "${color.primary.on}", "fontSize": "12sp" }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "button",
+                                            "id": "next",
+                                            "bindings": {
+                                                "commonProps.disabled": "commonProps.disabled",
+                                                "style.opacity": "style.opacity"
+                                            },
+                                            "events": [{ "type": "clicked", "action": "music.next" }],
+                                            "styleRefs": ["app.buttonSecondary"],
+                                            "style": { "radius": "8dp" },
+                                            "layout": { "type": "flex", "mainAlign": "center", "crossAlign": "center" },
+                                            "placement": { "mode": "flow", "gridColumn": 2, "gridRow": 0, "alignSelf": "stretch" },
+                                            "children": [
+                                                {
+                                                    "type": "label",
+                                                    "id": "label",
+                                                    "labelProps": { "text": "${constant.musicPlayer.i18n.next}" },
+                                                    "style": { "fontSize": "12sp" }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "container",
+                            "id": "playlist_panel",
+                            "styleRefs": ["app.card"],
+                            "style": { "radius": "12dp", "padding": "8dp" },
+                            "layout": {
+                                "type": "flex",
+                                "flexFlow": "column",
+                                "mainAlign": "start",
+                                "crossAlign": "stretch",
+                                "gap": "6dp"
+                            },
+                            "placement": { "mode": "flow", "width": "match", "height": "match" },
+                            "children": [
+                                {
+                                    "type": "label",
+                                    "id": "title",
+                                    "labelProps": { "text": "${constant.musicPlayer.i18n.playlist}" },
+                                    "styleRefs": ["app.cardTitle"],
+                                    "style": { "fontSize": "14sp" },
+                                    "placement": { "mode": "flow" }
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "playlist",
+                                    "commonProps": { "scrollable": true },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "column",
+                                        "mainAlign": "start",
+                                        "crossAlign": "stretch",
+                                        "gap": "6dp"
+                                    },
+                                    "placement": { "mode": "flow", "width": "match", "height": "match" }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "variants": [
+        {
+            "when": "${expr(${env.language} == \"zh_CN\")}",
+            "assets": ["i18n/zh_CN.json"]
+        }
+    ]
+}

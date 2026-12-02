@@ -1,0 +1,723 @@
+{
+    "version": "0.1.0",
+    "assets": [
+        "constants/default.json",
+        "i18n/en.json",
+        "images/index.json",
+        {
+            "type": "screenFlow",
+            "id": "game_2048",
+            "initial": "game_2048",
+            "screens": [
+                "game_2048"
+            ],
+            "transitions": []
+        },
+        {
+            "type": "viewTemplate",
+            "id": "cell_template",
+            "node": {
+                "type": "container",
+                "commonProps": {
+                    "clickable": false,
+                    "scrollable": false
+                },
+                "style": {
+                    "bgColor": "#cdc1b4",
+                    "radius": "${constant.game2048.layout.tileRadius}"
+                },
+                "placement": {
+                    "mode": "flow",
+                    "alignSelf": "stretch"
+                }
+            }
+        },
+        {
+            "type": "viewTemplate",
+            "id": "tile_template",
+            "node": {
+                "type": "container",
+                "commonProps": {
+                    "clickable": false,
+                    "scrollable": false
+                },
+                "bindings": {
+                    "commonProps.hidden": "commonProps.hidden",
+                    "placement.x": "placement.x",
+                    "placement.y": "placement.y",
+                    "placement.width": "placement.width",
+                    "placement.height": "placement.height"
+                },
+                "layout": {
+                    "type": "flex",
+                    "mainAlign": "center",
+                    "crossAlign": "center"
+                },
+                "placement": {
+                    "mode": "absolute",
+                    "x": "0dp",
+                    "y": "0dp",
+                    "width": "1dp",
+                    "height": "1dp"
+                },
+                "children": [
+                    {
+                        "type": "container",
+                        "id": "visual",
+                        "commonProps": {
+                            "clickable": false,
+                            "scrollable": false,
+                            "pivotX": "50%",
+                            "pivotY": "50%"
+                        },
+                        "bindings": {
+                            "placement.x": "placement.x",
+                            "placement.y": "placement.y",
+                            "placement.width": "placement.width",
+                            "placement.height": "placement.height",
+                            "style.bgColor": "style.bgColor"
+                        },
+                        "style": {
+                            "bgColor": "#eee4da",
+                            "radius": "${constant.game2048.layout.tileRadius}"
+                        },
+                        "layout": {
+                            "type": "flex",
+                            "mainAlign": "center",
+                            "crossAlign": "center"
+                        },
+                        "placement": {
+                            "mode": "absolute",
+                            "x": "0dp",
+                            "y": "0dp",
+                            "width": "1dp",
+                            "height": "1dp"
+                        },
+                        "children": [
+                            {
+                                "type": "label",
+                                "id": "value",
+                                "commonProps": {
+                                    "clickable": false,
+                                    "pivotX": "50%",
+                                    "pivotY": "50%"
+                                },
+                                "bindings": {
+                                    "labelProps.text": "labelProps.text",
+                                    "style.textColor": "style.textColor"
+                                },
+                                "labelProps": {
+                                    "text": ""
+                                },
+                                "style": {
+                                    "textColor": "#776e65",
+                                    "fontSize": "${constant.game2048.font.tile}"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "viewScreen",
+            "id": "game_2048",
+            "commonProps": {
+                "scrollable": false
+            },
+            "styleRefs": [
+                "app.page"
+            ],
+            "style": {
+                "padding": "${constant.game2048.layout.pagePadding}"
+            },
+            "layout": {
+                "type": "flex",
+                "flexFlow": "column",
+                "mainAlign": "center",
+                "crossAlign": "center"
+            },
+            "children": [
+                {
+                    "type": "container",
+                    "id": "page",
+                    "layout": {
+                        "type": "flex",
+                        "flexFlow": "${constant.game2048.layout.pageFlow}",
+                        "mainAlign": "center",
+                        "crossAlign": "center",
+                        "gap": "${constant.game2048.layout.pageGap}"
+                    },
+                    "placement": {
+                        "mode": "flow",
+                        "width": "match",
+                        "height": "match"
+                    },
+                    "children": [
+                        {
+                            "type": "container",
+                            "id": "header",
+                            "layout": {
+                                "type": "grid",
+                                "gridTemplateColumns": "${constant.game2048.layout.headerColumns}",
+                                "gridTemplateRows": "${constant.game2048.layout.headerRows}",
+                                "gap": "${constant.game2048.layout.pageGap}"
+                            },
+                            "placement": {
+                                "mode": "flow",
+                                "width": "${constant.game2048.layout.headerWidth}",
+                                "height": "${constant.game2048.layout.headerHeight}"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "title_box",
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "column",
+                                        "mainAlign": "center",
+                                        "crossAlign": "start",
+                                        "gap": "2dp"
+                                    },
+                                    "placement": {
+                                        "mode": "flow",
+                                        "gridColumn": "${constant.game2048.layout.titleBoxColumn}",
+                                        "gridRow": "${constant.game2048.layout.titleBoxRow}",
+                                        "alignSelf": "stretch"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "label",
+                                            "id": "title",
+                                            "styleRefs": [
+                                                "app.pageTitle"
+                                            ],
+                                            "labelProps": {
+                                                "text": "2048"
+                                            },
+                                            "style": {
+                                                "fontSize": "${constant.game2048.font.title}"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "status",
+                                            "styleRefs": [
+                                                "app.caption"
+                                            ],
+                                            "bindings": {
+                                                "labelProps.text": "labelProps.text"
+                                            },
+                                            "labelProps": {
+                                                "text": "${constant.app2048.i18n.status_swipe}"
+                                            },
+                                            "style": {
+                                                "fontSize": "${constant.game2048.font.status}"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "score_box",
+                                    "styleRefs": [
+                                        "app.card"
+                                    ],
+                                    "style": {
+                                        "padding": "${constant.game2048.layout.cardPadding}"
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "column",
+                                        "mainAlign": "center",
+                                        "crossAlign": "center",
+                                        "gap": "2dp"
+                                    },
+                                    "placement": {
+                                        "mode": "flow",
+                                        "gridColumn": "${constant.game2048.layout.scoreBoxColumn}",
+                                        "gridRow": "${constant.game2048.layout.scoreBoxRow}",
+                                        "alignSelf": "stretch"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "label",
+                                            "id": "caption",
+                                            "styleRefs": [
+                                                "app.caption"
+                                            ],
+                                            "labelProps": {
+                                                "text": "${constant.app2048.i18n.score}"
+                                            },
+                                            "style": {
+                                                "fontSize": "${constant.game2048.font.caption}"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "value",
+                                            "styleRefs": [
+                                                "app.cardTitle"
+                                            ],
+                                            "bindings": {
+                                                "labelProps.text": "labelProps.text"
+                                            },
+                                            "labelProps": {
+                                                "text": "0"
+                                            },
+                                            "style": {
+                                                "fontSize": "${constant.game2048.font.score}"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "best_box",
+                                    "styleRefs": [
+                                        "app.card"
+                                    ],
+                                    "style": {
+                                        "padding": "${constant.game2048.layout.cardPadding}"
+                                    },
+                                    "layout": {
+                                        "type": "flex",
+                                        "flexFlow": "column",
+                                        "mainAlign": "center",
+                                        "crossAlign": "center",
+                                        "gap": "2dp"
+                                    },
+                                    "placement": {
+                                        "mode": "flow",
+                                        "gridColumn": "${constant.game2048.layout.bestBoxColumn}",
+                                        "gridRow": "${constant.game2048.layout.bestBoxRow}",
+                                        "alignSelf": "stretch"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "label",
+                                            "id": "caption",
+                                            "styleRefs": [
+                                                "app.caption"
+                                            ],
+                                            "labelProps": {
+                                                "text": "${constant.app2048.i18n.best}"
+                                            },
+                                            "style": {
+                                                "fontSize": "${constant.game2048.font.caption}"
+                                            }
+                                        },
+                                        {
+                                            "type": "label",
+                                            "id": "value",
+                                            "styleRefs": [
+                                                "app.cardTitle"
+                                            ],
+                                            "bindings": {
+                                                "labelProps.text": "labelProps.text"
+                                            },
+                                            "labelProps": {
+                                                "text": "0"
+                                            },
+                                            "style": {
+                                                "fontSize": "${constant.game2048.font.score}"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "button",
+                                    "id": "new_game",
+                                    "styleRefs": [
+                                        "app.primaryChip"
+                                    ],
+                                    "events": [
+                                        {
+                                            "type": "clicked",
+                                            "action": "game2048.new"
+                                        }
+                                    ],
+                                    "layout": {
+                                        "type": "flex",
+                                        "mainAlign": "center",
+                                        "crossAlign": "center"
+                                    },
+                                    "placement": {
+                                        "mode": "flow",
+                                        "gridColumn": "${constant.game2048.layout.newGameColumn}",
+                                        "gridRow": "${constant.game2048.layout.newGameRow}",
+                                        "alignSelf": "stretch"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "label",
+                                            "id": "label",
+                                            "styleRefs": [
+                                                "app.selectableLabelSelected"
+                                            ],
+                                            "labelProps": {
+                                                "text": "${constant.app2048.i18n.new_game}"
+                                            },
+                                            "style": {
+                                                "textColor": "${color.primary.on}",
+                                                "fontSize": "${constant.game2048.font.button}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "container",
+                            "id": "board",
+                            "commonProps": {
+                                "clickable": true,
+                                "scrollable": false
+                            },
+                            "styleRefs": [
+                                "app.card"
+                            ],
+                            "style": {
+                                "bgColor": "#bbada0",
+                                "radius": "0dp",
+                                "padding": "0dp"
+                            },
+                            "placement": {
+                                "mode": "flow",
+                                "width": "${constant.game2048.layout.boardSize}",
+                                "height": "${constant.game2048.layout.boardSize}",
+                                "alignSelf": "center"
+                            },
+                            "children": [
+                                {
+                                    "type": "container",
+                                    "id": "background_layer",
+                                    "commonProps": {
+                                        "clickable": false,
+                                        "scrollable": false
+                                    },
+                                    "layout": {
+                                        "type": "grid",
+                                        "gridTemplateColumns": [
+                                            "match",
+                                            "match",
+                                            "match",
+                                            "match"
+                                        ],
+                                        "gridTemplateRows": [
+                                            "match",
+                                            "match",
+                                            "match",
+                                            "match"
+                                        ],
+                                        "gap": "${constant.game2048.layout.boardGap}"
+                                    },
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "0dp",
+                                        "y": "0dp",
+                                        "width": "${constant.game2048.layout.boardSize}",
+                                        "height": "${constant.game2048.layout.boardSize}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_0",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 0,
+                                                        "gridRow": 0,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_1",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 1,
+                                                        "gridRow": 0,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_2",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 2,
+                                                        "gridRow": 0,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_3",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 3,
+                                                        "gridRow": 0,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_4",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 0,
+                                                        "gridRow": 1,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_5",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 1,
+                                                        "gridRow": 1,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_6",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 2,
+                                                        "gridRow": 1,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_7",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 3,
+                                                        "gridRow": 1,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_8",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 0,
+                                                        "gridRow": 2,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_9",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 1,
+                                                        "gridRow": 2,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_10",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 2,
+                                                        "gridRow": 2,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_11",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 3,
+                                                        "gridRow": 2,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_12",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 0,
+                                                        "gridRow": 3,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_13",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 1,
+                                                        "gridRow": 3,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_14",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 2,
+                                                        "gridRow": 3,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "templateRef",
+                                            "id": "cell_15",
+                                            "templateId": "cell_template",
+                                            "overrides": {
+                                                ".": {
+                                                    "placement": {
+                                                        "mode": "flow",
+                                                        "gridColumn": 3,
+                                                        "gridRow": 3,
+                                                        "alignSelf": "stretch"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "container",
+                                    "id": "tile_layer",
+                                    "commonProps": {
+                                        "clickable": false,
+                                        "scrollable": false
+                                    },
+                                    "placement": {
+                                        "mode": "absolute",
+                                        "x": "0dp",
+                                        "y": "0dp",
+                                        "width": "${constant.game2048.layout.boardSize}",
+                                        "height": "${constant.game2048.layout.boardSize}"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "variants": [
+        {
+            "when": "${expr(${env.widthDp} == 360dp && ${env.heightDp} == 360dp)}",
+            "assets": ["constants/round360.json"]
+        },
+        {
+            "when": "${expr(${env.language} == \"zh_CN\")}",
+            "assets": [
+                "i18n/zh_CN.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} == 1024dp && ${env.heightDp} == 600dp)}",
+            "assets": [
+                "constants/1024x600.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} == 800dp && ${env.heightDp} == 480dp)}",
+            "assets": [
+                "constants/800x480.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} == 480dp && ${env.heightDp} == 480dp)}",
+            "assets": [
+                "constants/480x480.json"
+            ]
+        },
+        {
+            "when": "${expr(${env.widthDp} < ${env.heightDp})}",
+            "assets": [
+                "constants/portrait.json"
+            ]
+        }
+    ]
+}

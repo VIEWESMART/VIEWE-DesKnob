@@ -1,0 +1,20 @@
+{
+    "type": "constant",
+    "data": {
+        "nesEmulator": {
+            "i18n": {
+                "select_rom": "Select NES ROM",
+                "scanning": "Scanning ROMs...",
+                "rom": "ROM",
+                "status_select": "Select a ROM to start",
+                "status_empty": "No .nes files found",
+                "status_paused_prefix": "Paused: ",
+                "status_running_prefix": "Running: ",
+                "no_rom_title": "No games found",
+                "no_rom_body_prefix": "No NES games were found. Put NES games on the SD card at ",
+                "no_rom_body_suffix": ", then insert it and reopen the app.",
+                "ok": "OK"
+            }
+        }
+    }
+}

@@ -1,0 +1,5 @@
+board: viewe_desknob
+chip: esp32s31
+version: 1.0.0
+description: "VIEWE DeskNob (ESP32-S31, 2.1 inch round GC9B72 360x360 QSPI, CST826 touch, ES8311 audio)"
+manufacturer: "VIEWESMART"

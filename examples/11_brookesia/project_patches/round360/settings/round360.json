@@ -1,0 +1,44 @@
+{
+    "type": "constant",
+    "data": {
+        "settings": {
+            "layout": {
+                "pageX": "36dp",
+                "pageY": "72dp",
+                "pageWidth": "${expr(${env.widthDp} - 72dp)}",
+                "pageHeight": "${expr(${env.heightDp} - 72dp - 56dp)}",
+                "pageGap": "8dp",
+                "cardGap": "6dp",
+                "cardRadius": "12dp",
+                "cardPadding": "8dp",
+                "rowHeight": "44dp",
+                "smallRowHeight": "38dp",
+                "iconSize": "28dp",
+                "navIconColumn": "36dp",
+                "navValueColumn": "56dp",
+                "menuValueColumn": "84dp",
+                "headerHeight": "40dp",
+                "headerSideWidth": "40dp",
+                "headerBackSize": "32dp",
+                "headerIconSize": "20dp",
+                "wifiMetaColumn": "36dp",
+                "wifiRefreshColumnWidth": "36dp",
+                "wifiRefreshSize": "28dp",
+                "wifiHeaderHeight": "28dp",
+                "wifiStatusCardHeight": "52dp",
+                "wifiConnectedHeight": "56dp",
+                "wifiRowHeight": "48dp",
+                "wifiPasswordLabelColumn": "72dp",
+                "wifiConnectActionWidth": "84dp"
+            },
+            "font": {
+                "hero": "22sp",
+                "title": "16sp",
+                "section": "12sp",
+                "body": "12sp",
+                "caption": "10sp",
+                "small": "9sp"
+            }
+        }
+    }
+}

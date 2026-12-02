@@ -1,0 +1,21 @@
+{
+    "package": {
+        "id": "brookesia.general.flappy_bird",
+        "name": {
+            "en": "Flappy Bird",
+            "zh_CN": "小鸟飞飞"
+        },
+        "version": "0.3.0",
+        "visible": true,
+        "systems": [
+            "super"
+        ]
+    },
+    "runtime": {
+        "type": "JavaScript",
+        "entry": "app/app.js",
+        "resource_dir": "res",
+        "arguments": []
+    },
+    "services": []
+}
