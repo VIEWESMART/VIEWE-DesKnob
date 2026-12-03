@@ -1,0 +1,13 @@
+build/
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+.vscode/
+*.bin
+*.elf
+*.map
+build_*.txt
+*_err*.txt
+*_out.txt
+lwip_err.txt

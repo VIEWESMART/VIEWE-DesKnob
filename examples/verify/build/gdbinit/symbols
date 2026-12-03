@@ -1,9 +1,0 @@
-
-
-# Load bootloader symbols
-set confirm off
-    add-symbol-file E:/idf-debuging/04_VIEWE_DesKonb/examples/viewe_desknob/examples/verify/build/bootloader/bootloader.elf
-set confirm on
-
-# Load application symbols
-file E:/idf-debuging/04_VIEWE_DesKonb/examples/viewe_desknob/examples/verify/build/viewe_desknob_verify.elf

@@ -1,7 +1,0 @@
-﻿[1/2127] Linking C static library esp-idf\lwip\liblwip.a
-FAILED: [code=1] esp-idf/lwip/liblwip.a 
-C:\Windows\system32\cmd.exe /C "cd . && C:\Espressif\tools\cmake\4.0.3\bin\cmake.exe -E rm -f esp-idf\lwip\liblwip.a && riscv32-esp-elf-gcc-ar qc esp-idf\lwip\liblwip.a  @CMakeFiles\__idf_lwip.rsp && riscv32-esp-elf-gcc-ranlib esp-idf\lwip\liblwip.a && cd ."
-'riscv32-esp-elf-gcc-ar' is not recognized as an internal or external command,
-operable program or batch file.
-[2/2127] Creating directories for 'bootloader'
-ninja: build stopped: subcommand failed.
