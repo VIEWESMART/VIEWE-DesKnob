@@ -161,48 +161,6 @@ Connector: **FPC-05F-40PH20** (40-pin). Signals brought out on the core-board sc
 
 ![GPIO definition](images/gpio_definition.png)
 
-| GPIO | Current usage | Function description |
-| --- | --- | --- |
-| GPIO0–1 | Reserved | Not assigned |
-| GPIO2 | EC1_B | Rotation detection channel B (core board) |
-| GPIO3 | EC1_A | Rotation detection channel A (core board) |
-| GPIO4–6 | Reserved | Not assigned |
-| GPIO7 | LCD_BLK | Backlight enable (AO3400A gate), active high |
-| GPIO8 | TP_RST | Touch reset |
-| GPIO9 | TP_SCL | I2C clock (touch) |
-| GPIO10 | TP_SDA | I2C data (touch) |
-| GPIO11 | TP_INT | Touch interrupt |
-| GPIO12 | LCD_RST | LCD reset |
-| GPIO13 | LCD_QSPI_D3 | QSPI data 3 |
-| GPIO14 | LCD_QSPI_D2 | QSPI data 2 |
-| GPIO15 | LCD_QSPI_D1 | QSPI data 1 |
-| GPIO16 | LCD_QSPI_D0 | QSPI data 0 |
-| GPIO17 | LCD_QSPI_CS | QSPI chip select |
-| GPIO18 | LCD_QSPI_SCL | QSPI clock |
-| GPIO19 | LCD_TE | LCD TE |
-| GPIO20–23 | SD-D0–D3 | SDMMC 4-bit data |
-| GPIO24 | SD-CLK | SDMMC clock |
-| GPIO25 | SD-CMD | SDMMC command |
-| USB_DP / USB_DM | USB 2.0 HS PHY | Module native USB differential, via FPC2 to Type-C |
-| GPIO33 | USB_DN | Via FPC2 to Type-C; coexist with ESP_USB_* |
-| GPIO34 | USB_DP | Via FPC2 to Type-C; coexist with ESP_USB_* |
-| GPIO35 | AUDIO_I2C_SCL | ES8311 I2C SCL (dock) |
-| GPIO37 | FPC2 breakout | Candidate peripheral |
-| GPIO38 | FPC2 breakout | Candidate peripheral |
-| GPIO39 | FPC2 breakout | Candidate peripheral |
-| GPIO40 | AUDIO_I2C_SDA | ES8311 I2C SDA |
-| GPIO42 | I2S_MCLK | GPIO42 is I2S_MCLK. The hardware connection exists, but the reference configuration does not enable MCLK and drives it low at initialization |
-| GPIO43 | I2S_BCK | I2S bit clock |
-| GPIO44 | I2S_DI | I2S data in (ADC → MCU) |
-| GPIO45 | I2S_WS | I2S word select / LRCK |
-| GPIO46 | I2S_DO | I2S data out (MCU → DAC) |
-| GPIO47 | PA_CTRL | NS4150B amplifier enable |
-| GPIO48–50 | FPC2 breakout | Candidate peripherals |
-| GPIO51 | BAT_ADC | Battery voltage ADC (divider sample, `ADC2_CH1`) |
-| GPIO52–59 | Reserved | Not assigned |
-| GPIO60 | — | At power-on, GPIO60 and GPIO61 must not both be low |
-| GPIO61 | **BOOT / RGB_DATA** | BOOT button pulls **BOOTMODE** low; same net drives **RGB_DATA** for the 12-LED ring |
-
 > [!NOTE]
 > **GPIO61** is shared between the dock **BOOT** key (**BOOTMODE**) and the WS2812-compatible **RGB_DATA** line. Entering download mode requires pulling GPIO61 low while connecting Type-C; firmware driving the LED ring must account for this shared net (see FAQ).
 
