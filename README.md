@@ -237,7 +237,6 @@ Use a **0.3×31P×100 mm** connecting cable. The core board expands idle IOs for
 | 29 | ESP_USB_N | Module USB − |
 | 30 | 5V | Board-to-board 5 V supply |
 | 31 | GND | Ground |
-| 32–33 | GND | Mounting pads, tied to GND |
 
 ### 2.6 USB & download interface
 
