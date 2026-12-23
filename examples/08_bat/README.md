@@ -6,7 +6,7 @@
 ## What it does
 
 Shows a battery estimate UI: rail voltage (mV), estimated %, USB/battery state.  
-On ESP32-S31 the percentage is an **estimate**, not a calibrated SoC.
+If battery ADC sampling is used, an ESP-IDF version that already includes the ESP32-S31 line-fitting calibration and channel calibration APIs is required. The percentage is an **estimate**, not a calibrated SoC.
 
 ## Prerequisites
 

@@ -2,12 +2,7 @@
 
 * **[English](./README.md)**
 
-<p align="center">
-    <img src="images/Product_pic0.png" alt="SFG-VIEWE-DesKnob 产品外观">
-</p>
-
-> [!NOTE]
-> 产品照片与示意图（`images/`）尚未入库。下文路径为预留位置，素材就绪后可直接放入 `images/`。
+![VIEWE-DesKnob 应用场景](images/VIEWE-DesKnob_Hero_EN.png)
 
 ---
 
@@ -15,10 +10,10 @@
 
 **SFG-VIEWE-DesKnob**（GitHub 仓库：**VIEWE-DesKnob**）是 VIEWE 成品系列（**SFG** 前缀）中的高性能 AI 智能旋钮显示模组。主控为乐鑫 **ESP32-S31NRV16**（QFN80，封装内 **16 MB** 1.8 V Octal PSRAM；板载外置 **W25Q128** Flash **16 MB**），搭配 **2.1 英寸**圆形电容触摸屏（分辨率 **360×360**，显示驱动 **GC9B72NA**，触摸 **CST826**，主机侧 **QSPI**）。硬件为 **双 PCB** 架构（**Knob Module Core Board S31v1** + **Knob Module Dock Board S31v1**），经板对板 **FPC2** 互联，核心板与底座板组成完整模组。
 
-产品集成旋转检测（阿尔卑斯 **SSCM** 双向检测开关，网络名 **EC1** / **EC2**）、**12 颗** WS2812 兼容灯环、**ES8311** 音频编解码 + **NS4150B** 功放 + 模拟麦克风、**Type-C** 供电/下载（原生 USB，**无 CH340**）、**TP4055** 锂电充电及 **MicroSD** 扩展。原理图含 **DRV2605L** 触觉反馈，**当前未贴装/未使用**。用户可自制底板扩展应用，典型场景包括智能家居中枢旋钮、语音助手前端、轻量 HMI 等。
+产品集成旋转检测（双向检测开关，网络名 **EC1**）、**12 颗** WS2812 兼容灯环、**ES8311** 音频编解码 + **NS4150B** 功放 + 模拟麦克风、**Type-C** 供电/下载（原生 USB，**无 CH340**）、**TP4055** 锂电充电及 **MicroSD** 扩展。原理图含 **DRV2605L** 触觉反馈，**当前未贴装/未使用**。用户可自制底板扩展应用，典型场景包括智能家居中枢旋钮、语音助手前端、轻量 HMI 等。
 
 > [!NOTE]
-> **ESP32-S31** 目前为**预览**芯片。ESP-IDF 编译须带 **`--preview`**（例如 `idf.py --preview set-target esp32s31`）。模组电气与射频额定值以乐鑫 ESP32-S31 系列模组数据手册（预发布）为准。带版本号的稳定版 ESP-IDF（如 5.4、5.5）不含该芯片，需安装 ESP-IDF **master**。需要 Wi-Fi 6、原生 USB 与板载 Codec 音频的新设计可选用本 S31 旋钮方案。
+> **ESP32-S31** 目前为**预览**芯片。ESP-IDF 编译须带 **`--preview`**（例如 `idf.py --preview set-target esp32s31`）。若使用电池 ADC 采样，需使用已包含 ESP32-S31 线性校准与通道校准 API 的 ESP-IDF 版本。模组电气与射频额定值以乐鑫 ESP32-S31 系列模组数据手册（预发布）为准。带版本号的稳定版 ESP-IDF（如 5.4、5.5）不含该芯片，需安装 ESP-IDF **master**。需要 Wi-Fi 6、原生 USB 与板载 Codec 音频的新设计可选用本 S31 旋钮方案。
 
 ### 1.1 产品特性
 
@@ -46,10 +41,10 @@
 - **外设接口（【底座】+【核心】）**
   - 【核心】MicroSD（TF-018），**4-bit SDMMC**
   - 【核心】QSPI 显示屏（FPC1）
-  - 【核心】旋转检测：2 个双向检测开关（非 EC11 增量编码器）；**EC1** 接 GPIO2/3；**EC2** 经 FPC2
+  - 【核心】旋转检测：双向检测开关（非 EC11 增量编码器）；**EC1** 接 GPIO2/3；**EC2** 无具体功能
   - 【核心+底座】板对板 **FPC2**（仅核心板时可作客户扩展）
   - 【底座】USB-C：5 V 供电、固件下载与调试；USB 2.0 High-Speed OTG + USB Serial/JTAG，**无 CH340**
-  - 【底座】TP4055 单节锂电充电，PROG 电阻 2.2 kΩ，充电电流约 **455 mA**（§2.9 表典型 **≈470 mA**）
+  - 【底座】TP4055 单节锂电充电，PROG 电阻 2.2 kΩ，充电电流约 **470 mA**
   - 【底座】侧面滑动电源开关 + BOOT 下载键
   - 【底座】12 颗 RGB 灯环（WS2812 兼容）
   - 【底座】ES8311 + NS4150B + ZTS6216 模拟 MIC + 喇叭接口 **CN2**
@@ -98,7 +93,11 @@
 
 ### 2.1 接口说明
 
-![接口布局](images/Interface_Layout_cn.jpg)
+![核心板接口布局](images/PCB_Core.png)
+
+![底座板接口布局](images/PCB_Dock.png)
+
+![底座板 RGB 灯环](images/PCB_Dock2.png)
 
 外形为圆柱形智能旋钮：顶部 2.1" 圆形触摸玻璃，中部半透明灯环，侧面 Type-C、滑动电源开关、麦克风与喇叭开孔。内部堆叠（由后向前）：后壳 → 锂电与喇叭 → 底座板 → 导光环 → 支架 → 旋转轴承 → 金属外壳 → 核心板 → 2.1" 圆形触摸屏（见 §4）。
 
@@ -106,7 +105,7 @@
 2. **显示与触摸（FPC1）：** 40 针 **FPC-05F-40PH20**，QSPI 屏 + I2C 触摸（`TP_SCL` / `TP_SDA` / `TP_RST` / `TP_INT`）；背光 **LCD_BLK** 经 AO3400A（Q2）。见下表。
 3. **SD 卡槽：** 核心板外置存储，**4-bit SDMMC**（§2.8）。
 4. **旋转 EC1：** 核心板双向检测开关，**GPIO2 / GPIO3**，10 kΩ 上拉（§2.7）。
-5. **旋转 EC2：** 第二路检测经 **FPC2**（§2.5）。
+5. **EC2：** 无具体功能（§2.5）。
 6. **外置天线：** 板载天线，可选 IPEX。
 7. **定位柱**（机械结构）。
 8. **FPC2：** 核心↔底座互联及客户扩展（§2.5）。
@@ -114,14 +113,14 @@
 12. **【底座】电池 CN1：** 1.25-2P，单节锂电 **3.7 V**，**750 mAh**。§2.8。
 13. **【底座】电源滑动开关 SW3：** MST-12D18G4，控制 **VCC_OUT**（§2.7）。
 14. **【底座】USB Type-C：** 5 V 与原生 USB 下载/调试（§2.6）。
-15. **【底座】BOOT 键：** 底座 **SW1**（GT-TC018B-H035-L1），拉低 **BOOTMODE（GPIO61）** 进入下载（§2.7）。*不是*核心板上同为 SW1 的 SSCM 开关。
+15. **【底座】BOOT 键：** 底座 **SW1**（GT-TC018B-H035-L1），拉低 **BOOTMODE（GPIO61）** 进入下载（§2.7）。*不是*核心板上同为 SW1 的双向检测开关。
 16. **【底座】RGB 灯环：** 12× XL-1010RGBC-2812B，数据 **RGB_DATA（GPIO61）**（§2.7）。
 
 #### 双板架构
 
 | 板卡 | 丝印/原理图名称 | 主要功能 |
 | --- | --- | --- |
-| 核心板 | Knob Module Core Board S31v1 | MCU、显示/触摸 FPC、旋转 EC1（及 EC2 引出）、MicroSD、3V3 Buck、FPC2 |
+| 核心板 | Knob Module Core Board S31v1 | MCU、显示/触摸 FPC、旋转 EC1（双向检测开关）、MicroSD、3V3 Buck、FPC2 |
 | 底座板 | Knob Module Dock Board S31v1 | Type-C、充电、电源开关、音频、灯环、BOOT、FPC2 |
 
 #### 显示接口（FPC1，核心板 QSPI）
@@ -160,7 +159,7 @@
 
 ### 2.2 GPIO 定义
 
-![GPIO 定义](images/GPIO_Definition.png)
+![GPIO 定义](images/gpio_definition.png)
 
 | GPIO | 当前用途 | 功能说明 |
 | --- | --- | --- |
@@ -192,16 +191,16 @@
 | GPIO38 | FPC2 引出 | 候选外设 |
 | GPIO39 | FPC2 引出 | 候选外设 |
 | GPIO40 | AUDIO_I2C_SDA | ES8311 I2C SDA |
-| GPIO42 | I2S_MCLK | I2S 主时钟 |
+| GPIO42 | I2S_MCLK | GPIO42 是 I2S_MCLK，硬件有连接，但参考配置不启用 MCLK，初始化时拉低 |
 | GPIO43 | I2S_BCK | I2S 位时钟 |
 | GPIO44 | I2S_DI | I2S 数据入（ADC → MCU） |
 | GPIO45 | I2S_WS | I2S 字选择 / LRCK |
 | GPIO46 | I2S_DO | I2S 数据出（MCU → DAC） |
 | GPIO47 | PA_CTRL | NS4150B 功放使能 |
 | GPIO48–50 | FPC2 引出 | 候选外设 |
-| GPIO51 | BAT_ADC | 电池/系统电压 ADC（分压采样） |
+| GPIO51 | BAT_ADC | 电池电压 ADC（分压采样，`ADC2_CH1`） |
 | GPIO52–59 | 保留 | 未分配 |
-| GPIO60 | SD-CTRL | SD 3.3 V 电源开关，低有效 |
+| GPIO60 | — | 芯片上电启动时，GPIO60 和 GPIO61 不可以同时为低电平 |
 | GPIO61 | **BOOT / RGB_DATA** | BOOT 键拉低 **BOOTMODE**；同一网络驱动灯环 **RGB_DATA** |
 
 > [!NOTE]
@@ -234,7 +233,7 @@
 | 信号 | GPIO / 器件 | 说明 |
 | --- | --- | --- |
 | I2C SDA / SCL | GPIO40 / GPIO35 | ES8311 I2C |
-| I2S_MCLK | GPIO42 | I2S 主时钟 |
+| I2S_MCLK | GPIO42 | GPIO42 是 I2S_MCLK，硬件有连接，但参考配置不启用 MCLK，初始化时拉低 |
 | I2S_BCK | GPIO43 | 位时钟 |
 | I2S_DI | GPIO44 | ADC → MCU |
 | I2S_WS | GPIO45 | LRCK / WS |
@@ -245,7 +244,7 @@
 
 ### 2.5 板对板 FPC2（客户扩展）
 
-连接线缆规格 **0.3×31P×100 mm**。核心板将空闲 IO 引出供载板使用（电源、USB、音频、LED 数据、BOOT、BAT_ADC、EC2 等）。引脚与核心/底座原理图一致。
+连接线缆规格 **0.3×31P×100 mm**。核心板将空闲 IO 引出供载板使用（电源、USB、音频、LED 数据、BOOT、BAT_ADC 等）。引脚与核心/底座原理图一致。
 
 | 引脚 | 符号 | 说明 |
 | --- | --- | --- |
@@ -268,9 +267,9 @@
 | 17 | GPIO43 | I2S_BCK |
 | 18 | GPIO37 | 候选外设 |
 | 19 | GPIO42 | I2S_MCLK |
-| 20 | EC2_B | 第二路旋转检测 B（SSCM，核心 SW1） |
+| 20 | EC2_B | 无具体功能 |
 | 21 | GPIO40 | AUDIO_I2C_SDA |
-| 22 | EC2_A | 第二路旋转检测 A（SSCM，核心 SW1） |
+| 22 | EC2_A | 无具体功能 |
 | 23 | GPIO35 | AUDIO_I2C_SCL |
 | 24 | GND | 地 |
 | 25 | USB_DN | USB 差分 − |
@@ -279,7 +278,8 @@
 | 28 | ESP_USB_P | 模组 USB + |
 | 29 | ESP_USB_N | 模组 USB − |
 | 30 | 5V | 板间 5 V |
-| 31–33 | GND | 地 |
+| 31 | GND | 地 |
+| 32–33 | GND | 固定脚，接地 |
 
 ### 2.6 USB 与下载
 
@@ -291,18 +291,35 @@
 
 原理图在 Type-C 上同时引出 **ESP_USB_P/N** 与 **USB_DP/DN**（对应插头 A/B 侧）。软件上均视为模组原生 USB。建议：按住 BOOT → 接 Type-C → `idf.py --preview flash monitor`。
 
+**Type-C 正反插：** 本板采用单个 16-pin USB Type-C 母座，与常见单功能设备将 A/B 两面 D+/D- 短接的做法不同，本板将 **A 面与 B 面的 D+/D- 独立引出**，以在同一个 Type-C 接口上复用 ESP32-S31 的两路 USB 接口。
+
+| Type-C 引脚（`USB1`） | 连接网络 / 器件 | 说明 |
+| --- | --- | --- |
+| `A4/B9`、`A9/B4`（`VBUS`） | `VBUS` | 电源输入（正反插均正常供电） |
+| `A1/B12`、`B1/A12`、外壳（`GND`） | `GND` | 公共地 |
+| `A5`（`CC1`） | 经 `5.1 kΩ`（`R7`）下拉至 `GND` | Type-C Device 识别与供电配置（支持 C-to-C 线） |
+| `B5`（`CC2`） | 经 `5.1 kΩ`（`R6`）下拉至 `GND` | Type-C Device 识别与供电配置（支持 C-to-C 线） |
+| `A6`（`DP1`）/ `A7`（`DN1`） | `USB1P1_P` / `USB1P1_N` | A 面独立 USB 差分数据线 |
+| `B6`（`DP2`）/ `B7`（`DN2`） | `ESP_USB_P` / `ESP_USB_N` | B 面独立 USB 差分数据线 |
+| `A8`（`SBU1`）/ `B8`（`SBU2`） | 未连接（NC） | 悬空 |
+
+- **正反插分工**：两面 D+/D- 分别连接主控的 **USB 串口/烧录调试接口（USB Serial/JTAG）** 与 **USB Device 接口（用于 UAC 音频、MSC 大容量存储、HID 等高速 USB OTG 功能）**。仅依据 USB 口原理图无法确认 `USB1P1_P/N` 与 `ESP_USB_P/N` 在主控侧各对应哪一路，实机以实际插接识别结果为准。
+- **找不到串口的排查**：普通 USB 2.0 Type-C 数据线插头内部仅导通单侧一组 D+/D-，插入时每次只接通其中一面。**若插上电脑后设备能正常上电，但系统找不到串口、无法查看日志或无法烧录固件，请将设备端 Type-C 插头拔出、翻面 180° 后重新插入。**
+- **使用 USB Device（UAC / MSC / HID）同理**：若切入对应模式后主机未识别出设备，同样将设备端 Type-C 插头翻面 180° 重插。
+- **调试建议**：同一根数据线的正反对应关系固定，建议在常用线的插头一侧做方向标记。单根普通 Type-C 线无法同时使用串口与另一路 USB Device；开发时如需同时抓取串口日志与调试 USB Device，需使用分别引出 `DP1/DN1` 与 `DP2/DN2` 的专用分线转接头，或改用外部 UART 串口。
+
 ### 2.7 旋转检测 / 按键 / 灯环
 
-旋转机构**不是** EC11 类正交编码器，而是两颗阿尔卑斯 **SSCM110100** 双向检测开关。网络名 **EC1_A/B**、**EC2_A/B** 易被误读为编码器通道，本品为**检测开关**。
+旋转机构**不是** EC11 类正交编码器，而是**双向检测开关**。网络名 **EC1_A/B** 易被误读为编码器通道，本品为**检测开关**。
 
-| 位号（核心） | 料号 | 网络 | 作用 |
-| --- | --- | --- | --- |
-| SW2 | SSCM110100 | EC1_A / EC1_B | 主路径至 MCU GPIO2/3 |
-| SW1 | SSCM110100 | EC2_A / EC2_B | 第二路径经 FPC2 至底座 |
+| 位号（核心） | 网络 | 作用 |
+| --- | --- | --- |
+| SW2 | EC1_A / EC1_B | 双向检测开关，接 MCU GPIO2/3 |
+| SW1 | EC2_A / EC2_B | 无具体功能 |
 
-**位号说明：** 核心 **SW1** = SSCM 检测开关；底座 **SW1** = BOOT 轻触键 **GT-TC018B-H035-L1**。位号相同、器件不同。
+**位号说明：** 核心 **SW1** = 双向检测开关；底座 **SW1** = BOOT 轻触键 **GT-TC018B-H035-L1**。位号相同、器件不同。
 
-**SSCM110100（摘要）：** 1 极 2 位；4.0×5.0×1.5 mm；行程 1.57 mm；操作力最大 0.35 N；额定 1 mA/5 V DC（最大）、50 µA/3 V DC（最小）；寿命 50000 次；−10 ~ +60 °C。软件须处理触点抖动。
+软件须处理触点抖动。
 
 **按键与电源（底座）：**
 
@@ -321,7 +338,7 @@
 | --- | --- |
 | 板载 Flash | 16 MB，1.8 V 域 |
 | PSRAM | 封装内 16 MB 1.8 V Octal SPI（ESP32-S31NRV16） |
-| MicroSD | SDMMC 4-bit：CLK=GPIO24，CMD=GPIO25，D0–D3=GPIO20–23；**SD-CTRL=GPIO60**（3.3 V 开关，低有效） |
+| MicroSD | SDMMC 4-bit：CLK=GPIO24，CMD=GPIO25，D0–D3=GPIO20–23。未提供独立的卡检测（CD）GPIO 或供电控制 GPIO；插卡状态可通过驱动初始化和访问结果判断 |
 
 **电池与充电（底座）**
 
@@ -330,9 +347,17 @@
 | 充电 IC | TP4055（U1） |
 | 电池座 | CN1，1.25-2P WT（BAT+） |
 | 电源路径 | 滑动开关 SW3 选择/接通 VCC_OUT |
-| 电压采样 | BAT_ADC = **0.4 × VCC_OUT** → GPIO51 |
+| 电压采样 | **BAT_ADC = GPIO51**（`ADC2_CH1`）。分压：上拉 **15 kΩ**、下拉 **10 kΩ**；`V_bat = V_adc × (15 + 10) / 10 = V_adc × 2.5` |
 | 标称电压 | 3.7 V |
 | 电池容量 | 750 mAh |
+
+电池电压采样说明：
+
+- 本板无独立 I²C 电源管理芯片（PMU），通过电阻分压网络由主控 ADC 直接监测电池电压。
+- 衰减配置：ESP32-S31 仅接受 `0 dB` 衰减（`ADC_ATTEN_DB_0`），配置 `12 dB` 会返回参数错误。
+- 校准要求：在新版 ESP-IDF 中，ESP32-S31 的 `adc_oneshot_read()` 返回 **17 位比较器向量**（不是普通单调线性 12-bit 码值），不能直接按 `raw / 4095` 换算；必须使用 ESP-IDF 官方 `adc_cali_create_scheme_line_fitting()` 配合通道感知接口 `adc_cali_chan_raw_to_voltage()` 得到引脚电压 `V_adc`（mV），再乘以 2.5 还原电池电压。
+- 若使用电池 ADC 采样，需使用已包含 ESP32-S31 线性校准与通道校准 API 的 ESP-IDF 版本。
+- 充电判断参考阈值：`4150 mV`（参考固件以 `V_bat ≥ 4150 mV` 估算充电状态，无独立充电状态检测 GPIO）。
 
 ### 2.9 电压与电流
 
@@ -341,7 +366,7 @@
 | 输入电压（USB） | Type-C VBUS | — | 5.0 | — | V |
 | 核心逻辑 | TLV62569 输出 | — | 3.3 | — | V |
 | 充电电流 | TP4055，Rprog=2.2 kΩ | — | ≈470 | — | mA |
-| 系统工作电流 | 亮屏 / Wi-Fi / 音频，5 V | — | 600 | — | mA |
+| 系统工作电流 | 播放视频，5 V | — | 650 | — | mA |
 | 系统待机电流 | 背光关、射频空闲 | — | 500 | — | mA |
 | 背光 LED 电流 | 模组 4 LED 规格 | — | ≈80 | — | mA |
 
@@ -352,7 +377,7 @@
 | 项目 | 条件 | 最小 | 典型 | 最大 | 单位 |
 | --- | --- | --- | --- | --- | --- |
 | 工作温度 | 5 V、60% RH | −20 | 25 | 70 | °C |
-| 存储温度 | — | −30 | 25 | 85 | °C |
+| 存储温度 | — | −30 | 25 | 80 | °C |
 | 工作湿度 | 25 °C | 10% | 60% | 90% | RH |
 | ESD | — | — | — | 接触 ±4 kV / 空气 ±8 kV | kV |
 
@@ -360,7 +385,7 @@
 
 ## 3. 功能框图
 
-![功能框图](images/Functional_Block_Diagram.png)
+![功能框图](images/VIEWE-DesKnob_Block_Diagram_V1.2_Word.png)
 
 > **注意：** ESP32-S31 的 2.4 GHz 射频支持 Wi-Fi 6、蓝牙 5.4（LE）、经典蓝牙与 802.15.4，共用同一射频前端，Wi-Fi 与蓝牙不能同时收发，协议间切换使用。USB 2.0 High-Speed 为独立 PHY，不共用该射频前端。
 
@@ -368,9 +393,9 @@
 
 ## 4. 机械图与爆炸图
 
-![正视 / 侧视 / 后视](images/Dimension_drawing.jpg)
+![机械尺寸图](images/Size.png)
 
-![爆炸结构](images/Exploded_structure.png)
+![爆炸结构](images/exploded.png)
 
 堆叠顺序（由后向前）：后壳 → 锂电与喇叭 → 底座板 → 导光环 → 支架 → 旋转轴承 → 金属外壳 → 核心板 → 2.1" 圆形触摸屏。
 
@@ -378,12 +403,13 @@
 
 ## 5. 软件
 
-本仓库**尚未**提供 `examples/` 目录，也未发布 DesKnob 专用 BSP 名称。**ESP-IDF** 示例与文档**规划中（TBD）**。规格书说明相关开源资料仍在完善中。
+本仓库已提供 [`examples/`](examples/README_CN.md) 目录，包含 `01_i2c_scan` 至 `10_usb_msc`、`verify` 和 `11_brookesia` 等 ESP-IDF 示例。各示例的编译、烧录步骤与通过标准见该目录及各示例子目录中的 `README_CN.md`。示例依赖 BSP 组件 `viewesmart/viewe_desknob`。
 
-示例发布后预期与 VIEWE 其他 S31 产品一致：
+ESP32-S31 环境要求与 VIEWE 其他 S31 产品一致：
 
 - 安装 ESP-IDF **master**（可用 [EIM](https://dl.espressif.com/dl/eim/index.html)）。带版本号稳定版不含 `esp32s31`。
 - 所有目标与烧录命令须带 **`--preview`**。
+- 若使用电池 ADC 采样，需使用已包含 ESP32-S31 线性校准与通道校准 API 的 ESP-IDF 版本。
 
 ### 5.1 入门（ESP-IDF 预览目标）
 
@@ -396,7 +422,7 @@ idf.py --preview --list-targets
 ```
 
    - 版本路径应含 `master`；目标列表须含 `esp32s31`。
-2. **设定目标并烧录（待工程发布后）**
+2. **设定目标并烧录**
 
 ```powershell
 idf.py --preview set-target esp32s31
@@ -412,7 +438,7 @@ idf.py --preview -p PORT flash monitor
 
 ## 6. 相关文档
 
-- [产品规格书 V1.0（PDF）](datasheet/SFG-VIEWE-DesKnob_V1.0_SPEC.pdf)
+- [产品规格书 V1.1（PDF）](datasheet/SFG-VIEWE-DesKnob%20V1.1%20SPEC.pdf)
 - 乐鑫 **ESP32-S31** 预发布 / 系列文档（见乐鑫官网；预览芯片以预发布手册为准）
 
 ---
@@ -432,10 +458,10 @@ idf.py --preview -p PORT flash monitor
 * **A.** 是。规格书 GPIO 表写明 **GPIO61** 同时承担 **BOOTMODE** 与灯环 **RGB_DATA**。规划固件与产测时避免在需要拉低 GPIO61 下载时被灯环数据干扰。
 
 * **Q.** 旋钮是 **EC11 编码器**吗？
-* **A.** 不是。旋转检测为阿尔卑斯 **SSCM110100** 双向**检测开关**（EC1 在 GPIO2/3，EC2 经 FPC2），非正交脉冲。软件需做去抖处理。
+* **A.** 不是。旋转检测为双向**检测开关**（EC1 在 GPIO2/3），非正交脉冲。EC2 无具体功能。软件需做去抖处理。
 
 * **Q.** 核心 **SW1** 与底座 **SW1** 是同一器件吗？
-* **A.** 不是。核心 **SW1** 为 **SSCM** 旋转开关（EC2）；底座 **SW1** 为 **BOOT** 键。两板原理图复用了 SW1 位号。
+* **A.** 不是。核心 **SW1** 为双向检测开关（EC2，无具体功能）；底座 **SW1** 为 **BOOT** 键。两板原理图复用了 SW1 位号。
 
 * **Q.** GitHub 上的示例与图纸在哪里？
-* **A.** 仓库内容仍在补充。规格书写明图纸与开源资料持续完善，请关注本仓库及 `datasheet/` 下 PDF 更新。
+* **A.** 示例在 [`examples/`](examples/README_CN.md)。原理图在 `schematic/`。规格书写明图纸与开源资料持续完善，请关注本仓库及 `datasheet/` 下 PDF 更新。

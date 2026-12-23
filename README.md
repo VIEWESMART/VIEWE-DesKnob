@@ -2,12 +2,7 @@
 
 * **[中文版](./README_CN.md)**
 
-<p align="center">
-    <img src="images/Product_pic0.png" alt="SFG-VIEWE-DesKnob product appearance">
-</p>
-
-> [!NOTE]
-> Product photos and diagram assets (`images/`) are not in this repository yet. Paths below match the planned layout; add files under `images/` when available.
+![VIEWE-DesKnob application overview](images/VIEWE-DesKnob_Hero_EN.png)
 
 ---
 
@@ -15,10 +10,10 @@
 
 SFG-VIEWE-DesKnob (GitHub: **VIEWE-DesKnob**) is a high-performance AI smart knob display module in the VIEWE housed finished-goods series (**SFG** prefix). It is based on the Espressif **ESP32-S31NRV16** SoC (QFN80, 16 MB in-package 1.8 V Octal PSRAM; on-board external **W25Q128** Flash, 16 MB) and a **2.1-inch** round capacitive touch panel (resolution **360×360**, display driver IC **GC9B72NA**, touch IC **CST826**, host-side **QSPI** interface). Hardware uses a **dual-PCB** architecture (**Knob Module Core Board S31v1** + **Knob Module Dock Board S31v1**) linked by board-to-board **FPC2**. Core board and dock board together form a complete module.
 
-The product integrates rotation detection (Alps **SSCM** two-way detector switches, net names **EC1** / **EC2**), a **12-LED** WS2812-compatible ring, **ES8311** audio codec + **NS4150B** amplifier + analog microphone, **Type-C** power/download (native USB, **no CH340**), **TP4055** Li-ion charging, and **MicroSD** expansion. The schematic includes **DRV2605L** haptics; it is **currently not fitted / not used**. Customers can fabricate base plates to extend the product. Typical uses include smart-home central knobs, voice-assistant front ends, and lightweight HMI.
+The product integrates rotation detection (two-way detector switches, net name **EC1**), a **12-LED** WS2812-compatible ring, **ES8311** audio codec + **NS4150B** amplifier + analog microphone, **Type-C** power/download (native USB, **no CH340**), **TP4055** Li-ion charging, and **MicroSD** expansion. The schematic includes **DRV2605L** haptics; it is **currently not fitted / not used**. Customers can fabricate base plates to extend the product. Typical uses include smart-home central knobs, voice-assistant front ends, and lightweight HMI.
 
 > [!NOTE]
-> **ESP32-S31** is currently a **preview** device. ESP-IDF builds must use the **`--preview`** option (for example: `idf.py --preview set-target esp32s31`). Module electrical and RF ratings follow the Espressif ESP32-S31 series module datasheet (pre-release). Numbered stable ESP-IDF releases (such as 5.4 or 5.5) do not include this chip; install ESP-IDF **master**. New designs that need Wi-Fi 6, native USB, and on-board codec audio should use this S31 knob solution.
+> **ESP32-S31** is currently a **preview** device. ESP-IDF builds must use the **`--preview`** option (for example: `idf.py --preview set-target esp32s31`). If battery ADC sampling is used, use an ESP-IDF version that already includes the ESP32-S31 line-fitting calibration and channel calibration APIs. Module electrical and RF ratings follow the Espressif ESP32-S31 series module datasheet (pre-release). Numbered stable ESP-IDF releases (such as 5.4 or 5.5) do not include this chip; install ESP-IDF **master**. New designs that need Wi-Fi 6, native USB, and on-board codec audio should use this S31 knob solution.
 
 ### 1.1 Product Features
 
@@ -46,10 +41,10 @@ The product integrates rotation detection (Alps **SSCM** two-way detector switch
 - **Peripheral interfaces ([Dock] + [Core])**
   - [Core] MicroSD (TF-018), **4-bit SDMMC**
   - [Core] QSPI display (FPC1)
-  - [Core] Rotation detection: 2 bidirectional detector switches (not EC11 incremental encoders); **EC1** on GPIO2/3; **EC2** via FPC2
+  - [Core] Rotation detection: bidirectional detector switches (not EC11 incremental encoders); **EC1** on GPIO2/3; **EC2** has no specific function
   - [Core + Dock] Board-to-board **FPC2** (customer expansion when using core alone)
   - [Dock] USB-C: 5 V power, firmware download and debug; USB 2.0 High-Speed OTG + USB Serial/JTAG, **no CH340**
-  - [Dock] TP4055 single-cell Li-ion charging, 2.2 kΩ PROG resistor, charge current **≈455 mA** (typ. **≈470 mA** in §2.9 table)
+  - [Dock] TP4055 single-cell Li-ion charging, 2.2 kΩ PROG resistor, charge current **≈470 mA**
   - [Dock] Side slide power switch + BOOT download key
   - [Dock] 12× RGB LED ring (WS2812-compatible)
   - [Dock] ES8311 + NS4150B + ZTS6216 analog MIC + speaker connector **CN2**
@@ -98,7 +93,11 @@ Official product name: **SFG-VIEWE-DesKnob**
 
 ### 2.1 Interface Description
 
-![Interface layout](images/Interface_Layout_en.png)
+![Core board interface layout](images/PCB_Core.png)
+
+![Dock board interface layout](images/PCB_Dock.png)
+
+![Dock board RGB LED ring](images/PCB_Dock2.png)
 
 This product is a cylindrical smart knob: a 2.1" round touch glass on top, a translucent LED ring in the middle, and Type-C, a slide power switch, microphone opening, and speaker opening on the side. Internal stack (rear to front): Rear housing → Li-ion battery & speaker → Dock board → light guide ring → support bracket → rotating bearing → metal housing → core board → 2.1" round touch screen (see §4).
 
@@ -106,7 +105,7 @@ This product is a cylindrical smart knob: a 2.1" round touch glass on top, a tra
 2. **Display & touch (FPC1):** 40-pin **FPC-05F-40PH20**, QSPI LCD + I2C touch (`TP_SCL` / `TP_SDA` / `TP_RST` / `TP_INT`); backlight **LCD_BLK** via AO3400A (Q2). See display and touch tables below.
 3. **SD card slot:** External storage on the core board; **4-bit SDMMC** (see §2.8).
 4. **Rotation EC1:** Core-board two-way detector switch, **GPIO2 / GPIO3**, 10 kΩ pull-ups (see §2.7).
-5. **Rotation EC2:** Second detector path via **FPC2** (see §2.5).
+5. **EC2:** No specific function (see §2.5).
 6. **External antenna:** On-board antenna; optional IPEX.
 7. **Positioning post** (mechanical).
 8. **FPC2:** Core ↔ dock interconnection and customer expansion interface (see §2.5).
@@ -114,14 +113,14 @@ This product is a cylindrical smart knob: a 2.1" round touch glass on top, a tra
 12. **[Dock] Battery CN1:** 1.25-2P, single-cell Li-ion, **3.7 V**, **750 mAh**. See §2.8.
 13. **[Dock] Power slide switch SW3:** MST-12D18G4, controls **VCC_OUT** (see §2.7).
 14. **[Dock] USB Type-C:** 5 V power and native USB download/debug (see §2.6).
-15. **[Dock] BOOT key:** Dock **SW1** (GT-TC018B-H035-L1), pulls **BOOTMODE (GPIO61)** low for download mode (see §2.7). *Not* the core-board SSCM switch also labeled SW1.
+15. **[Dock] BOOT key:** Dock **SW1** (GT-TC018B-H035-L1), pulls **BOOTMODE (GPIO61)** low for download mode (see §2.7). *Not* the core-board bidirectional detector switch also labeled SW1.
 16. **[Dock] RGB LED ring:** 12× XL-1010RGBC-2812B, data net **RGB_DATA (GPIO61)** (see §2.7).
 
 #### Dual-board architecture
 
 | Board | Silkscreen / schematic name | Main functions |
 | --- | --- | --- |
-| Core board | Knob Module Core Board S31v1 | MCU, display/touch FPC, rotation EC1 (and EC2 breakout), MicroSD, 3V3 buck, FPC2 |
+| Core board | Knob Module Core Board S31v1 | MCU, display/touch FPC, rotation EC1 (bidirectional detector switch), MicroSD, 3V3 buck, FPC2 |
 | Dock board | Knob Module Dock Board S31v1 | Type-C, charging, power switch, audio, LED ring, BOOT, FPC2 |
 
 #### Display interface (FPC1, core-board QSPI wiring)
@@ -160,7 +159,7 @@ Connector: **FPC-05F-40PH20** (40-pin). Signals brought out on the core-board sc
 
 ### 2.2 GPIO Definition
 
-![GPIO definition](images/GPIO_Definition.png)
+![GPIO definition](images/gpio_definition.png)
 
 | GPIO | Current usage | Function description |
 | --- | --- | --- |
@@ -192,16 +191,16 @@ Connector: **FPC-05F-40PH20** (40-pin). Signals brought out on the core-board sc
 | GPIO38 | FPC2 breakout | Candidate peripheral |
 | GPIO39 | FPC2 breakout | Candidate peripheral |
 | GPIO40 | AUDIO_I2C_SDA | ES8311 I2C SDA |
-| GPIO42 | I2S_MCLK | I2S master clock |
+| GPIO42 | I2S_MCLK | GPIO42 is I2S_MCLK. The hardware connection exists, but the reference configuration does not enable MCLK and drives it low at initialization |
 | GPIO43 | I2S_BCK | I2S bit clock |
 | GPIO44 | I2S_DI | I2S data in (ADC → MCU) |
 | GPIO45 | I2S_WS | I2S word select / LRCK |
 | GPIO46 | I2S_DO | I2S data out (MCU → DAC) |
 | GPIO47 | PA_CTRL | NS4150B amplifier enable |
 | GPIO48–50 | FPC2 breakout | Candidate peripherals |
-| GPIO51 | BAT_ADC | Battery/system voltage ADC (divider sample) |
+| GPIO51 | BAT_ADC | Battery voltage ADC (divider sample, `ADC2_CH1`) |
 | GPIO52–59 | Reserved | Not assigned |
-| GPIO60 | SD-CTRL | SD 3.3 V power switch, active low |
+| GPIO60 | — | At power-on, GPIO60 and GPIO61 must not both be low |
 | GPIO61 | **BOOT / RGB_DATA** | BOOT button pulls **BOOTMODE** low; same net drives **RGB_DATA** for the 12-LED ring |
 
 > [!NOTE]
@@ -234,7 +233,7 @@ Connector: **FPC-05F-40PH20** (40-pin). Signals brought out on the core-board sc
 | Signal | GPIO / device | Description |
 | --- | --- | --- |
 | I2C SDA / SCL | GPIO40 / GPIO35 | ES8311 I2C |
-| I2S_MCLK | GPIO42 | I2S master clock |
+| I2S_MCLK | GPIO42 | GPIO42 is I2S_MCLK. The hardware connection exists, but the reference configuration does not enable MCLK and drives it low at initialization |
 | I2S_BCK | GPIO43 | Bit clock |
 | I2S_DI | GPIO44 | ADC → MCU |
 | I2S_WS | GPIO45 | LRCK / WS |
@@ -245,7 +244,7 @@ Connector: **FPC-05F-40PH20** (40-pin). Signals brought out on the core-board sc
 
 ### 2.5 Board-to-board interconnect FPC2 (customer expansion)
 
-Use a **0.3×31P×100 mm** connecting cable. The core board expands idle IOs for a carrier board (power, USB, audio, LED data, BOOT, BAT_ADC, EC2, etc.). Pinout matches the schematic labels on core and dock.
+Use a **0.3×31P×100 mm** connecting cable. The core board expands idle IOs for a carrier board (power, USB, audio, LED data, BOOT, BAT_ADC, etc.). Pinout matches the schematic labels on core and dock.
 
 | Pin | Symbol | Description |
 | --- | --- | --- |
@@ -268,9 +267,9 @@ Use a **0.3×31P×100 mm** connecting cable. The core board expands idle IOs for
 | 17 | GPIO43 | I2S_BCK |
 | 18 | GPIO37 | Candidate peripheral |
 | 19 | GPIO42 | I2S_MCLK |
-| 20 | EC2_B | Second rotation-detection channel B (SSCM, core SW1) |
+| 20 | EC2_B | No specific function |
 | 21 | GPIO40 | AUDIO_I2C_SDA |
-| 22 | EC2_A | Second rotation-detection channel A (SSCM, core SW1) |
+| 22 | EC2_A | No specific function |
 | 23 | GPIO35 | AUDIO_I2C_SCL |
 | 24 | GND | Ground |
 | 25 | USB_DN | USB differential − |
@@ -279,7 +278,8 @@ Use a **0.3×31P×100 mm** connecting cable. The core board expands idle IOs for
 | 28 | ESP_USB_P | Module USB + |
 | 29 | ESP_USB_N | Module USB − |
 | 30 | 5V | Board-to-board 5 V supply |
-| 31–33 | GND | Ground |
+| 31 | GND | Ground |
+| 32–33 | GND | Mounting pads, tied to GND |
 
 ### 2.6 USB & download interface
 
@@ -291,18 +291,35 @@ Use a **0.3×31P×100 mm** connecting cable. The core board expands idle IOs for
 
 The schematic brings out both **ESP_USB_P/N** and **USB_DP/DN** on Type-C (plug A/B sides). Treat them as module native USB in software. Recommended: hold BOOT → connect Type-C → `idf.py --preview flash monitor`.
 
+**Type-C reversible plug:** This board uses a single 16-pin USB Type-C receptacle. Unlike common single-function devices that short the A-side and B-side D+/D- together, this board **brings out the A-side and B-side D+/D- separately**, so one Type-C connector can reuse the two USB interfaces of the ESP32-S31.
+
+| Type-C pin (`USB1`) | Connected net / part | Description |
+| --- | --- | --- |
+| `A4/B9`, `A9/B4` (`VBUS`) | `VBUS` | Power input (powered normally in either orientation) |
+| `A1/B12`, `B1/A12`, shell (`GND`) | `GND` | Common ground |
+| `A5` (`CC1`) | Pulled down to `GND` through `5.1 kΩ` (`R7`) | Type-C device detection and power configuration (supports C-to-C cables) |
+| `B5` (`CC2`) | Pulled down to `GND` through `5.1 kΩ` (`R6`) | Type-C device detection and power configuration (supports C-to-C cables) |
+| `A6` (`DP1`) / `A7` (`DN1`) | `USB1P1_P` / `USB1P1_N` | Independent USB differential pair on the A side |
+| `B6` (`DP2`) / `B7` (`DN2`) | `ESP_USB_P` / `ESP_USB_N` | Independent USB differential pair on the B side |
+| `A8` (`SBU1`) / `B8` (`SBU2`) | Not connected (NC) | Floating |
+
+- **Role of each plug orientation**: the two D+/D- pairs connect to the MCU **USB serial/flashing debug interface (USB Serial/JTAG)** and the **USB Device interface (for high-speed USB OTG functions such as UAC audio, MSC mass storage, and HID)**. The USB connector schematic alone does not confirm which MCU-side interface `USB1P1_P/N` and `ESP_USB_P/N` each correspond to; use the actual enumeration result on the hardware.
+- **If the serial port is not found**: a normal USB 2.0 Type-C cable plug connects only one side's D+/D- pair, so each insertion connects only one side. **If the device powers on normally after being plugged into the computer, but the system cannot find the serial port, cannot show logs, or cannot flash firmware, unplug the Type-C plug at the device end, flip it 180°, and plug it in again.**
+- **USB Device (UAC / MSC / HID) is the same**: if the host does not recognize the device after switching to that mode, likewise flip the device-end Type-C plug 180° and plug it in again.
+- **Debug tip**: the orientation mapping of a given cable is fixed, so mark one side of the plug on the cable you use most. A single ordinary Type-C cable cannot use the serial port and the other USB Device interface at the same time. To capture serial logs while debugging USB Device, use a dedicated breakout adapter that brings out `DP1/DN1` and `DP2/DN2` separately, or use an external UART serial port.
+
 ### 2.7 Rotation detection / keys / LED ring
 
-Rotary interaction is **not** a classic EC11 quadrature encoder. The mechanism drives two Alps Alpine **SSCM110100** compact two-way detector switches. Net names **EC1_A/B** and **EC2_A/B** can be misread as encoder channels; this product uses **detector switches** instead.
+Rotary interaction is **not** a classic EC11 quadrature encoder. The mechanism uses **bidirectional detector switches**. Net names **EC1_A/B** can be misread as encoder channels; this product uses **detector switches** instead.
 
-| RefDes (core) | P/N | Nets | Role |
-| --- | --- | --- | --- |
-| SW2 | SSCM110100 | EC1_A / EC1_B | Primary path to MCU GPIO2/3 |
-| SW1 | SSCM110100 | EC2_A / EC2_B | Second path via FPC2 to dock |
+| RefDes (core) | Nets | Role |
+| --- | --- | --- |
+| SW2 | EC1_A / EC1_B | Bidirectional detector switch, to MCU GPIO2/3 |
+| SW1 | EC2_A / EC2_B | No specific function |
 
-**RefDes note:** Core-board **SW1** = SSCM detector; dock-board **SW1** = BOOT tactile key **GT-TC018B-H035-L1**. Same designator, different parts.
+**RefDes note:** Core-board **SW1** = bidirectional detector switch; dock-board **SW1** = BOOT tactile key **GT-TC018B-H035-L1**. Same designator, different parts.
 
-**SSCM110100 (summary):** 1 pole / 2 positions; 4.0×5.0×1.5 mm; 1.57 mm travel; 0.35 N max force; rating 1 mA / 5 V DC max, 50 µA / 3 V DC min; 50 000 cycles; −10 ~ +60 °C. Software must handle contact bounce.
+Software must handle contact bounce.
 
 **Keys & power (dock):**
 
@@ -321,7 +338,7 @@ Rotary interaction is **not** a classic EC11 quadrature encoder. The mechanism d
 | --- | --- |
 | On-board Flash | 16 MB, 1.8 V domain |
 | PSRAM | In-package 16 MB 1.8 V Octal SPI (ESP32-S31NRV16) |
-| MicroSD | SDMMC 4-bit: CLK = GPIO24, CMD = GPIO25, D0–D3 = GPIO20–23; **SD-CTRL = GPIO60** (3.3 V switch, active low) |
+| MicroSD | SDMMC 4-bit: CLK = GPIO24, CMD = GPIO25, D0–D3 = GPIO20–23. No independent card-detect (CD) GPIO or power-control GPIO is provided; card insertion can be judged from driver initialization and access results |
 
 **Battery & charging (dock)**
 
@@ -330,9 +347,17 @@ Rotary interaction is **not** a classic EC11 quadrature encoder. The mechanism d
 | Charge IC | TP4055 (U1) |
 | Battery connector | CN1, 1.25-2P WT (BAT+) |
 | Power path | Slide switch SW3 selects/connects VCC_OUT |
-| Voltage sense | BAT_ADC = **0.4 × VCC_OUT** → GPIO51 |
+| Voltage sense | **BAT_ADC = GPIO51** (`ADC2_CH1`). Divider: upper **15 kΩ**, lower **10 kΩ**; `V_bat = V_adc × (15 + 10) / 10 = V_adc × 2.5` |
 | Nominal voltage | 3.7 V |
 | Battery capacity | 750 mAh |
+
+Battery voltage sampling notes:
+
+- This board has no separate I²C power-management IC (PMU). The MCU ADC monitors the battery voltage directly through a resistor divider.
+- Attenuation: ESP32-S31 accepts only `0 dB` attenuation (`ADC_ATTEN_DB_0`); configuring `12 dB` returns a parameter error.
+- Calibration: in newer ESP-IDF versions, ESP32-S31 `adc_oneshot_read()` returns a **17-bit comparator vector** (not an ordinary monotonic linear 12-bit code), so it cannot be converted directly as `raw / 4095`. Use the official ESP-IDF `adc_cali_create_scheme_line_fitting()` together with the channel-aware `adc_cali_chan_raw_to_voltage()` to obtain the pin voltage `V_adc` (mV), then multiply by 2.5 to recover the battery voltage.
+- If battery ADC sampling is used, use an ESP-IDF version that already includes the ESP32-S31 line-fitting calibration and channel calibration APIs.
+- Charging-detection reference threshold: `4150 mV` (the reference firmware estimates the charging state from `V_bat ≥ 4150 mV`; there is no separate charging-status GPIO).
 
 ### 2.9 Voltage & current
 
@@ -341,7 +366,7 @@ Rotary interaction is **not** a classic EC11 quadrature encoder. The mechanism d
 | Input voltage (USB) | Type-C VBUS | — | 5.0 | — | V |
 | Core logic | TLV62569 output | — | 3.3 | — | V |
 | Charge current | TP4055, Rprog = 2.2 kΩ | — | ≈470 | — | mA |
-| System operating current | Display on / Wi-Fi / audio, 5 V | — | 600 | — | mA |
+| System operating current | Playing video, 5 V | — | 650 | — | mA |
 | System standby current | Backlight off, RF idle | — | 500 | — | mA |
 | Backlight LED current | Module spec 4 LED | — | ≈80 | — | mA |
 
@@ -352,7 +377,7 @@ Recommended supply: Type-C **5 V / ≥1 A** adapter (leave margin when charging 
 | Item | Conditions | Min | Typ | Max | Unit |
 | --- | --- | --- | --- | --- | --- |
 | Working temperature | 60% RH at 5 V | −20 | 25 | 70 | °C |
-| Storage temperature | — | −30 | 25 | 85 | °C |
+| Storage temperature | — | −30 | 25 | 80 | °C |
 | Working humidity | 25 °C | 10% | 60% | 90% | RH |
 | ESD | — | — | — | Contact ±4 kV / Air ±8 kV | kV |
 
@@ -360,7 +385,7 @@ Recommended supply: Type-C **5 V / ≥1 A** adapter (leave margin when charging 
 
 ## 3. Functional block diagram
 
-![Functional block diagram](images/Functional_Block_Diagram.png)
+![Functional block diagram](images/VIEWE-DesKnob_Block_Diagram_V1.2_Word.png)
 
 > **Note:** ESP32-S31 includes a 2.4 GHz radio that supports Wi-Fi 6, Bluetooth 5.4 (LE), Bluetooth Classic, and 802.15.4. Because they share the same RF front-end, Wi-Fi and Bluetooth cannot transmit or receive simultaneously; the radio switches between protocols as needed. USB 2.0 High-Speed is an independent PHY and does not share that front-end.
 
@@ -368,9 +393,9 @@ Recommended supply: Type-C **5 V / ≥1 A** adapter (leave margin when charging 
 
 ## 4. Mechanical drawing & exploded structure
 
-![Front / side / back views](images/Dimension_drawing.jpg)
+![Mechanical dimension drawing](images/Size.png)
 
-![Exploded structure](images/Exploded_structure.png)
+![Exploded structure](images/exploded.png)
 
 Stack (rear to front): Rear housing → Li-ion battery & speaker → Dock board → light guide ring → support bracket → rotating bearing → metal housing → Core board → 2.1" round touch screen.
 
@@ -378,12 +403,13 @@ Stack (rear to front): Rear housing → Li-ion battery & speaker → Dock board 
 
 ## 5. Software
 
-This repository does **not** yet include an `examples/` tree or a published board support package name for DesKnob. **ESP-IDF** example projects and documentation are **planned (TBD)**. Open-source materials called out in the product specification are still being refined.
+This repository includes an [`examples/`](examples/README.md) directory with ESP-IDF examples from `01_i2c_scan` through `10_usb_msc`, plus `verify` and `11_brookesia`. Build and flash steps and pass criteria are in that directory and in each example's `README.md`. The examples depend on the BSP component `viewesmart/viewe_desknob`.
 
-When examples are published, they are expected to follow the same ESP32-S31 constraints as other VIEWE S31 products:
+The ESP32-S31 environment requirements are the same as for other VIEWE S31 products:
 
 - Install ESP-IDF **master** (for example with [EIM](https://dl.espressif.com/dl/eim/index.html)). Numbered stable releases do not include `esp32s31`.
 - Always pass **`--preview`** for this target.
+- If battery ADC sampling is used, use an ESP-IDF version that already includes the ESP32-S31 line-fitting calibration and channel calibration APIs.
 
 ### 5.1 Getting started (ESP-IDF, preview target)
 
@@ -396,7 +422,7 @@ idf.py --preview --list-targets
 ```
 
    - The version path should contain `master`. The target list must include `esp32s31`.
-2. **Set target and flash (when a project is available)**
+2. **Set target and flash**
 
 ```powershell
 idf.py --preview set-target esp32s31
@@ -412,7 +438,7 @@ If `esp32s31` is missing from the target list, the install is not master or `--p
 
 ## 6. Related documents
 
-- [Product specification V1.0 (PDF)](datasheet/SFG-VIEWE-DesKnob_V1.0_SPEC.pdf)
+- [Product specification V1.1 (PDF)](datasheet/SFG-VIEWE-DesKnob%20V1.1%20SPEC.pdf)
 - Espressif **ESP32-S31** preliminary / series documentation (see Espressif website; pre-release for preview silicon)
 
 ---
@@ -432,10 +458,10 @@ If `esp32s31` is missing from the target list, the install is not master or `--p
 * **A.** Yes, per the product specification and GPIO table: **GPIO61** serves **BOOTMODE** for the download key and **RGB_DATA** for the 12-LED WS2812-compatible ring. Plan firmware and hardware test accordingly (do not drive the LED chain in a way that blocks download when you need GPIO61 low).
 
 * **Q.** Is the knob an **EC11 encoder**?
-* **A.** No. Rotation uses Alps **SSCM110100** two-way **detector switches** (EC1 on GPIO2/3, EC2 via FPC2), not quadrature encoder pulses. Handle debouncing in software.
+* **A.** No. Rotation uses bidirectional **detector switches** (EC1 on GPIO2/3), not quadrature encoder pulses. EC2 has no specific function. Handle debouncing in software.
 
 * **Q.** Core-board **SW1** and dock **SW1** — same part?
-* **A.** No. Core **SW1** is the **SSCM** rotation switch (EC2). Dock **SW1** is the **BOOT** key. The schematic reuses designator SW1 on both boards.
+* **A.** No. Core **SW1** is a bidirectional detector switch (EC2, no specific function). Dock **SW1** is the **BOOT** key. The schematic reuses designator SW1 on both boards.
 
 * **Q.** Where are code examples and schematics on GitHub?
-* **A.** This repository is being populated. The specification notes that drawings and open materials are still being refined; watch this repo and the PDF under `datasheet/` for updates.
+* **A.** Examples are in [`examples/`](examples/README.md). Schematics are in `schematic/`. The specification notes that drawings and open materials are still being refined; watch this repo and the PDF under `datasheet/` for updates.
